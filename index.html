@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I AM RAW — Retouching, Guided by Your Hand</title>
+<meta name="description" content="I AM RAW is a retouching companion for Capture One, built by a working photographer. It never lifts a face or an exposure on its own — every edit stays yours.">
+<style>
+  :root{
+    --ink:#0c0b09; --bone:#f4efe6; --bone-dim:#b8b0a0; --line:#2a2721;
+    --accent:#c9a35f; --accent-dim:#8a6f3c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--bone);font-family:"Avenir Next","Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .serif{font-family:Georgia,"Times New Roman",serif}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+  header{position:sticky;top:0;z-index:10;background:rgba(12,11,9,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .brand{font-weight:700;letter-spacing:.34em;font-size:15px}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:30px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--bone-dim)}
+  .nav-links a{text-decoration:none}
+  .nav-links a:hover{color:var(--bone)}
+  @media(max-width:640px){.nav-links{display:none}}
+
+  .hero{padding:110px 0 90px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .hero .kicker{font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--accent);margin-bottom:26px}
+  .hero h1{font-size:clamp(52px,9vw,108px);line-height:.98;font-weight:600;letter-spacing:.01em}
+  .hero h1 em{font-style:italic;color:var(--accent)}
+  .hero p.lede{margin-top:30px;max-width:620px;font-size:19px;line-height:1.65;color:var(--bone-dim)}
+  .hero .cta{margin-top:42px;display:flex;gap:16px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:15px 30px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border:1px solid var(--accent);color:var(--ink);background:var(--accent);font-weight:700}
+  .btn.ghost{background:transparent;color:var(--bone);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .hero .watermark{position:absolute;right:-30px;bottom:-58px;font-size:300px;font-weight:800;letter-spacing:.02em;color:rgba(244,239,230,.035);pointer-events:none;line-height:1}
+
+  section{padding:84px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:22px;margin-bottom:44px}
+  .sec-num{font-size:12px;letter-spacing:.3em;color:var(--accent)}
+  .sec-head h2{font-size:clamp(28px,4.4vw,44px);font-weight:600;line-height:1.12}
+  .sec-head h2 em{font-style:italic;color:var(--accent)}
+
+  .law{background:#12100c;border:1px solid var(--line);padding:52px 46px}
+  .law .big{font-size:clamp(24px,3.6vw,36px);line-height:1.35;font-weight:500}
+  .law .big em{color:var(--accent);font-style:italic}
+  .law p{margin-top:20px;color:var(--bone-dim);line-height:1.7;max-width:720px;font-size:16px}
+  @media(max-width:640px){.law{padding:36px 26px}}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{border:1px solid var(--line);padding:34px 30px;background:#100e0b}
+  .card h3{font-size:19px;font-weight:600;margin-bottom:12px}
+  .card h3 span{color:var(--accent);font-family:Georgia,serif;font-style:italic;font-weight:400}
+  .card p{color:var(--bone-dim);line-height:1.65;font-size:15px}
+
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:step}
+  @media(max-width:900px){.flow{grid-template-columns:1fr}}
+  .step{padding:30px 0 0;border-top:2px solid var(--accent-dim)}
+  .step .n{font-family:Georgia,serif;font-style:italic;color:var(--accent);font-size:15px;letter-spacing:.1em}
+  .step h3{margin:10px 0 8px;font-size:18px}
+  .step p{color:var(--bone-dim);line-height:1.6;font-size:15px}
+
+  .maker{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start}
+  @media(max-width:900px){.maker{grid-template-columns:1fr}}
+  .maker p{color:var(--bone-dim);line-height:1.75;font-size:16.5px}
+  .maker p + p{margin-top:16px}
+  .maker .sig{font-family:Georgia,serif;font-style:italic;font-size:22px;color:var(--bone);margin-top:26px}
+  .facts{border:1px solid var(--line);padding:28px}
+  .facts div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .facts div:last-child{border-bottom:none}
+  .facts dt{color:var(--bone-dim);letter-spacing:.08em;text-transform:uppercase;font-size:11.5px;padding-top:2px}
+  .facts dd{font-weight:600;text-align:right}
+
+  .final{padding:100px 0;text-align:center;border-bottom:none}
+  .final h2{font-size:clamp(30px,5vw,52px);font-weight:600;line-height:1.15}
+  .final h2 em{color:var(--accent);font-style:italic}
+  .final p{margin:22px auto 0;max-width:560px;color:var(--bone-dim);line-height:1.7}
+  .final .cta{margin-top:38px}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--bone-dim);font-size:13px}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer .brand{font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">I AM <span>RAW</span></div>
+    <nav class="nav-links">
+      <a href="#law">The Law</a>
+      <a href="#craft">The Craft</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#maker">The Maker</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">A Retouching Companion for Capture One</div>
+    <h1 class="serif">Your hand.<br>Your eye.<br><em>Nothing automatic.</em></h1>
+    <p class="lede">I AM RAW is a retouching companion built by a working photographer for one reason: professional skin work that stays honest. It assists the edits you make — it never replaces them.</p>
+    <div class="cta">
+      <a class="btn" href="#contact">Get in Touch</a>
+      <a class="btn ghost" href="#law">Read the Law</a>
+    </div>
+  </div>
+  <div class="watermark">RAW</div>
+</div>
+
+<section id="law">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">01</div><h2 class="serif">The law of the house: <em>the hand decides</em></h2></div>
+    <div class="law">
+      <div class="big serif">No automatic face lift. No automatic exposure lift. <em>Only your hand edits.</em></div>
+      <p>Most retouching software quietly reshapes your subject the moment you import — smoothing, lifting, “enhancing” faces you never asked it to touch. I AM RAW is built on the opposite rule. Nothing in your photograph changes unless your hand put it there. The tool prepares, guides and refines; the decisions — every single one — remain the photographer's.</p>
+    </div>
+  </div>
+</section>
+
+<section id="craft">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">02</div><h2 class="serif">Built for <em>real skin</em></h2></div>
+    <div class="grid">
+      <div class="card">
+        <h3>Skin, <span>kept real</span></h3>
+        <p>Texture is not a defect. I AM RAW works with the skin that is actually in the frame — pores, character and all — cleaning what distracts and leaving what makes the person themselves.</p>
+      </div>
+      <div class="card">
+        <h3>Body skin, <span>even and calm</span></h3>
+        <p>Arms, shoulders, necklines — the areas clients notice and software usually forgets. Body skin is evened with the same restraint as the face, so the whole portrait reads as one photograph.</p>
+      </div>
+      <div class="card">
+        <h3>Stray hair, <span>handled</span></h3>
+        <p>The flyaways that cost retouchers their evenings. I AM RAW finds and cleans stray strands against the backdrop and the silhouette, so a finished portrait doesn't come back for one loose hair.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="workflow">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">03</div><h2 class="serif">Inside <em>your workflow</em></h2></div>
+    <div class="flow">
+      <div class="step">
+        <div class="n">Step one</div>
+        <h3>Shoot and select in Capture One</h3>
+        <p>Your session runs the way it always has. I AM RAW lives alongside Capture One, where professional RAW work already happens.</p>
+      </div>
+      <div class="step">
+        <div class="n">Step two</div>
+        <h3>Retouch with a guide, not an autopilot</h3>
+        <p>The companion prepares the tedious groundwork and follows your direction on every photograph. You approve, adjust, or reject — nothing ships behind your back.</p>
+      </div>
+      <div class="step">
+        <div class="n">Step three</div>
+        <h3>Deliver portraits that look like people</h3>
+        <p>Finished images your clients recognize as themselves — polished, consistent, and free of the plastic look that gives automated retouching away.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="maker">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">04</div><h2 class="serif">Made by <em>a photographer</em></h2></div>
+    <div class="maker">
+      <div>
+        <p>I AM RAW comes out of I Am Imagery, the studio of Vladimir Reyes Fuentes — a working photographer shooting portraits and events across Long Island and New York. It was not designed in a boardroom. It was built at the retouching desk, night after night, out of one frustration: tools that retouch <em>at</em> the photographer instead of <em>for</em> him.</p>
+        <p>Every rule in the software is a rule from the studio floor. If a feature would change a photograph in a way the photographer didn't choose, it doesn't ship.</p>
+        <div class="sig">— Vladimir Reyes Fuentes, I Am Imagery</div>
+      </div>
+      <dl class="facts">
+        <div><dt>Product</dt><dd>I AM RAW</dd></div>
+        <div><dt>Works with</dt><dd>Capture One</dd></div>
+        <div><dt>Platform</dt><dd>macOS</dd></div>
+        <div><dt>Studio</dt><dd>I Am Imagery</dd></div>
+        <div><dt>Based in</dt><dd>Long Island, New York</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="contact">
+  <div class="wrap">
+    <h2 class="serif">Retouching that answers<br>to <em>the photographer.</em></h2>
+    <p>I AM RAW is in active development and studio testing. Photographers who want to follow the work — or talk about their own retouching desk — are welcome to reach out.</p>
+    <div class="cta">
+      <a class="btn" href="tel:+15165955932">Call (516) 595-5932</a>
+      <a class="btn ghost" href="https://iamimagery.com">iamimagery.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="brand">I AM <span>RAW</span></div>
+    <div>© 2026 I Am Imagery — Iamimagery Creations. All rights reserved.</div>
+    <div>Long Island, New York</div>
+  </div>
+</footer>
+
+</body>
+</html>
