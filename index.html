@@ -5,21 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>I AM RAW — Retouching, Guided by Your Hand</title>
 <meta name="description" content="I AM RAW is a retouching companion for Capture One, built by a working photographer. It never lifts a face or an exposure on its own — every edit stays yours.">
+<link rel="stylesheet" href="https://cdn.smugmug.com/img/fonts/sofia-pro/v2/stylesheet.css">
 <style>
   :root{
-    --ink:#0c0b09; --bone:#f4efe6; --bone-dim:#b8b0a0; --line:#2a2721;
-    --accent:#c9a35f; --accent-dim:#8a6f3c;
+    --ink:#0f0f0f; --panel:#1a1a1a; --bone:#dedede; --bone-dim:#7a7a7a; --line:#2b2b2b;
+    --accent:#cc1e1e; --accent2:#fca059;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{background:var(--ink);color:var(--bone);font-family:"Avenir Next","Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-  .serif{font-family:Georgia,"Times New Roman",serif}
+  body{background:var(--ink);color:var(--bone);font-family:"sofia-pro","Sofia Pro","Avenir Next","Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .serif{font-family:"sofia-pro","Sofia Pro","Avenir Next","Segoe UI",Helvetica,Arial,sans-serif}
   a{color:inherit}
   .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
 
-  header{position:sticky;top:0;z-index:10;background:rgba(12,11,9,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
-  .brand{font-weight:700;letter-spacing:.34em;font-size:15px}
+  header{position:sticky;top:0;z-index:10;background:rgba(15,15,15,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+  .brand{display:flex;align-items:center;gap:14px;font-weight:700;letter-spacing:.34em;font-size:15px}
+  .brand img{height:36px;width:auto;display:block}
   .brand span{color:var(--accent)}
   .nav-links{display:flex;gap:30px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--bone-dim)}
   .nav-links a{text-decoration:none}
@@ -29,37 +31,37 @@
   .hero{padding:110px 0 90px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
   .hero .kicker{font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--accent);margin-bottom:26px}
   .hero h1{font-size:clamp(52px,9vw,108px);line-height:.98;font-weight:600;letter-spacing:.01em}
-  .hero h1 em{font-style:italic;color:var(--accent)}
+  .hero h1 em{font-style:italic;color:var(--accent2)}
   .hero p.lede{margin-top:30px;max-width:620px;font-size:19px;line-height:1.65;color:var(--bone-dim)}
   .hero .cta{margin-top:42px;display:flex;gap:16px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:15px 30px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border:1px solid var(--accent);color:var(--ink);background:var(--accent);font-weight:700}
+  .btn{display:inline-block;padding:15px 30px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border:1px solid var(--accent);color:#fff;background:var(--accent);font-weight:700}
   .btn.ghost{background:transparent;color:var(--bone);border-color:var(--line)}
-  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
-  .hero .watermark{position:absolute;right:-30px;bottom:-58px;font-size:300px;font-weight:800;letter-spacing:.02em;color:rgba(244,239,230,.035);pointer-events:none;line-height:1}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent2)}
+  .hero .watermark{position:absolute;right:-30px;bottom:-58px;font-size:300px;font-weight:800;letter-spacing:.02em;color:rgba(222,222,222,.04);pointer-events:none;line-height:1}
 
   section{padding:84px 0;border-bottom:1px solid var(--line)}
   .sec-head{display:flex;align-items:baseline;gap:22px;margin-bottom:44px}
   .sec-num{font-size:12px;letter-spacing:.3em;color:var(--accent)}
   .sec-head h2{font-size:clamp(28px,4.4vw,44px);font-weight:600;line-height:1.12}
-  .sec-head h2 em{font-style:italic;color:var(--accent)}
+  .sec-head h2 em{font-style:italic;color:var(--accent2)}
 
-  .law{background:#12100c;border:1px solid var(--line);padding:52px 46px}
+  .law{background:var(--panel);border:1px solid var(--line);padding:52px 46px}
   .law .big{font-size:clamp(24px,3.6vw,36px);line-height:1.35;font-weight:500}
-  .law .big em{color:var(--accent);font-style:italic}
+  .law .big em{color:var(--accent2);font-style:italic}
   .law p{margin-top:20px;color:var(--bone-dim);line-height:1.7;max-width:720px;font-size:16px}
   @media(max-width:640px){.law{padding:36px 26px}}
 
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   @media(max-width:900px){.grid{grid-template-columns:1fr}}
-  .card{border:1px solid var(--line);padding:34px 30px;background:#100e0b}
+  .card{border:1px solid var(--line);padding:34px 30px;background:var(--panel)}
   .card h3{font-size:19px;font-weight:600;margin-bottom:12px}
-  .card h3 span{color:var(--accent);font-family:Georgia,serif;font-style:italic;font-weight:400}
+  .card h3 span{color:var(--accent2);font-style:italic;font-weight:400}
   .card p{color:var(--bone-dim);line-height:1.65;font-size:15px}
 
   .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:step}
   @media(max-width:900px){.flow{grid-template-columns:1fr}}
-  .step{padding:30px 0 0;border-top:2px solid var(--accent-dim)}
-  .step .n{font-family:Georgia,serif;font-style:italic;color:var(--accent);font-size:15px;letter-spacing:.1em}
+  .step{padding:30px 0 0;border-top:2px solid var(--accent)}
+  .step .n{font-style:italic;color:var(--accent2);font-size:15px;letter-spacing:.1em}
   .step h3{margin:10px 0 8px;font-size:18px}
   .step p{color:var(--bone-dim);line-height:1.6;font-size:15px}
 
@@ -67,7 +69,7 @@
   @media(max-width:900px){.maker{grid-template-columns:1fr}}
   .maker p{color:var(--bone-dim);line-height:1.75;font-size:16.5px}
   .maker p + p{margin-top:16px}
-  .maker .sig{font-family:Georgia,serif;font-style:italic;font-size:22px;color:var(--bone);margin-top:26px}
+  .maker .sig{font-style:italic;font-size:22px;color:var(--bone);margin-top:26px}
   .facts{border:1px solid var(--line);padding:28px}
   .facts div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
   .facts div:last-child{border-bottom:none}
@@ -76,7 +78,7 @@
 
   .final{padding:100px 0;text-align:center;border-bottom:none}
   .final h2{font-size:clamp(30px,5vw,52px);font-weight:600;line-height:1.15}
-  .final h2 em{color:var(--accent);font-style:italic}
+  .final h2 em{color:var(--accent2);font-style:italic}
   .final p{margin:22px auto 0;max-width:560px;color:var(--bone-dim);line-height:1.7}
   .final .cta{margin-top:38px}
 
@@ -89,7 +91,7 @@
 
 <header>
   <div class="wrap nav">
-    <div class="brand">I AM <span>RAW</span></div>
+    <div class="brand"><img src="https://photos.smugmug.com/photos/i-fKgPRQJ/0/Lbt2547Q2LMXRdNVmLLQ4cFXRMcL7xJWbMjx5jLSF/L/i-fKgPRQJ-L.png" alt="IAMIMAGERY">I AM <span>RAW</span></div>
     <nav class="nav-links">
       <a href="#law">The Law</a>
       <a href="#craft">The Craft</a>
