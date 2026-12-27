@@ -183,13 +183,13 @@
 
   // Shared demo frames
   const FRAMES = [
-    { id: "IAM_0842", rating: 5, pick: "pick", label: "", src: "./assets/studio-portrait.webp", lens: "FE 85mm F1.4 GM", aperture: "f/1.4", shutter: "1/250s", iso: "ISO 100", name: "Studio portrait" },
-    { id: "IAM_0915", rating: 4, pick: "pick", label: "Blue", src: "./assets/arch-interior.webp", lens: "FE 16-35mm F2.8 GM", aperture: "f/8", shutter: "1/60s", iso: "ISO 100", name: "Architecture" },
-    { id: "IAM_1022", rating: 5, pick: "pick", label: "Green", src: "./assets/beauty-closeup.webp", lens: "FE 90mm F2.8 Macro", aperture: "f/2.8", shutter: "1/160s", iso: "ISO 100", name: "Beauty" },
-    { id: "IAM_1104", rating: 4, pick: "pick", label: "Yellow", src: "./assets/wedding-golden.webp", lens: "FE 50mm F1.2 GM", aperture: "f/1.2", shutter: "1/500s", iso: "ISO 100", name: "Wedding" },
-    { id: "IAM_1208", rating: 3, pick: "", label: "Red", src: "./assets/night-detail.webp", lens: "FE 35mm F1.4 GM", aperture: "f/1.4", shutter: "1/60s", iso: "ISO 3200", name: "Night" },
-    { id: "IAM_1310", rating: 5, pick: "pick", label: "Purple", src: "./assets/fashion-editorial.webp", lens: "EXIF not embedded", aperture: "—", shutter: "—", iso: "—", name: "High fashion" },
-    { id: "IAM_1406", rating: 4, pick: "pick", label: "Blue", src: "./assets/swimwear-editorial.webp", lens: "EXIF not embedded", aperture: "—", shutter: "—", iso: "—", name: "Swimwear" },
+    { id: "IAM_0842", rating: 5, pick: "pick", label: "", src: "./assets/portfolio/emerald-editorial.webp", before: "./assets/portfolio/emerald-editorial-before.webp", lens: "FE 85mm F1.4 GM", aperture: "f/1.4", shutter: "1/250s", iso: "ISO 100", name: "Emerald editorial" },
+    { id: "IAM_0915", rating: 4, pick: "pick", label: "Blue", src: "./assets/portfolio/grand-staircase.webp", before: "./assets/portfolio/grand-staircase-before.webp", lens: "FE 16-35mm F2.8 GM", aperture: "f/8", shutter: "1/60s", iso: "ISO 100", name: "Grand staircase" },
+    { id: "IAM_1022", rating: 5, pick: "pick", label: "Green", src: "./assets/portfolio/ruby-radiance.webp", before: "./assets/portfolio/ruby-radiance-before.webp", lens: "FE 90mm F2.8 Macro", aperture: "f/2.8", shutter: "1/160s", iso: "ISO 100", name: "Ruby Radiance" },
+    { id: "IAM_1104", rating: 4, pick: "pick", label: "Yellow", src: "./assets/portfolio/beach-sunset.webp", before: "./assets/portfolio/beach-sunset-before.webp", lens: "FE 50mm F1.2 GM", aperture: "f/1.2", shutter: "1/500s", iso: "ISO 100", name: "Beach sunset" },
+    { id: "IAM_1208", rating: 3, pick: "", label: "Red", src: "./assets/portfolio/studio-noir.webp", lens: "FE 35mm F1.4 GM", aperture: "f/1.4", shutter: "1/60s", iso: "ISO 3200", name: "Studio noir" },
+    { id: "IAM_1310", rating: 5, pick: "pick", label: "Purple", src: "./assets/portfolio/urban-allure.webp", before: "./assets/portfolio/urban-allure-before.webp", lens: "EXIF not embedded", aperture: "—", shutter: "—", iso: "—", name: "Urban Allure" },
+    { id: "IAM_1406", rating: 4, pick: "pick", label: "Blue", src: "./assets/portfolio/leather-chains.webp", before: "./assets/portfolio/leather-chains-before.webp", lens: "EXIF not embedded", aperture: "—", shutter: "—", iso: "—", name: "Leather & chains" },
   ];
   let selectedFrame = 0;
   const PANEL_PHOTO = {
@@ -323,7 +323,10 @@
     const panel = activePanel;
     const setSrc = (el) => { if (el) el.src = f.src; };
     if (panel === "adjust") {
-      document.querySelectorAll(".adjust-only.loupe-img").forEach(setSrc);
+      const raw = document.querySelector(".loupe-raw");
+      const graded = document.getElementById("loupeGraded");
+      if (raw) raw.src = f.before || f.src;
+      if (graded) graded.src = f.src;
     } else if (panel === "tethered") setSrc(document.getElementById("tetherImg"));
     else if (panel === "cull") setSrc(document.getElementById("cullHero"));
     else if (panel === "shape") setSrc(document.getElementById("shapeImg"));
@@ -1017,8 +1020,8 @@
 
   const WORKSPACES = {
     retouch: {
-      src: "./assets/app-retouch.webp?v=portfolio1",
-      alt: "Real I AM RAW macOS Retouch workspace showing the Pantone Green IAMIMAGERY portrait beside the native portrait retouch sliders",
+      src: "./assets/app-retouch.webp?v=nologo297",
+      alt: "Real I AM RAW macOS Retouch workspace showing the logo-free emerald editorial IAMIMAGERY portrait beside the native portrait retouch sliders",
       items: [
         { k: "34 NATIVE SLIDERS", p: "Skin, Dodge &amp; Burn, Eyes, Mouth, and Hair grouped with real-time <code>Safe-Batch</code>, <code>Review</code>, and <code>Per-Image</code> guardrails." },
         { k: "PROTECTED MARKS QUEUE", p: "Moles, scars, and uncertain marks stay protected automatically until you explicitly click <code>Unprotect</code> in the right Review Queue." },
@@ -1035,7 +1038,7 @@
       ]
     },
     cull: {
-      src: "./assets/app-cull.webp",
+      src: "./assets/app-cull.webp?v=variety297",
       alt: "Real I AM RAW macOS AI Burst Cull workspace showing side-by-side burst frame comparison with Apple Vision Keeper and Alternate confidence badges",
       items: [
         { k: "APPLE VISION BURST CULL", p: "Automatically groups rapid bursts and scores sharpness, duplicates, and exposure locally with zero cloud upload." },
@@ -1044,7 +1047,7 @@
       ]
     },
     library: {
-      src: "./assets/app-library.webp",
+      src: "./assets/app-library.webp?v=variety297",
       alt: "Real I AM RAW macOS Library workspace showing Projects, Session folders, Favorites, Smart albums, and contact sheet grid with keeper badges and star ratings",
       items: [
         { k: "120.9ms COLD FOLDER OPEN", p: "Open a 520-RAW shoot directly from disk or card without waiting for slow catalog imports." },
@@ -1083,4 +1086,41 @@
   triggers.forEach(btn => {
     btn.addEventListener("click", () => selectWorkspace(btn.getAttribute("data-real-ws")));
   });
+
+  const BA_PAIRS = [
+    { name: "Emerald editorial", before: "./assets/portfolio/emerald-editorial-before.webp", after: "./assets/portfolio/emerald-editorial.webp" },
+    { name: "Leather & chains", before: "./assets/portfolio/leather-chains-before.webp", after: "./assets/portfolio/leather-chains.webp" },
+    { name: "Urban Allure", before: "./assets/portfolio/urban-allure-before.webp", after: "./assets/portfolio/urban-allure.webp" },
+    { name: "Ruby Radiance", before: "./assets/portfolio/ruby-radiance-before.webp", after: "./assets/portfolio/ruby-radiance.webp" },
+    { name: "Beach sunset", before: "./assets/portfolio/beach-sunset-before.webp", after: "./assets/portfolio/beach-sunset.webp" },
+    { name: "Grand staircase", before: "./assets/portfolio/grand-staircase-before.webp", after: "./assets/portfolio/grand-staircase.webp" },
+  ];
+  let activePair = 0;
+  function showBeforeAfterPair(index) {
+    const pair = BA_PAIRS[index];
+    if (!pair) return;
+    activePair = index;
+    if (activePanel !== "adjust") setPanel("adjust");
+    const raw = document.querySelector(".loupe-raw");
+    const graded = document.getElementById("loupeGraded");
+    if (raw) raw.src = pair.before;
+    if (graded) graded.src = pair.after;
+    renderBeforeAfterPairs();
+  }
+  function renderBeforeAfterPairs() {
+    const bar = document.getElementById("baPairs");
+    if (!bar) return;
+    bar.querySelectorAll(".ba-pair").forEach((n) => n.remove());
+    BA_PAIRS.forEach((pair, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "ba-pair" + (i === activePair ? " is-active" : "");
+      b.setAttribute("aria-label", pair.name + " before and after");
+      b.innerHTML = '<img src="' + pair.after + '" alt="" /><span>' + pair.name + "</span>";
+      b.addEventListener("click", () => showBeforeAfterPair(i));
+      bar.appendChild(b);
+    });
+  }
+  renderBeforeAfterPairs();
+
 })();

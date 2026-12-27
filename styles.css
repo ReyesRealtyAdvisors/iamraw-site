@@ -1392,3 +1392,10 @@ input.loupe-range[type="range"] {
 }
 
 @media (max-width: 820px) { .section-sub { grid-column: auto; } }
+
+.loupe-img { object-fit: contain; object-position: center center; background: #0b0b0c; }
+.ba-pairs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 4px; }
+.ba-pairs-label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #d6c39a; margin-right: 6px; }
+.ba-pair { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(214,195,154,0.35); background: #141416; color: #f4f1ea; border-radius: 999px; padding: 4px 10px 4px 4px; cursor: pointer; font: inherit; font-size: 12px; }
+.ba-pair img { width: 28px; height: 28px; object-fit: cover; border-radius: 50%; }
+.ba-pair.is-active { border-color: #d6c39a; box-shadow: 0 0 0 1px #d6c39a inset; }

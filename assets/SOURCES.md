@@ -38,7 +38,7 @@ Unaltered Retina window captures from one I AM RAW session, using IAMIMAGERY por
 
 | File | Photo | Workspace |
 | --- | --- | --- |
-| app-retouch.webp | Pantone Green | Retouch |
+| app-retouch.webp | Emerald editorial, logo removed | Retouch |
 | app-aiedit.webp | Leather with chains and necklace | AI Edit and Studio Agent |
 | app-export.webp | Urban Allure | Output / export tools |
 

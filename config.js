@@ -7,7 +7,7 @@ window.IMRAW_CONFIG = {
   dmgFilename: "IAMRaw-1.4.1.dmg",
   downloadUrl: "https://github.com/ReyesRealtyAdvisors/iamraw-site/releases/latest/download/IAMRaw-1.4.1.dmg",
   checkout: {
-    license: "https://buy.stripe.com/00w8wQ0jB0oE0JZ7ENfEk04",             // $300 Perpetual (3 Macs)
+    license: "https://buy.stripe.com/8x27sMc2j9ZecsHcZ7fEk07",             // $297 Perpetual (3 Macs)
     subscriptionMonthly: "https://buy.stripe.com/5kQbJ27M3gnC3Wb4sBfEk05", // $19/mo Subscription (3 Macs)
     subscriptionAnnual: "https://buy.stripe.com/cNi5kE6HZgnCdwLbV3fEk06",  // $149/yr Subscription (3 Macs, save 35%)
     billingPortal: "https://billing.stripe.com/p/login/9B600k0jB5IY0JZ1gpfEk00",
