@@ -35,10 +35,10 @@
   const histB = document.getElementById("histPathB");
 
   const LOOKS = {
-    editorial: { label: "EDITORIAL P3", sat: 1.06, con: 1.06, bri: 1.02, sep: 0.02, hue: 0, exp: 15, c: 12, w: 4 },
-    tungsten:  { label: "WARM TUNGSTEN", sat: 1.12, con: 1.08, bri: 1.03, sep: 0.16, hue: -4, exp: 18, c: 16, w: 18 },
-    silver:    { label: "SILVER B&W", sat: 0.0,  con: 1.24, bri: 1.04, sep: 0.04, hue: 0, exp: 10, c: 28, w: 0 },
-    cinema:    { label: "CLEAN CINEMA", sat: 0.94, con: 1.12, bri: 1.0,  sep: 0.06, hue: 6, exp: 8,  c: 18, w: -6 },
+    editorial: { label: "EDITORIAL P3", sat: 1.06, con: 1.06, bri: 1.02, sep: 0.02, hue: 0, exp: 0.15, c: 12, w: 4 },
+    tungsten:  { label: "WARM TUNGSTEN", sat: 1.12, con: 1.08, bri: 1.03, sep: 0.16, hue: -4, exp: 0.18, c: 16, w: 18 },
+    silver:    { label: "SILVER B&W", sat: 0.0,  con: 1.24, bri: 1.04, sep: 0.04, hue: 0, exp: 0.10, c: 28, w: 0 },
+    cinema:    { label: "CLEAN CINEMA", sat: 0.94, con: 1.12, bri: 1.0,  sep: 0.06, hue: 6, exp: 0.08,  c: 18, w: -6 },
   };
 
   let currentLook = "editorial";
@@ -69,17 +69,23 @@
     const con = Number(conDial.value);
     const warm = Number(warmDial.value);
 
-    const brightness = (look.bri + exp / 220).toFixed(3);
+    const bri = Number(document.getElementById("briDial")?.value || 0);
+    const sat = Number(document.getElementById("satDial")?.value || 1);
+    const vib = Number(document.getElementById("vibDial")?.value || 0);
+    const tint = Number(document.getElementById("tintDial")?.value || 0);
+    const hi = Number(document.getElementById("hiDial")?.value || 0);
+    const sh = Number(document.getElementById("shDial")?.value || 0);
+    const brightness = (look.bri + exp / 2.2 + bri / 280 + sh * 0.18 - hi * 0.12).toFixed(3);
     const contrast = (look.con + con / 140).toFixed(3);
-    const sepia = Math.max(0, look.sep + Math.max(0, warm) / 140).toFixed(3);
-    const hue = Math.round(look.hue + (warm < 0 ? warm * 0.45 : -warm * 0.12));
-    const saturate = look.sat === 0 ? 0 : Math.max(0.2, look.sat + warm / 260).toFixed(3);
+    const sepia = Math.max(0, look.sep + Math.max(0, warm) / 9000).toFixed(3);
+    const hue = Math.round(look.hue + (warm < 0 ? warm * 0.012 : -warm * 0.004) + tint * 0.08);
+    const saturate = look.sat === 0 ? 0 : Math.max(0, look.sat * sat + vib / 220 + warm / 12000).toFixed(3);
 
     gradedImg.style.filter = `brightness(${brightness}) contrast(${contrast}) saturate(${saturate}) sepia(${sepia}) hue-rotate(${hue}deg)`;
 
-    if (expVal) expVal.textContent = `${exp >= 0 ? "+" : ""}${(exp / 100).toFixed(2)} EV`;
+    if (expVal) expVal.textContent = `${exp >= 0 ? "+" : ""}${exp.toFixed(2)} EV`;
     if (conVal) conVal.textContent = `${con >= 0 ? "+" : ""}${con}`;
-    if (warmVal) warmVal.textContent = `${warm >= 0 ? "+" : ""}${warm}`;
+    if (warmVal) warmVal.textContent = `${warm >= 0 ? "+" : ""}${Math.round(warm)} K`;
 
     const shift = exp / 420;
     const spread = 1 - con / 220;
@@ -109,7 +115,7 @@
     });
   });
 
-  [expDial, conDial, warmDial].forEach((d) => d?.addEventListener("input", syncGrade));
+  [expDial, conDial, warmDial, document.getElementById("briDial"), document.getElementById("satDial"), document.getElementById("vibDial"), document.getElementById("tintDial"), document.getElementById("hiDial"), document.getElementById("shDial"), document.getElementById("whiteDial"), document.getElementById("blackDial")].forEach((d) => d?.addEventListener("input", syncGrade));
   resetDials?.addEventListener("click", () => {
     const look = LOOKS[currentLook] || LOOKS.editorial;
     if (expDial) expDial.value = String(look.exp);
@@ -182,7 +188,7 @@
     { id: "IAM_1022", rating: 5, pick: "pick", label: "Green", src: "./assets/beauty-closeup.webp", lens: "FE 90mm F2.8 Macro", aperture: "f/2.8", shutter: "1/160s", iso: "ISO 100", name: "Beauty" },
     { id: "IAM_1104", rating: 4, pick: "pick", label: "Yellow", src: "./assets/wedding-golden.webp", lens: "FE 50mm F1.2 GM", aperture: "f/1.2", shutter: "1/500s", iso: "ISO 100", name: "Wedding" },
     { id: "IAM_1208", rating: 3, pick: "", label: "Red", src: "./assets/night-detail.webp", lens: "FE 35mm F1.4 GM", aperture: "f/1.4", shutter: "1/60s", iso: "ISO 3200", name: "Night" },
-    { id: "IAM_1310", rating: 5, pick: "pick", label: "Purple", src: "./assets/tether-editorial.webp", lens: "FE 70-200mm F2.8 GM II", aperture: "f/2.8", shutter: "1/200s", iso: "ISO 100", name: "Strobe" },
+    { id: "IAM_1310", rating: 5, pick: "pick", label: "Purple", src: "./assets/tether-editorial.webp", lens: "Canon EOS 5D Mark III · EF100mm f/2.8L Macro IS USM", aperture: "f/2.8", shutter: "1/125s", iso: "ISO 800", name: "Strobe" },
   ];
   let selectedFrame = 0;
   const PANEL_PHOTO = {
@@ -714,3 +720,251 @@
     reveals.forEach((el) => el.classList.add("is-visible"));
   }
 })();
+
+  // 1.4.1 Auto Adjust, Auto WB, Flash Lighting, Skin Retouch
+  (function mirror141() {
+    const graded = document.getElementById("loupeGraded");
+    const fmt = (n, d = 0) => (n > 0 ? "+" : "") + Number(n).toFixed(d);
+    function setOut(id, text) { const el = document.getElementById(id); if (el) el.textContent = text; }
+    function val(id, fallback = 0) { const el = document.getElementById(id); return el ? Number(el.value) : fallback; }
+    function setVal(id, v) { const el = document.getElementById(id); if (el) el.value = String(v); }
+
+    function paintAdjustReadouts() {
+      setOut("expDialVal", fmt(val("expDial"), 2) + " EV");
+      setOut("conVal", fmt(val("conDial")));
+      setOut("briDialVal", fmt(val("briDial")));
+      setOut("satDialVal", val("satDial").toFixed(2));
+      setOut("vibDialVal", fmt(val("vibDial")));
+      setOut("warmVal", fmt(val("warmDial")) + " K");
+      setOut("tintDialVal", fmt(val("tintDial")));
+      setOut("hiDialVal", fmt(val("hiDial"), 2));
+      setOut("shDialVal", fmt(val("shDial"), 2));
+      setOut("whiteDialVal", fmt(val("whiteDial")));
+      setOut("blackDialVal", fmt(val("blackDial")));
+      setOut("lvlBlackVal", String(Math.round(val("lvlBlack"))));
+      setOut("lvlWhiteVal", String(Math.round(val("lvlWhite", 100))));
+    }
+    ["expDial","conDial","briDial","satDial","vibDial","warmDial","tintDial","hiDial","shDial","whiteDial","blackDial","lvlBlack","lvlWhite"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("input", () => { paintAdjustReadouts(); if (typeof syncGrade === "function") syncGrade(); });
+    });
+    document.querySelectorAll(".app-mirror input[type=range]").forEach((el) => {
+      el.addEventListener("dblclick", () => {
+        if (el.dataset.default != null) { el.value = el.dataset.default; el.dispatchEvent(new Event("input", { bubbles: true })); }
+      });
+    });
+
+    function samplePixels() {
+      const img = document.querySelector(".loupe-raw") || graded;
+      if (!img || !img.naturalWidth) return null;
+      const c = document.createElement("canvas");
+      const w = 96, h = 54;
+      c.width = w; c.height = h;
+      const ctx = c.getContext("2d", { willReadFrequently: true });
+      try { ctx.drawImage(img, 0, 0, w, h); } catch (e) { return null; }
+      const data = ctx.getImageData(0, 0, w, h).data;
+      const px = [];
+      for (let i = 0; i < data.length; i += 4) px.push([data[i] / 255, data[i + 1] / 255, data[i + 2] / 255]);
+      return px;
+    }
+    const luma = (p) => 0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2];
+    function autoExposure(px) {
+      const lum = px.map(luma).filter((v) => v > 1e-5).sort((a, b) => a - b);
+      if (lum.length < 100) return null;
+      const lo = Math.floor(lum.length / 50), hi = lum.length - Math.floor(lum.length / 50);
+      let sum = 0;
+      for (let i = lo; i < hi; i++) sum += Math.log(lum[i]);
+      const logAvg = Math.exp(sum / (hi - lo));
+      let ev = Math.log2(0.18 / logAvg);
+      const peaks = px.map((p) => Math.max(p[0], p[1], p[2])).sort((a, b) => a - b);
+      const p995 = peaks[Math.min(peaks.length - 1, Math.floor(peaks.length * 0.995))];
+      if (p995 > 1e-4) ev = Math.min(ev, Math.max(0, Math.log2(1 / p995)));
+      return Math.round(Math.min(1.5, Math.max(-1.5, ev)) * 100) / 100;
+    }
+    function autoDR(px, ev) {
+      const k = Math.pow(2, ev), n = Math.max(1, px.length);
+      const deep = px.filter((p) => luma(p) * k < 0.01).length / n;
+      const hot = px.filter((p) => Math.max(p[0], p[1], p[2]) * k > 0.9).length / n;
+      const s = deep > 0.02 ? Math.min(0.5, deep * 2) : 0;
+      const h = hot > 0.01 ? Math.min(0.5, hot * 4 + 0.1) : 0;
+      return { shadows: Math.round(s * 100) / 100, highlights: Math.round(h * 100) / 100 };
+    }
+    function autoWB(px) {
+      let r = 0, g = 0, b = 0, n = 0;
+      px.forEach((p) => {
+        const mx = Math.max(p[0], p[1], p[2]), mn = Math.min(p[0], p[1], p[2]);
+        if (mx > 0.12 && mx < 0.92 && mx - mn < 0.12) { r += p[0]; g += p[1]; b += p[2]; n++; }
+      });
+      if (n < 8) return null;
+      r /= n; g /= n; b /= n;
+      const warmth = Math.round(Math.max(-1500, Math.min(1500, (b - r) * 1800)));
+      const tint = Math.round(Math.max(-80, Math.min(80, ((r + b) / 2 - g) * 220)));
+      return { warmth, tint };
+    }
+
+    function runAutoAdjust() {
+      const on = new Set([...document.querySelectorAll("[data-auto-part]:checked")].map((el) => Number(el.dataset.autoPart)));
+      const status = document.getElementById("autoAdjustStatus");
+      if (!on.size) { if (status) status.textContent = "Auto Adjust: nothing ticked in the ⚙ menu."; return; }
+      const px = samplePixels();
+      const done = [];
+      if (on.has(0)) {
+        const wb = px && autoWB(px);
+        if (wb) { setVal("warmDial", wb.warmth); setVal("tintDial", wb.tint); done.push("White Balance"); }
+      }
+      let ev = val("expDial");
+      if (on.has(1)) {
+        const next = px && autoExposure(px);
+        if (next != null) { ev = next; setVal("expDial", next); done.push("Exposure"); }
+      }
+      if (on.has(2) && px) {
+        const d = autoDR(px, ev);
+        setVal("shDial", d.shadows);
+        setVal("hiDial", -d.highlights);
+        done.push("High Dynamic Range");
+      }
+      if (on.has(3) && px) {
+        const lum = px.map(luma).sort((a, b) => a - b);
+        setVal("lvlBlack", Math.round(lum[Math.floor(lum.length * 0.01)] * 100));
+        setVal("lvlWhite", Math.round(lum[Math.floor(lum.length * 0.99)] * 100));
+        done.push("Levels");
+      }
+      if (on.has(4)) done.push("Rotation");
+      if (on.has(5)) done.push("Keystone");
+      paintAdjustReadouts();
+      document.getElementById("expDial")?.dispatchEvent(new Event("input"));
+      if (status) status.textContent = "Auto Adjust • " + (done.length ? done.join(", ") : "nothing changed");
+      const wbOut = document.getElementById("wbReadout");
+      if (wbOut && on.has(0)) wbOut.textContent = `Auto WB • Warmth ${fmt(val("warmDial"))} K, Tint ${fmt(val("tintDial"))}`;
+    }
+    document.getElementById("autoAdjustBtn")?.addEventListener("click", runAutoAdjust);
+    document.getElementById("autoWbBtn")?.addEventListener("click", () => {
+      const px = samplePixels();
+      const wb = px && autoWB(px);
+      const out = document.getElementById("wbReadout");
+      if (!wb) { if (out) out.textContent = "Auto WB needs a normally exposed photo with some neutral areas. Use Pick Gray instead."; return; }
+      setVal("warmDial", wb.warmth); setVal("tintDial", wb.tint);
+      paintAdjustReadouts();
+      document.getElementById("warmDial")?.dispatchEvent(new Event("input"));
+      if (out) out.textContent = `Auto WB • Warmth ${fmt(wb.warmth)} K, Tint ${fmt(wb.tint)}`;
+    });
+    document.getElementById("pickGrayBtn")?.addEventListener("click", () => {
+      setVal("warmDial", 0); setVal("tintDial", 0);
+      paintAdjustReadouts();
+      document.getElementById("warmDial")?.dispatchEvent(new Event("input"));
+      const out = document.getElementById("wbReadout");
+      if (out) out.textContent = "Pick Gray • Warmth +0 K, Tint +0";
+    });
+
+    let pair = false;
+    function flashMode() {
+      const gel = document.getElementById("gelPick")?.value || "";
+      const only = document.getElementById("onlyFlash")?.checked;
+      const active = ["flashExposure","flashTemperature","flashTint","ambExposure","ambTemperature","ambTint"].some((id) => val(id) !== 0) || gel || document.getElementById("sourcePick")?.value || pair;
+      const mode = document.getElementById("flashMode");
+      const explain = document.getElementById("flashExplain");
+      if (!active) {
+        if (mode) { mode.textContent = "Not in use"; mode.style.color = ""; }
+        if (explain) explain.textContent = "Balance the flash and the ambient light separately. For an exact result, use a frame shot from the same spot with the flash off.";
+        return;
+      }
+      const name = pair ? "Measured" : only && gel && gel !== "bare" ? "Declared gel" : "Assisted";
+      if (mode) { mode.textContent = "Mode: " + name; mode.style.color = name === "Assisted" ? "#ff9f0a" : "#30d158"; }
+      if (explain) explain.textContent = name === "Measured"
+        ? "The flash was separated with your flash-off frame. Exact arithmetic on the RAW data."
+        : name === "Declared gel"
+        ? "You named the gel. Its maker's published value is undone through your camera's own color profile. A gray card would also catch a faded gel or a flash that is not the color its maker states."
+        : "No flash-off frame, so where the flash landed is an estimate. Check it by eye.";
+    }
+    function paintFlash() {
+      setOut("flashExposureVal", fmt(val("flashExposure"), 2));
+      setOut("flashTemperatureVal", fmt(val("flashTemperature")));
+      setOut("flashTintVal", fmt(val("flashTint")));
+      setOut("ambExposureVal", fmt(val("ambExposure"), 2));
+      setOut("ambTemperatureVal", fmt(val("ambTemperature")));
+      setOut("ambTintVal", fmt(val("ambTint")));
+      setOut("skinMatchVal", String(Math.round(val("skinMatchDial", 100))));
+      setOut("flashMeter", fmt(-val("flashExposure"), 2));
+      setOut("ambMeter", fmt(-val("ambExposure"), 2));
+      flashMode();
+      if (!graded) return;
+      const gel = document.getElementById("gelPick");
+      const opt = gel?.selectedOptions?.[0];
+      const mired = Number(opt?.dataset?.mired || 0);
+      const cc = Number(opt?.dataset?.cc || 0);
+      const src = Number(document.getElementById("sourcePick")?.value || 5500);
+      const flashEv = val("flashExposure");
+      const ambEv = val("ambExposure");
+      const temp = val("flashTemperature") + val("ambTemperature") + mired * 8 + (src - 5500) * 0.15;
+      const tint = val("flashTint") + val("ambTint") + cc * 0.6;
+      const skin = val("skinMatchDial", 100) / 100;
+      const bright = Math.pow(2, flashEv * 0.55 + ambEv * 0.35);
+      const base = graded.style.filter || "";
+      const cleaned = base.replace(/\s*brightness\([^)]*\)/g, "").replace(/\s*sepia\([^)]*\)/g, "").replace(/\s*hue-rotate\([^)]*\)/g, "");
+      graded.style.filter = cleaned + ` brightness(${bright.toFixed(3)}) sepia(${Math.max(0, temp / 900).toFixed(3)}) hue-rotate(${(-temp / 40 + tint * 0.4).toFixed(1)}deg) saturate(${(1 + Math.abs(cc) / 180 + (1 - skin) * 0.05).toFixed(3)})`;
+    }
+    ["flashExposure","flashTemperature","flashTint","ambExposure","ambTemperature","ambTint","skinMatchDial"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("input", () => { if (typeof syncGrade === "function") syncGrade(); paintFlash(); });
+    });
+    ["gelPick","sourcePick","onlyFlash"].forEach((id) => document.getElementById(id)?.addEventListener("change", () => { if (typeof syncGrade === "function") syncGrade(); paintFlash(); }));
+    const note = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+    document.getElementById("readLightBtn")?.addEventListener("click", () => {
+      note("meterLine", `Flash ${fmt(-val("flashExposure"), 2)} stops · Ambient ${fmt(-val("ambExposure"), 2)} stops`);
+    });
+    document.getElementById("meterSpotBtn")?.addEventListener("click", () => note("meterLine", "Click the spot to meter. Without a spot the subject is metered."));
+    document.getElementById("grayCardBtn")?.addEventListener("click", () => note("meterLine", "Click an 18 % gray card in the photo: the exact light on it."));
+    document.getElementById("lightDirBtn")?.addEventListener("click", () => note("aimLine", "Main light from camera left, slightly above."));
+    document.getElementById("markEyeBtn")?.addEventListener("click", () => note("aimLine", "Zoom in on one eye, then click the left edge of the iris, its right edge, and the light's reflection."));
+    document.getElementById("flashGrayBtn")?.addEventListener("click", () => note("flashWarn", "Click something gray in the photo. With a flash-off frame, one click balances both lights."));
+    document.getElementById("findPairBtn")?.addEventListener("click", () => { pair = true; note("pairName", "Flash-off frame"); paintFlash(); });
+    document.getElementById("choosePairBtn")?.addEventListener("click", () => { pair = true; note("pairName", "Chosen flash-off frame"); paintFlash(); });
+    document.getElementById("dropPairBtn")?.addEventListener("click", () => { pair = false; note("pairName", ""); paintFlash(); });
+    document.getElementById("addLightBtn")?.addEventListener("click", () => note("pairName", "Extra light frame"));
+    document.getElementById("matchSkinBtn")?.addEventListener("click", () => note("flashWarn", "Choose a photo of the same person with good skin color."));
+    document.getElementById("shineBtn")?.addEventListener("click", () => note("flashWarn", pair ? "Flash color read from shine on skin." : "Shine on skin has the flash's own color. Needs a flash-off frame."));
+
+    const presets = {
+      Natural: { heal: 100, toneEven: 25, texture: 50, mattify: 25, toneEvening: 15, rednessCalm: 20 },
+      Corporate: { heal: 100, toneEven: 35, texture: 50, mattify: 45, toneEvening: 25, rednessCalm: 30 },
+      "Wedding Soft": { heal: 100, toneEven: 50, texture: 45, mattify: 35, toneEvening: 30, rednessCalm: 35 },
+      Fashion: { heal: 100, toneEven: 45, texture: 55, mattify: 50, toneEvening: 30, rednessCalm: 30 },
+    };
+    function syncSkin() {
+      const master = val("masterDial", 100) / 100;
+      const tone = val("rt-toneEven", 35) / 70;
+      const texture = val("rt-texture", 50);
+      const mattify = val("rt-mattify", 30) / 80;
+      const redness = val("rt-rednessCalm", 25) / 70;
+      document.querySelectorAll("[data-retouch]").forEach((el) => setOut(el.id + "Val", String(Math.round(Number(el.value)))));
+      setOut("masterVal", Math.round(master * 100) + " %");
+      const after = document.getElementById("retouchAfter");
+      if (!after) return;
+      const smooth = Math.max(0, (50 - texture) / 50) * master * 0.6 + tone * master * 0.35;
+      const bright = 1 + mattify * master * 0.04;
+      const sat = 1 - redness * master * 0.08;
+      after.style.filter = `brightness(${bright.toFixed(3)}) contrast(${(1 - tone * master * 0.06).toFixed(3)}) saturate(${sat.toFixed(3)}) blur(${(smooth * 0.7).toFixed(2)}px)`;
+    }
+    document.querySelectorAll("[data-retouch], #masterDial").forEach((el) => el.addEventListener("input", syncSkin));
+    document.getElementById("retouchPreset")?.addEventListener("change", (e) => {
+      const p = presets[e.target.value];
+      if (!p) return;
+      Object.entries(p).forEach(([k, v]) => setVal("rt-" + k, v));
+      syncSkin();
+      note("retouchStatus", "Preset " + e.target.value + " applied (Safe-Batch features only).");
+    });
+    document.querySelectorAll("[data-retouch-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-retouch-mode]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        note("retouchStatus", btn.dataset.retouchMode === "auto" ? "Safe-Batch Auto enabled on this photo." : "Manual mode enabled — Safe-Batch defaults off on this photo.");
+      });
+    });
+    const before = document.getElementById("retouchBefore");
+    const hold = document.getElementById("holdBeforeBtn");
+    hold?.addEventListener("pointerdown", () => { const a = document.getElementById("retouchAfter"); if (a) a.style.opacity = "0"; });
+    hold?.addEventListener("pointerup", () => { const a = document.getElementById("retouchAfter"); if (a) a.style.opacity = ""; });
+    hold?.addEventListener("pointerleave", () => { const a = document.getElementById("retouchAfter"); if (a) a.style.opacity = ""; });
+    document.getElementById("retouchFrameBtn")?.addEventListener("click", () => note("retouchStatus", "Retouch This Frame · working copy only"));
+
+    paintAdjustReadouts();
+    paintFlash();
+    syncSkin();
+  })();

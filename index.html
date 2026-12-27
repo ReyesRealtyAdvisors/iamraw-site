@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=1.4.1-r4" />
+  <link rel="stylesheet" href="./styles.css?v=1.4.1-r5" />
 
   <script type="application/ld+json">
   {
@@ -197,7 +197,7 @@
         </div>
 
         <!-- Interactive Darkroom Centerpiece -->
-        <div class="darkroom-stage reveal" id="darkroom">
+        <div class="darkroom-stage reveal app-mirror" id="darkroom">
           <div class="window-chrome">
             <div class="window-dots" aria-hidden="true">
               <span></span><span></span><span></span>
@@ -241,8 +241,8 @@
                 <img
                   src="./assets/studio-portrait.webp"
                   alt="Editorial studio portrait in I AM RAW darkroom showing linear RAW sensor output versus graded studio finish"
-                  width="1280"
-                  height="720"
+                  width="1600"
+                  height="900"
                   class="loupe-img loupe-raw adjust-only"
                   draggable="false"
                   fetchpriority="high"
@@ -251,8 +251,8 @@
                 <img
                   src="./assets/studio-portrait.webp"
                   alt=""
-                  width="1280"
-                  height="720"
+                  width="1600"
+                  height="900"
                   class="loupe-img loupe-graded adjust-only"
                   id="loupeGraded"
                   draggable="false"
@@ -282,36 +282,36 @@
 
                 <div class="canvas-layer tether-layer" data-canvas="tethered" hidden>
                   <div class="tether-live" id="tetherLive">STANDBY</div>
-                  <img src="./assets/tether-editorial.webp" alt="Commercial studio strobe portrait used for tethered capture" id="tetherImg" width="1280" height="720" class="loupe-img" draggable="false" />
+                  <img src="./assets/tether-editorial.webp" alt="Commercial studio strobe portrait used for tethered capture" id="tetherImg" width="1600" height="900" class="loupe-img" draggable="false" />
                   <div class="tether-badge" id="tetherBadge">Camera not started</div>
                 </div>
 
                 <div class="canvas-layer" data-canvas="cull" hidden>
-                  <img src="./assets/wedding-golden.webp" alt="Golden-hour wedding portrait in the cull loupe" width="1280" height="720" class="loupe-img" id="cullHero" draggable="false" />
+                  <img src="./assets/wedding-golden.webp" alt="Golden-hour wedding portrait in the cull loupe" width="1600" height="900" class="loupe-img" id="cullHero" draggable="false" />
                   <div class="cull-readout" id="cullReadout">IAM_0842.ARW · Unrated</div>
                   <div class="filmstrip" id="cullStrip"></div>
                 </div>
 
                 <div class="canvas-layer" data-canvas="shape" hidden>
-                  <img src="./assets/arch-interior.webp" alt="Architectural interior used to show crop, rotation, and keystone" width="1280" height="720" class="loupe-img" id="shapeImg" draggable="false" />
+                  <img src="./assets/arch-interior.webp" alt="Architectural interior used to show crop, rotation, and keystone" width="1600" height="900" class="loupe-img" id="shapeImg" draggable="false" />
                   <div class="crop-box" id="cropBox" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
                 </div>
 
                 <div class="canvas-layer" data-canvas="style" hidden>
-                  <img src="./assets/studio-portrait.webp" alt="Style and preset preview" width="1280" height="720" class="loupe-img" id="styleImg" draggable="false" />
+                  <img src="./assets/studio-portrait.webp" alt="Style and preset preview" width="1600" height="900" class="loupe-img" id="styleImg" draggable="false" />
                   <div class="loupe-tag loupe-tag-right" id="styleTag">STYLES &amp; PRESETS</div>
                 </div>
 
                 <div class="canvas-layer" data-canvas="layers" hidden>
-                  <img src="./assets/beauty-closeup.webp" alt="Beauty close-up used to show skin, hair, and background layers" width="1280" height="720" class="loupe-img" id="layersImg" draggable="false" />
+                  <img src="./assets/beauty-closeup.webp" alt="Beauty close-up used to show skin, hair, and background layers" width="1600" height="900" class="loupe-img" id="layersImg" draggable="false" />
                   <div class="mask-region mask-skin" id="maskSkin" aria-hidden="true"></div>
                   <div class="mask-region mask-hair" id="maskHair" aria-hidden="true"></div>
                   <div class="mask-region mask-bg" id="maskBg" aria-hidden="true"></div>
                 </div>
 
                 <div class="canvas-layer" data-canvas="retouch" hidden>
-                  <img src="./assets/beauty-closeup.webp" alt="Beauty close-up before retouch" id="retouchBefore" width="1280" height="720" class="loupe-img retouch-before" draggable="false" />
-                  <img src="./assets/beauty-closeup.webp" alt="Beauty close-up after retouch" width="1280" height="720" class="loupe-img" id="retouchAfter" draggable="false" />
+                  <img src="./assets/beauty-closeup.webp" alt="Beauty close-up before retouch" id="retouchBefore" width="1600" height="900" class="loupe-img retouch-before" draggable="false" />
+                  <img src="./assets/beauty-closeup.webp" alt="Beauty close-up after retouch" width="1600" height="900" class="loupe-img" id="retouchAfter" draggable="false" />
                   <div class="loupe-divider" id="retouchDivider" style="left: 50%;"><div class="loupe-knob" aria-hidden="true"><span>‹</span><span>›</span></div></div>
                   <div class="loupe-tag loupe-tag-left">BEFORE</div>
                   <div class="loupe-tag loupe-tag-right">RETOUCH</div>
@@ -319,12 +319,12 @@
                 </div>
 
                 <div class="canvas-layer" data-canvas="refine" hidden>
-                  <img src="./assets/night-detail.webp" alt="Night street portrait used to show sharpening, noise reduction, and grain" width="1280" height="720" class="loupe-img" id="refineImg" draggable="false" />
+                  <img src="./assets/night-detail.webp" alt="Night street portrait used to show sharpening, noise reduction, and grain" width="1600" height="900" class="loupe-img" id="refineImg" draggable="false" />
                   <div class="grain-layer" id="grainLayer" aria-hidden="true"></div>
                 </div>
 
                 <div class="canvas-layer" data-canvas="aiedit" hidden>
-                  <img src="./assets/tether-editorial.webp" alt="Studio strobe portrait used for AI Edit samples" width="1280" height="720" class="loupe-img" id="aiImg" draggable="false" />
+                  <img src="./assets/tether-editorial.webp" alt="Studio strobe portrait used for AI Edit samples" width="1600" height="900" class="loupe-img" id="aiImg" draggable="false" />
                   <div class="loupe-tag loupe-tag-left" id="aiProviderTag">CLAUDE</div>
                   <div class="loupe-tag loupe-tag-right" id="aiTag">AI EDIT</div>
                   <div class="ai-hist" aria-hidden="true">
@@ -339,12 +339,12 @@
                 </div>
 
                 <div class="canvas-layer" data-canvas="review" hidden>
-                  <img src="./assets/wedding-golden.webp" alt="Golden-hour wedding portrait in Assistant Review" width="1280" height="720" class="loupe-img" id="reviewImg" draggable="false" />
+                  <img src="./assets/wedding-golden.webp" alt="Golden-hour wedding portrait in Assistant Review" width="1600" height="900" class="loupe-img" id="reviewImg" draggable="false" />
                   <div class="review-stamp" id="reviewStamp">WAITING FOR REVIEW</div>
                 </div>
 
                 <div class="canvas-layer export-layer" data-canvas="export" hidden>
-                  <img src="./assets/wedding-golden.webp" alt="Golden-hour wedding portrait ready for export" width="1280" height="720" class="loupe-img" id="exportImg" draggable="false" />
+                  <img src="./assets/wedding-golden.webp" alt="Golden-hour wedding portrait ready for export" width="1600" height="900" class="loupe-img" id="exportImg" draggable="false" />
                   <div class="export-card" id="exportCard">
                     <span class="mono-dim">SIDECAR</span>
                     <strong>IAM_0842.xmp</strong>
@@ -379,11 +379,8 @@
             <!-- Tactile Right Inspector Panel -->
             <div class="darkroom-inspector">
               <div class="panel-inspector" data-inspector="adjust">
-              <div class="inspector-block">
-                <div class="inspector-head">
-                  <span>RGB HISTOGRAM</span>
-                  <span class="mono-dim" id="histReadout">P3 · 16-BIT</span>
-                </div>
+              <div class="inspector-block hist-block">
+                <div class="inspector-head"><span>Histogram</span><span class="mono-dim" id="histReadout">P3 · 16-BIT</span></div>
                 <svg class="histogram-svg" id="histogramSvg" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true">
                   <path id="histPathR" fill="rgba(204,41,41,0.28)" stroke="rgba(204,41,41,0.75)" stroke-width="1" />
                   <path id="histPathG" fill="rgba(244,241,234,0.14)" stroke="rgba(244,241,234,0.5)" stroke-width="1" />
@@ -391,47 +388,148 @@
                 </svg>
               </div>
 
-              <div class="inspector-block">
-                <div class="inspector-head">
-                  <span>STUDIO LOOKS</span>
-                  <span class="mono-dim">.IMRAWPRESET</span>
+              <div class="tool-panel">
+                <div class="tool-head">Exposure</div>
+                <div class="auto-row">
+                  <button type="button" class="app-btn" id="autoAdjustBtn" title="Runs the automatic corrections ticked in the ⚙ menu. Each sets its normal sliders; one Undo takes the whole run back.">Auto Adjust</button>
+                  <details class="auto-menu" id="autoAdjustParts">
+                    <summary title="Choose what Auto Adjust does.">⚙</summary>
+                    <div class="auto-parts" role="group" aria-label="Choose what Auto Adjust does.">
+                      <label><input type="checkbox" data-auto-part="0" checked /> White Balance</label>
+                      <label><input type="checkbox" data-auto-part="1" checked /> Exposure</label>
+                      <label><input type="checkbox" data-auto-part="2" checked /> High Dynamic Range</label>
+                      <label><input type="checkbox" data-auto-part="3" checked /> Levels</label>
+                      <label><input type="checkbox" data-auto-part="4" checked /> Rotation</label>
+                      <label><input type="checkbox" data-auto-part="5" /> Keystone</label>
+                    </div>
+                  </details>
                 </div>
-                <div class="look-grid" role="group" aria-label="Choose a live studio look">
-                  <button type="button" class="look-btn is-active" data-look="editorial">Editorial P3</button>
-                  <button type="button" class="look-btn" data-look="tungsten">Warm Tungsten</button>
-                  <button type="button" class="look-btn" data-look="silver">Silver B&amp;W</button>
-                  <button type="button" class="look-btn" data-look="cinema">Clean Cinema</button>
+                <p class="tool-note" id="autoAdjustStatus"></p>
+                <label class="dial-row app-slider"><span class="dial-meta"><span>Exposure</span><output id="expDialVal"></output></span><input type="range" id="expDial" min="-4" max="4" step="0.01" value="0" data-default="0" /></label>
+                <div class="ev-scale"><span>−4 EV</span><span>0</span><span>+4 EV</span></div>
+                <label class="dial-row app-slider"><span class="dial-meta"><span>Contrast</span><output id="conDialVal"></output></span><input type="range" id="conDial" min="-100" max="100" step="1" value="0" data-default="0" /></label>
+                <label class="dial-row app-slider"><span class="dial-meta"><span>Brightness</span><output id="briDialVal"></output></span><input type="range" id="briDial" min="-100" max="100" step="1" value="0" data-default="0" /></label>
+                <label class="dial-row app-slider"><span class="dial-meta"><span>Saturation</span><output id="satDialVal"></output></span><input type="range" id="satDial" min="0" max="2" step="0.01" value="1" data-default="1" /></label>
+                <label class="dial-row app-slider"><span class="dial-meta"><span>Vibrance</span><output id="vibDialVal"></output></span><input type="range" id="vibDial" min="-100" max="100" step="1" value="0" data-default="0" /></label>
+              </div>
+
+              <div class="tool-panel">
+                <div class="tool-head">White Balance</div>
+                <label class="dial-row app-slider"><span class="dial-meta"><span>Warmth</span><output id="warmDialVal"></output></span><input type="range" id="warmDial" min="-4000" max="4000" step="1" value="0" data-default="0" /></label>
+                <label class="dial-row app-slider"><span class="dial-meta"><span>Tint</span><output id="tintDialVal"></output></span><input type="range" id="tintDial" min="-150" max="150" step="1" value="0" data-default="0" /></label>
+                <div class="btn-row">
+                  <button type="button" class="app-btn" id="autoWbBtn" title="Finds the scene's neutral from near-gray areas and sets Warmth and Tint. Adjust afterwards if the light should stay warm.">Auto WB</button>
+                  <button type="button" class="app-btn" id="pickGrayBtn" title="Then click a gray card or a neutral wall/white in the photo: Warmth and Tint are set so it becomes neutral.">Pick Gray</button>
+                  <button type="button" class="app-btn" id="skinToneBtn">Skin Tone</button>
+                </div>
+                <p class="tool-note accent-note" id="wbReadout"></p>
+                <div class="btn-row">
+                  <button type="button" class="app-btn" id="autoCheckerBtn">Auto ColorChecker</button>
+                  <button type="button" class="app-btn" id="cornerChartBtn">4-Corner Chart</button>
                 </div>
               </div>
 
-              <div class="inspector-block">
-                <div class="inspector-head">
-                  <span>LIVE TONE DIALS</span>
-                  <button type="button" class="reset-btn" id="resetDials">Reset</button>
-                </div>
-                <label class="dial-row">
-                  <span class="dial-meta"><span>Exposure</span><output id="expVal">+0.15 EV</output></span>
-                  <input type="range" id="expDial" min="-100" max="100" value="15" />
-                </label>
-                <label class="dial-row">
-                  <span class="dial-meta"><span>Contrast</span><output id="conVal">+12</output></span>
-                  <input type="range" id="conDial" min="-40" max="60" value="12" />
-                </label>
-                <label class="dial-row">
-                  <span class="dial-meta"><span>Warmth</span><output id="warmVal">+4</output></span>
-                  <input type="range" id="warmDial" min="-30" max="40" value="4" />
-                </label>
+              <div class="tool-panel">
+                <div class="tool-head">High Dynamic Range</div>
+                <label class="dial-row app-slider"><span class="dial-meta"><span>Highlights</span><output id="hiDialVal"></output></span><input type="range" id="hiDial" min="-1" max="1" step="0.01" value="0" data-default="0" /></label>
+                <label class="dial-row app-slider"><span class="dial-meta"><span>Shadows</span><output id="shDialVal"></output></span><input type="range" id="shDial" min="-1" max="1" step="0.01" value="0" data-default="0" /></label>
+                <label class="dial-row app-slider"><span class="dial-meta"><span>White</span><output id="whiteDialVal"></output></span><input type="range" id="whiteDial" min="-100" max="100" step="1" value="0" data-default="0" /></label>
+                <label class="dial-row app-slider"><span class="dial-meta"><span>Black</span><output id="blackDialVal"></output></span><input type="range" id="blackDial" min="-100" max="100" step="1" value="0" data-default="0" /></label>
               </div>
 
-              <div class="inspector-block flash-block">
-                <div class="inspector-head"><span>FLASH LIGHTING</span><span class="mono-dim">ADJUST TOOL</span></div>
-                <label class="dial-row"><span class="dial-meta"><span>Flash exposure</span><output id="flashVal">0.00</output></span><input type="range" id="flashDial" min="-40" max="60" value="0" /></label>
-                <label class="dial-row"><span class="dial-meta"><span>Skin match amount</span><output id="skinMatchVal">100%</output></span><input type="range" id="skinMatchDial" min="0" max="100" value="100" /></label>
+              <div class="tool-panel">
+                <div class="tool-head">Levels</div>
+                <label class="dial-row app-slider"><span class="dial-meta"><span>Black</span><output id="lvlBlackVal"></output></span><input type="range" id="lvlBlack" min="0" max="100" step="1" value="0" data-default="0" /></label>
+                <label class="dial-row app-slider"><span class="dial-meta"><span>White</span><output id="lvlWhiteVal"></output></span><input type="range" id="lvlWhite" min="0" max="100" step="1" value="100" data-default="100" /></label>
               </div>
-              <div class="inspector-foot">
-                <span class="shortcut-badge">⌘J</span>
-                <span>Agent Sidebar · OpenAI, Claude, Codex, or Local Offline</span>
+
+              <div class="tool-panel flash-block">
+                <div class="tool-head">Flash Lighting</div>
+                <p class="flash-mode" id="flashMode" aria-label="Flash Lighting mode">Not in use</p>
+                <p class="tool-note" id="flashExplain">Balance the flash and the ambient light separately. For an exact result, use a frame shot from the same spot with the flash off.</p>
+                <div class="flash-cols">
+                  <div class="flash-col">
+      <div class="flash-col-head"><span>Flash</span><span class="mono-dim" id="flashMeter" aria-label="Flash meter">—</span></div>
+      <label class="dial-row app-slider flash-mini"><span class="dial-meta"><span>Stops</span><output id="flashExposureVal"></output></span><input type="range" id="flashExposure" min="-3" max="3" step="0.01" value="0" data-default="0" aria-label="Flash Exposure" /></label><label class="dial-row app-slider flash-mini"><span class="dial-meta"><span>Temperature</span><output id="flashTemperatureVal"></output></span><input type="range" id="flashTemperature" min="-200" max="200" step="1" value="0" data-default="0" aria-label="Flash Temperature" /></label><label class="dial-row app-slider flash-mini"><span class="dial-meta"><span>Tint</span><output id="flashTintVal"></output></span><input type="range" id="flashTint" min="-60" max="60" step="1" value="0" data-default="0" aria-label="Flash Tint" /></label>
+      <label class="app-select-label"><span class="sr-only">Gel on the flash</span><select id="gelPick" aria-label="Gel on the flash"><option value="">No gel named</option>
+<option value="bare">Bare flash 5500 K</option>
+<optgroup label="LEE">
+<option value="lee204" data-mired="159" data-cc="0">LEE 204 Full CTO  (+159 mired)</option>
+<option value="lee205" data-mired="109" data-cc="0">LEE 205 1/2 CTO  (+109 mired)</option>
+<option value="lee206" data-mired="64" data-cc="0">LEE 206 1/4 CTO  (+64 mired)</option>
+<option value="lee223" data-mired="26" data-cc="0">LEE 223 1/8 CTO  (+26 mired)</option>
+<option value="lee201" data-mired="-137" data-cc="0">LEE 201 Full CTB  (-137 mired)</option>
+<option value="lee202" data-mired="-78" data-cc="0">LEE 202 1/2 CTB  (-78 mired)</option>
+<option value="lee203" data-mired="-35" data-cc="0">LEE 203 1/4 CTB  (-35 mired)</option>
+<option value="lee218" data-mired="-18" data-cc="0">LEE 218 1/8 CTB  (-18 mired)</option>
+<option value="lee244" data-mired="0" data-cc="30">LEE 244 Plus Green  (CC30 green)</option>
+<option value="lee245" data-mired="0" data-cc="15">LEE 245 1/2 Plus Green  (CC15 green)</option>
+<option value="lee246" data-mired="0" data-cc="7.5">LEE 246 1/4 Plus Green  (CC7.5 green)</option>
+<option value="lee247" data-mired="0" data-cc="-30">LEE 247 Minus Green  (CC30 magenta)</option>
+<option value="lee248" data-mired="0" data-cc="-15">LEE 248 1/2 Minus Green  (CC15 magenta)</option>
+<option value="lee249" data-mired="0" data-cc="-7.5">LEE 249 1/4 Minus Green  (CC7.5 magenta)</option>
+</optgroup>
+<optgroup label="Rosco">
+<option value="rosco3407" data-mired="167" data-cc="0">Rosco 3407 Full CTO  (+167 mired)</option>
+<option value="rosco3411" data-mired="131" data-cc="0">Rosco 3411 3/4 CTO  (+131 mired)</option>
+<option value="rosco3408" data-mired="81" data-cc="0">Rosco 3408 1/2 CTO  (+81 mired)</option>
+<option value="rosco3409" data-mired="42" data-cc="0">Rosco 3409 1/4 CTO  (+42 mired)</option>
+<option value="rosco3410" data-mired="20" data-cc="0">Rosco 3410 1/8 CTO  (+20 mired)</option>
+<option value="rosco3202" data-mired="-131" data-cc="0">Rosco 3202 Full CTB  (-131 mired)</option>
+<option value="rosco3203" data-mired="-100" data-cc="0">Rosco 3203 3/4 CTB  (-100 mired)</option>
+<option value="rosco3204" data-mired="-68" data-cc="0">Rosco 3204 1/2 CTB  (-68 mired)</option>
+<option value="rosco3206" data-mired="-49" data-cc="0">Rosco 3206 1/3 CTB  (-49 mired)</option>
+<option value="rosco3208" data-mired="-30" data-cc="0">Rosco 3208 1/4 CTB  (-30 mired)</option>
+<option value="rosco3216" data-mired="-12" data-cc="0">Rosco 3216 1/8 CTB  (-12 mired)</option>
+<option value="rosco3304" data-mired="0" data-cc="30">Rosco 3304 Plusgreen  (CC30 green)</option>
+<option value="rosco3315" data-mired="0" data-cc="15">Rosco 3315 1/2 Plusgreen  (CC15 green)</option>
+<option value="rosco3316" data-mired="0" data-cc="7.5">Rosco 3316 1/4 Plusgreen  (CC7.5 green)</option>
+<option value="rosco3317" data-mired="0" data-cc="3.5">Rosco 3317 1/8 Plusgreen  (CC3.5 green)</option>
+<option value="rosco3308" data-mired="0" data-cc="-30">Rosco 3308 Minusgreen  (CC30 magenta)</option>
+<option value="rosco3309" data-mired="0" data-cc="-22.5">Rosco 3309 3/4 Minusgreen  (CC22.5 magenta)</option>
+<option value="rosco3313" data-mired="0" data-cc="-15">Rosco 3313 1/2 Minusgreen  (CC15 magenta)</option>
+<option value="rosco3314" data-mired="0" data-cc="-7.5">Rosco 3314 1/4 Minusgreen  (CC7.5 magenta)</option>
+<option value="rosco3318" data-mired="0" data-cc="-3.5">Rosco 3318 1/8 Minusgreen  (CC3.5 magenta)</option>
+</optgroup></select></label>
+    </div>
+                  <div class="flash-col">
+      <div class="flash-col-head"><span>Ambient</span><span class="mono-dim" id="ambMeter" aria-label="Ambient meter">—</span></div>
+      <label class="dial-row app-slider flash-mini"><span class="dial-meta"><span>Stops</span><output id="ambExposureVal"></output></span><input type="range" id="ambExposure" min="-3" max="3" step="0.01" value="0" data-default="0" aria-label="Ambient Exposure" /></label><label class="dial-row app-slider flash-mini"><span class="dial-meta"><span>Temperature</span><output id="ambTemperatureVal"></output></span><input type="range" id="ambTemperature" min="-200" max="200" step="1" value="0" data-default="0" aria-label="Ambient Temperature" /></label><label class="dial-row app-slider flash-mini"><span class="dial-meta"><span>Tint</span><output id="ambTintVal"></output></span><input type="range" id="ambTint" min="-60" max="60" step="1" value="0" data-default="0" aria-label="Ambient Tint" /></label>
+      <label class="app-select-label"><span class="sr-only">Ambient light source</span><select id="sourcePick" aria-label="Ambient light source"><option value="">Not named</option><option value="1900">Candle 1900 K</option><option value="2700">Household bulb 2700 K</option><option value="3000">Tungsten 3000 K</option><option value="3200">Halogen 3200 K</option><option value="3500">Warm LED 3500 K</option><option value="4000">Neutral LED 4000 K</option><option value="5500">Daylight 5500 K</option><option value="6500">Overcast 6500 K</option><option value="7500">Shade 7500 K</option></select></label>
+    </div>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="app-btn" id="readLightBtn" title="Light meter: reads how many stops each light is over or under, from the RAW data. The sliders do not change the reading.">Read Light</button>
+                  <button type="button" class="app-btn" id="meterSpotBtn" title="Click the spot to meter. Without a spot the subject is metered.">Meter Spot</button>
+                  <button type="button" class="app-btn" id="grayCardBtn" title="Click an 18 % gray card in the photo: the exact light on it.">Gray Card</button>
+                </div>
+                <p class="tool-note" id="meterLine" aria-label="Light meter"></p>
+                <div class="btn-row">
+                  <button type="button" class="app-btn" id="lightDirBtn">Light Direction</button>
+                  <button type="button" class="app-btn" id="markEyeBtn">Mark an Eye</button>
+                </div>
+                <p class="tool-note" id="aimLine" aria-label="Light direction"></p>
+                <div class="btn-row">
+                  <button type="button" class="app-btn" id="flashGrayBtn" title="Click something gray in the photo. With a flash-off frame, one click balances both lights.">Pick Gray</button>
+                  <label class="check-line"><input type="checkbox" id="onlyFlash" /> Flash is the only light</label>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="app-btn" id="findPairBtn">Find Flash-Off Frame</button>
+                  <button type="button" class="app-btn" id="choosePairBtn">Choose…</button>
+                </div>
+                <div class="btn-row">
+                  <span class="tool-note" id="pairName"></span>
+                  <button type="button" class="app-btn" id="dropPairBtn" title="Stop using the flash-off frame">✕</button>
+                  <button type="button" class="app-btn" id="addLightBtn">Add Light Frame…</button>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="app-btn" id="matchSkinBtn">Match Skin To…</button>
+                  <button type="button" class="app-btn" id="shineBtn">Read Flash From Shine</button>
+                </div>
+                <label class="dial-row app-slider"><span class="dial-meta"><span>Skin match</span><output id="skinMatchVal">100</output></span><input type="range" id="skinMatchDial" min="0" max="100" value="100" data-default="100" aria-label="Skin match amount" /></label>
+                <p class="tool-note" id="flashWarn" aria-label="Flash Lighting check"></p>
               </div>
+              <div class="inspector-foot"><span class="shortcut-badge">⌘J</span><span>Agent Sidebar · OpenAI, Claude, Codex, or Local Offline</span></div>
               </div>
 
               <div class="panel-inspector" data-inspector="library" hidden>
@@ -527,15 +625,83 @@
               </div>
 
               <div class="panel-inspector" data-inspector="retouch" hidden>
-                <div class="inspector-block">
-                  <div class="inspector-head"><span>RETOUCH</span><span class="mono-dim">SKIN · EYES · HAIR</span></div>
-                  <p class="insp-copy">Nothing is written until you press Retouch. The original stays untouched.</p>
-                  <label class="dial-row"><span class="dial-meta"><span>Master</span><output id="masterVal">100%</output></span><input type="range" id="masterDial" min="0" max="100" value="70" /></label>
-                  <label class="dial-row"><span class="dial-meta"><span>Skin</span><output id="skinVal">60</output></span><input type="range" id="skinDial" min="0" max="100" value="60" /></label>
-                  <label class="dial-row"><span class="dial-meta"><span>Hair</span><output id="hairVal">40</output></span><input type="range" id="hairDial" min="0" max="100" value="40" /></label>
-                  <label class="check-line"><input type="checkbox" id="makeupKeep" checked /> Keep makeup</label>
-                  <label class="check-line"><input type="checkbox" id="eyesEven" /> Even eyes</label>
+                <div class="tool-panel">
+                  <div class="tool-head">Retouch</div>
+                  <div class="btn-row retouch-top">
+                    <div class="seg" role="group" aria-label="Auto or Manual">
+                      <button type="button" class="app-btn is-active" id="retouchAuto" data-retouch-mode="auto">Auto</button>
+                      <button type="button" class="app-btn" id="retouchManual" data-retouch-mode="manual">Manual</button>
+                    </div>
+                    <select id="retouchPreset" aria-label="Retouch preset">
+                      <option>Natural</option>
+                      <option>Corporate</option>
+                      <option>Wedding Soft</option>
+                      <option>Fashion</option>
+                    </select>
+                    <select id="retouchFace" aria-label="Retouch target">
+                      <option>Whole frame</option>
+                      <option>Body skin (arms, hands, legs)</option>
+                    </select>
+                  </div>
+                  <label class="dial-row app-slider"><span class="dial-meta"><span>Master</span><output id="masterVal">100 %</output></span><input type="range" id="masterDial" min="0" max="100" value="100" data-default="100" /></label>
+                  <div class="btn-row">
+                    <label class="check-line"><input type="checkbox" id="fabricBrush" /> Brush clothing</label>
+                    <label class="check-line"><input type="checkbox" id="underarmBrush" /> Underarm brush</label>
+                  </div>
+                  <div class="btn-row">
+                    <button type="button" class="app-btn" id="retouchFrameBtn">Retouch This Frame</button>
+                    <button type="button" class="app-btn" id="holdBeforeBtn">Hold for Before</button>
+                  </div>
+                  <p class="tool-note" id="retouchStatus">Safe-Batch Auto enabled on this photo.</p>
                 </div>
+                <details class="retouch-group" open><summary>Skin</summary>
+                  <label class="retouch-row"><span class="retouch-name">Heal (Protected Marks on)</span><input type="range" id="rt-heal" data-retouch="heal" min="0" max="100" step="1" value="100" data-default="100" aria-label="Heal (Protected Marks on)" /><output id="rt-healVal">100</output></label>
+<label class="retouch-row"><span class="retouch-name">Tone Even</span><input type="range" id="rt-toneEven" data-retouch="toneEven" min="0" max="70" step="1" value="35" data-default="35" aria-label="Tone Even" /><output id="rt-toneEvenVal">35</output></label>
+<label class="retouch-row"><span class="retouch-name">Texture</span><input type="range" id="rt-texture" data-retouch="texture" min="20" max="80" step="1" value="50" data-default="50" aria-label="Texture" /><output id="rt-textureVal">50</output></label>
+<label class="retouch-row"><span class="retouch-name">Mattify (shine)</span><input type="range" id="rt-mattify" data-retouch="mattify" min="0" max="80" step="1" value="30" data-default="30" aria-label="Mattify (shine)" /><output id="rt-mattifyVal">30</output></label>
+<label class="retouch-row"><span class="retouch-name">Skin-tone evening</span><input type="range" id="rt-toneEvening" data-retouch="toneEvening" min="0" max="70" step="1" value="25" data-default="25" aria-label="Skin-tone evening" /><output id="rt-toneEveningVal">25</output></label>
+<label class="retouch-row"><span class="retouch-name">Redness Calm</span><input type="range" id="rt-rednessCalm" data-retouch="rednessCalm" min="0" max="70" step="1" value="25" data-default="25" aria-label="Redness Calm" /><output id="rt-rednessCalmVal">25</output></label>
+<label class="retouch-row"><span class="retouch-name">Face ↔ neck ↔ hands ↔ body</span><input type="range" id="rt-unification" data-retouch="unification" min="0" max="60" step="1" value="0" data-default="0" aria-label="Face ↔ neck ↔ hands ↔ body" /><output id="rt-unificationVal">0</output></label>
+<label class="retouch-row"><span class="retouch-name">Underarm Cleanup</span><input type="range" id="rt-underarmCleanup" data-retouch="underarmCleanup" min="0" max="100" step="1" value="0" data-default="0" aria-label="Underarm Cleanup" /><output id="rt-underarmCleanupVal">0</output></label>
+<label class="retouch-row"><span class="retouch-name">Face wrinkles — Soften</span><input type="range" id="rt-wrinkleSoften" data-retouch="wrinkleSoften" min="0" max="50" step="1" value="0" data-default="0" aria-label="Face wrinkles — Soften" /><output id="rt-wrinkleSoftenVal">0</output></label>
+                  <label class="check-line"><input type="checkbox" id="makeupKeep" checked /> Keep makeup</label>
+                  <label class="check-line"><input type="checkbox" id="neckBlemish" /> Blemishes: include neck area</label>
+                  <label class="check-line"><input type="checkbox" id="neckEven" checked /> Even skin: include neck area</label>
+                </details><details class="retouch-group" open><summary>Dodge & Burn</summary>
+                  <label class="retouch-row"><span class="retouch-name">Dodge & Burn</span><input type="range" id="rt-dodgeBurn" data-retouch="dodgeBurn" min="0" max="60" step="1" value="20" data-default="20" aria-label="Dodge & Burn" /><output id="rt-dodgeBurnVal">20</output></label>
+<label class="retouch-row"><span class="retouch-name">Eye bags</span><input type="range" id="rt-eyeBags" data-retouch="eyeBags" min="0" max="50" step="1" value="20" data-default="20" aria-label="Eye bags" /><output id="rt-eyeBagsVal">20</output></label>
+<label class="retouch-row"><span class="retouch-name">Contour (gentle)</span><input type="range" id="rt-contour" data-retouch="contour" min="0" max="40" step="1" value="0" data-default="0" aria-label="Contour (gentle)" /><output id="rt-contourVal">0</output></label>
+<label class="retouch-row"><span class="retouch-name">Double-chin shadow soften</span><input type="range" id="rt-doubleChinShadow" data-retouch="doubleChinShadow" min="0" max="40" step="1" value="0" data-default="0" aria-label="Double-chin shadow soften" /><output id="rt-doubleChinShadowVal">0</output></label>
+                  
+                </details><details class="retouch-group" open><summary>Eyes</summary>
+                  <label class="retouch-row"><span class="retouch-name">Eye vessels / redness</span><input type="range" id="rt-eyeVessels" data-retouch="eyeVessels" min="0" max="70" step="1" value="30" data-default="30" aria-label="Eye vessels / redness" /><output id="rt-eyeVesselsVal">30</output></label>
+<label class="retouch-row"><span class="retouch-name">Sclera whiten</span><input type="range" id="rt-scleraWhiten" data-retouch="scleraWhiten" min="0" max="35" step="1" value="15" data-default="15" aria-label="Sclera whiten" /><output id="rt-scleraWhitenVal">15</output></label>
+<label class="retouch-row"><span class="retouch-name">Iris detail</span><input type="range" id="rt-irisDetail" data-retouch="irisDetail" min="0" max="40" step="1" value="15" data-default="15" aria-label="Iris detail" /><output id="rt-irisDetailVal">15</output></label>
+<label class="retouch-row"><span class="retouch-name">Dark circles — Colour</span><input type="range" id="rt-darkCircleColour" data-retouch="darkCircleColour" min="0" max="60" step="1" value="25" data-default="25" aria-label="Dark circles — Colour" /><output id="rt-darkCircleColourVal">25</output></label>
+<label class="retouch-row"><span class="retouch-name">Dark circles — Volume</span><input type="range" id="rt-darkCircleVolume" data-retouch="darkCircleVolume" min="0" max="50" step="1" value="0" data-default="0" aria-label="Dark circles — Volume" /><output id="rt-darkCircleVolumeVal">0</output></label>
+<label class="retouch-row"><span class="retouch-name">Glasses glare</span><input type="range" id="rt-glassesGlare" data-retouch="glassesGlare" min="0" max="100" step="1" value="0" data-default="0" aria-label="Glasses glare" /><output id="rt-glassesGlareVal">0</output></label>
+<label class="retouch-row"><span class="retouch-name">Lash & brow define</span><input type="range" id="rt-lashBrowDefine" data-retouch="lashBrowDefine" min="0" max="40" step="1" value="0" data-default="0" aria-label="Lash & brow define" /><output id="rt-lashBrowDefineVal">0</output></label>
+                  
+                </details><details class="retouch-group" open><summary>Mouth</summary>
+                  <label class="retouch-row"><span class="retouch-name">Teeth whiten</span><input type="range" id="rt-teethWhiten" data-retouch="teethWhiten" min="0" max="40" step="1" value="15" data-default="15" aria-label="Teeth whiten" /><output id="rt-teethWhitenVal">15</output></label>
+<label class="retouch-row"><span class="retouch-name">Teeth brighten</span><input type="range" id="rt-teethBrighten" data-retouch="teethBrighten" min="0" max="30" step="1" value="10" data-default="10" aria-label="Teeth brighten" /><output id="rt-teethBrightenVal">10</output></label>
+<label class="retouch-row"><span class="retouch-name">Lip colour evening</span><input type="range" id="rt-lipColourEven" data-retouch="lipColourEven" min="0" max="50" step="1" value="15" data-default="15" aria-label="Lip colour evening" /><output id="rt-lipColourEvenVal">15</output></label>
+<label class="retouch-row"><span class="retouch-name">Lip flake / texture</span><input type="range" id="rt-lipFlake" data-retouch="lipFlake" min="0" max="50" step="1" value="0" data-default="0" aria-label="Lip flake / texture" /><output id="rt-lipFlakeVal">0</output></label>
+                  
+                </details><details class="retouch-group" open><summary>Hair</summary>
+                  <label class="retouch-row"><span class="retouch-name">Flyaway Hair — Halo</span><input type="range" id="rt-hairHalo" data-retouch="hairHalo" min="0" max="100" step="1" value="25" data-default="25" aria-label="Flyaway Hair — Halo" /><output id="rt-hairHaloVal">25</output></label>
+<label class="retouch-row"><span class="retouch-name">Flyaway Hair — On-Face</span><input type="range" id="rt-hairOnFace" data-retouch="hairOnFace" min="0" max="70" step="1" value="0" data-default="0" aria-label="Flyaway Hair — On-Face" /><output id="rt-hairOnFaceVal">0</output></label>
+<label class="retouch-row"><span class="retouch-name">Hair detail (mild)</span><input type="range" id="rt-hairDetail" data-retouch="hairDetail" min="0" max="30" step="1" value="0" data-default="0" aria-label="Hair detail (mild)" /><output id="rt-hairDetailVal">0</output></label>
+                  
+                </details><details class="retouch-group" open><summary>Clothing & Set</summary>
+                  <label class="retouch-row"><span class="retouch-name">Clothing wrinkles — Fine</span><input type="range" id="rt-clothingFine" data-retouch="clothingFine" min="0" max="80" step="1" value="0" data-default="0" aria-label="Clothing wrinkles — Fine" /><output id="rt-clothingFineVal">0</output></label>
+<label class="retouch-row"><span class="retouch-name">Clothing wrinkles — Deep</span><input type="range" id="rt-clothingDeep" data-retouch="clothingDeep" min="0" max="80" step="1" value="0" data-default="0" aria-label="Clothing wrinkles — Deep" /><output id="rt-clothingDeepVal">0</output></label>
+<label class="retouch-row"><span class="retouch-name">Clean backdrop</span><input type="range" id="rt-cleanBackdrop" data-retouch="cleanBackdrop" min="0" max="60" step="1" value="0" data-default="0" aria-label="Clean backdrop" /><output id="rt-cleanBackdropVal">0</output></label>
+                  
+                </details><details class="retouch-group" open><summary>Shape</summary>
+                  <label class="retouch-row"><span class="retouch-name">Shape (lens/pose correction)</span><input type="range" id="rt-shapeFeat" data-retouch="shapeFeat" min="0" max="15" step="1" value="0" data-default="0" aria-label="Shape (lens/pose correction)" /><output id="rt-shapeFeatVal">0</output></label>
+                  
+                </details>
                 <div class="inspector-foot"><span class="shortcut-badge">⌘R</span><span>Retouch · 16-bit working copy</span></div>
               </div>
 
@@ -951,6 +1117,6 @@
   </footer>
 
   <script src="./config.js"></script>
-  <script src="./app.js?v=1.4.1-r4"></script>
+  <script src="./app.js?v=1.4.1-r5"></script>
 </body>
 </html>

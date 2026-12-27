@@ -947,3 +947,136 @@ code {
     radial-gradient(ellipse 20% 55% at 14% 50%, rgba(220, 48, 48, 0.55), transparent 72%),
     radial-gradient(ellipse 20% 55% at 86% 48%, rgba(220, 48, 48, 0.55), transparent 72%);
 }
+
+/* I AM RAW 1.4.1 app mirror — colors from IMRawTheme.swift, sliders from PrecisionSliderCell */
+.app-mirror {
+  --app-chrome: #0E1013;
+  --app-raised: #15181D;
+  --app-surface: #191D22;
+  --app-surface-raised: #20252B;
+  --app-hover: #272D34;
+  --app-selected: #26343A;
+  --app-canvas: #3B3B3D;
+  --app-text: #F1F4F6;
+  --app-text-2: #B4BBC3;
+  --app-text-3: #7F8892;
+  --app-accent: #75C7D6;
+  --app-accent-bright: #9FEAF9;
+  --app-track: #2C323A;
+  border-color: #2a3038;
+  background: var(--app-chrome);
+  color: var(--app-text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+}
+.app-mirror .window-chrome { background: var(--app-chrome); color: var(--app-text-2); border-bottom-color: rgba(241,244,246,0.08); }
+.app-mirror .window-dots span:nth-child(1) { background: #ff5f57; }
+.app-mirror .window-dots span:nth-child(2) { background: #febc2e; }
+.app-mirror .window-dots span:nth-child(3) { background: #28c840; }
+.app-mirror .rec-dot { background: var(--app-accent); }
+.app-mirror .panel-rail { background: var(--app-raised); border-bottom-color: rgba(241,244,246,0.08); }
+.app-mirror .panel-tab { color: var(--app-text-3); border-radius: 5px; font-weight: 500; }
+.app-mirror .panel-tab:hover { color: var(--app-text); background: var(--app-hover); }
+.app-mirror .panel-tab.is-active { color: var(--app-text); background: var(--app-selected); border-color: transparent; }
+.app-mirror .panel-caption { background: var(--app-chrome); border-bottom-color: rgba(241,244,246,0.08); color: var(--app-text); }
+.app-mirror .panel-caption-tip { color: var(--app-text-3); }
+.app-mirror .loupe-viewport { background: var(--app-canvas); border-right-color: rgba(0,0,0,0.35); }
+.app-mirror .exif-bar { background: var(--app-raised); color: var(--app-text-3); border-top-color: rgba(241,244,246,0.08); }
+.app-mirror .darkroom-inspector {
+  background: var(--app-surface);
+  padding: 10px 12px 14px;
+  gap: 8px;
+  max-height: 760px;
+  color: var(--app-text);
+}
+.app-mirror .darkroom-workspace { grid-template-columns: minmax(0, 1fr) 340px; }
+.app-mirror .inspector-block, .app-mirror .tool-panel {
+  border-bottom: 1px solid rgba(241,244,246,0.08);
+  padding: 8px 0 10px;
+}
+.app-mirror .inspector-head, .app-mirror .tool-head {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0;
+  color: var(--app-text);
+  margin-bottom: 8px;
+  text-transform: none;
+}
+.app-mirror .histogram-svg { background: #0E1013; border-color: rgba(241,244,246,0.08); }
+.app-mirror .dial-meta { font-size: 11px; color: var(--app-text-2); }
+.app-mirror .dial-meta output { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--app-text); }
+.app-mirror .dial-row { gap: 2px; margin-bottom: 7px; }
+.app-mirror input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 18px; background: transparent; cursor: pointer;
+}
+.app-mirror input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px; border-radius: 1px; background: var(--app-track);
+}
+.app-mirror input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 8px; height: 14px; margin-top: -6px;
+  border-radius: 2.5px;
+  background: var(--app-text);
+  border: 1px solid rgba(14,16,19,0.85);
+}
+.app-mirror input[type="range"]:active::-webkit-slider-thumb { background: var(--app-accent-bright); }
+.app-mirror input[type="range"]::-moz-range-track { height: 2px; border-radius: 1px; background: var(--app-track); }
+.app-mirror input[type="range"]::-moz-range-thumb {
+  width: 8px; height: 14px; border-radius: 2.5px; background: var(--app-text); border: 1px solid rgba(14,16,19,0.85);
+}
+.app-mirror .look-btn, .app-mirror .app-btn {
+  min-height: 24px; padding: 2px 8px;
+  font-size: 11px; font-weight: 500;
+  color: var(--app-text);
+  background: var(--app-surface-raised);
+  border: 1px solid rgba(241,244,246,0.12);
+  border-radius: 5px; cursor: pointer;
+}
+.app-mirror .look-btn.is-active, .app-mirror .app-btn.is-active {
+  background: var(--app-selected); color: var(--app-accent-bright); border-color: var(--app-accent);
+}
+.app-mirror .auto-row, .app-mirror .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 6px; }
+.app-mirror .auto-menu { position: relative; }
+.app-mirror .auto-menu summary {
+  list-style: none; cursor: pointer;
+  min-width: 24px; height: 24px; display: grid; place-items: center;
+  background: var(--app-surface-raised); border: 1px solid rgba(241,244,246,0.12); border-radius: 5px;
+  color: var(--app-text); font-size: 12px;
+}
+.app-mirror .auto-menu summary::-webkit-details-marker { display: none; }
+.app-mirror .auto-parts {
+  position: absolute; z-index: 8; top: 28px; left: 0; min-width: 190px;
+  background: var(--app-raised); border: 1px solid rgba(241,244,246,0.14); border-radius: 6px;
+  padding: 6px; display: flex; flex-direction: column; gap: 4px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+.app-mirror .auto-parts label, .app-mirror .check-line { font-size: 11px; color: var(--app-text-2); display: flex; gap: 6px; align-items: center; }
+.app-mirror .tool-note { font-size: 11px; color: var(--app-text-3); margin: 2px 0 6px; line-height: 1.35; }
+.app-mirror .accent-note { color: var(--app-accent-bright); }
+.app-mirror .ev-scale { display: flex; justify-content: space-between; font-size: 11px; color: var(--app-text-3); margin: -2px 0 8px; }
+.app-mirror .flash-mode { font-size: 12px; font-weight: 650; margin: 0 0 4px; }
+.app-mirror .flash-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 6px; }
+.app-mirror .flash-col-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 650; margin-bottom: 4px; }
+.app-mirror select {
+  width: 100%; min-height: 24px;
+  background: var(--app-surface-raised); color: var(--app-text);
+  border: 1px solid rgba(241,244,246,0.14); border-radius: 5px;
+  font-size: 11px; padding: 2px 4px;
+}
+.app-mirror .retouch-group { border-bottom: 1px solid rgba(241,244,246,0.08); padding: 4px 0 8px; }
+.app-mirror .retouch-group summary { cursor: pointer; font-size: 12px; font-weight: 650; color: var(--app-text); margin-bottom: 6px; }
+.app-mirror .retouch-row {
+  display: grid; grid-template-columns: 148px minmax(0, 1fr) 28px;
+  gap: 6px; align-items: center; margin-bottom: 4px;
+}
+.app-mirror .retouch-name { font-size: 11px; color: var(--app-text-2); }
+.app-mirror .retouch-row output { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; text-align: right; color: var(--app-text); }
+.app-mirror .seg { display: inline-flex; border: 1px solid rgba(241,244,246,0.14); border-radius: 5px; overflow: hidden; }
+.app-mirror .seg .app-btn { border: 0; border-radius: 0; }
+.app-mirror .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.app-mirror .photo-switcher { background: var(--app-raised); }
+@media (max-width: 900px) {
+  .app-mirror .darkroom-workspace { grid-template-columns: 1fr; }
+  .app-mirror .darkroom-inspector { max-height: none; }
+}
