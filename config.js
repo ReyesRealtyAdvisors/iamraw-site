@@ -2,8 +2,8 @@
 // Update these URLs once your signed/notarized DMG is uploaded and Stripe checkout links are live.
 window.IMRAW_CONFIG = {
   version: "1.4.1",
-  build: "141",
-  releaseDate: "2026-12-26",
+  build: "151",
+  releaseDate: "2026-12-27",
   brand: "IAMIMAGERY",
   dmgFilename: "IAMRaw-1.4.1.dmg",
   // Replace with your CDN / R2 / GitHub Release / Vercel Blob URL for the notarized DMG:
