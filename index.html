@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0A0A0B" />
 
   <meta property="og:title" content="I AM RAW 1.4.1 — Native macOS RAW Darkroom" />
-  <meta property="og:description" content="520 RAWs open in 120.9ms. Studio Agent with 44 native tools, Full-Image Light Meter Auto WB, and Portfolio Style. Perpetual $299 macOS license — zero subscription trap." />
+  <meta property="og:description" content="520 RAWs open in 120.9ms. Studio Agent with 44 native tools, Full-Image Light Meter Auto WB, and Portfolio Style. Start at $19/mo, $149/yr, or own it outright with a $300 perpetual license (3 Macs)." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://raw.iamimagery.com/" />
   <meta property="og:image" content="https://raw.iamimagery.com/assets/og-iamraw.jpg" />
@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=1.4.1-r7" />
+  <link rel="stylesheet" href="./styles.css?v=1.4.1-r8" />
 
   <script type="application/ld+json">
   {
@@ -46,13 +46,32 @@
           "url": "https://raw.iamimagery.com/",
           "email": "studio@iamimagery.com"
         },
-        "offers": {
-          "@type": "Offer",
-          "price": "299.00",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://buy.stripe.com/9B600k0jB5IY0JZ1gpfEk00"
-        }
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "I AM RAW Monthly Subscription",
+            "price": "19.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://buy.stripe.com/5kQbJ27M3gnC3Wb4sBfEk05"
+          },
+          {
+            "@type": "Offer",
+            "name": "I AM RAW Annual Subscription",
+            "price": "149.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://buy.stripe.com/cNi5kE6HZgnCdwLbV3fEk06"
+          },
+          {
+            "@type": "Offer",
+            "name": "I AM RAW Perpetual License",
+            "price": "300.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://buy.stripe.com/00w8wQ0jB0oE0JZ7ENfEk04"
+          }
+        ]
       },
       {
         "@type": "FAQPage",
@@ -83,10 +102,10 @@
           },
           {
             "@type": "Question",
-            "name": "How many Macs does the $299 perpetual license cover?",
+            "name": "How do the Monthly, Annual, and $300 Perpetual plans differ?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "One $299 commercial license includes 3 Mac activations and all 1.x updates delivered via Sparkle appcast auto-updates, with zero recurring subscription fees."
+              "text": "Every plan activates up to 3 Macs with full local RAW editing, Studio Agent, and Sparkle auto-updates. Subscribe at $19/month or $149/year (save 35%, cancel anytime in the Stripe Billing Portal), or buy the $300 Perpetual license once to own v1.x forever with zero recurring fees."
             }
           }
         ]
@@ -116,7 +135,7 @@
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-quiet btn-sm" href="https://buy.stripe.com/9B600k0jB5IY0JZ1gpfEk00" target="_blank" rel="noopener noreferrer">Buy · $299</a>
+        <a class="btn btn-quiet btn-sm" href="#pricing">Pricing · From $19/mo</a>
         <a class="btn btn-primary btn-sm" href="https://github.com/ReyesRealtyAdvisors/iamraw-site/releases/latest/download/IAMRaw-1.4.1.dmg" download="IAMRaw-1.4.1.dmg">Download Trial</a>
         <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
           <span></span>
@@ -134,7 +153,7 @@
         <a href="#pricing">Pricing</a>
         <div class="mobile-nav-ctas">
           <a class="btn btn-primary" href="https://github.com/ReyesRealtyAdvisors/iamraw-site/releases/latest/download/IAMRaw-1.4.1.dmg" download="IAMRaw-1.4.1.dmg">Download macOS DMG (14-Day Trial)</a>
-          <a class="btn btn-outline" href="https://buy.stripe.com/9B600k0jB5IY0JZ1gpfEk00" target="_blank" rel="noopener noreferrer">Buy Perpetual License · $299</a>
+          <a class="btn btn-outline" href="#pricing">View Plans · $19/mo or $300 Perpetual</a>
         </div>
       </div>
     </div>
@@ -167,9 +186,9 @@
                 <span>Download macOS DMG</span>
                 <span class="btn-meta">14-Day Free Trial · 30.2 MB</span>
               </a>
-              <a class="btn btn-outline btn-lg" href="https://buy.stripe.com/9B600k0jB5IY0JZ1gpfEk00" target="_blank" rel="noopener noreferrer">
-                <span>Buy License · $299</span>
-                <span class="btn-meta">Perpetual · 3 Macs</span>
+              <a class="btn btn-outline btn-lg" href="#pricing">
+                <span>Choose Plan · From $19/mo</span>
+                <span class="btn-meta">Sub or $300 Perpetual · 3 Macs</span>
               </a>
             </div>
 
@@ -1014,82 +1033,125 @@
       <div class="container">
         <div class="section-header reveal">
           <div class="section-index">03 / LICENSING</div>
-          <h2>Buy it once. <em>Shoot with it for years</em>.</h2>
+          <h2>Start light, or <em>own it outright</em>.</h2>
         </div>
 
-        <div class="pricing-layout">
-          <div class="license-box reveal">
+        <div class="tiers-grid reveal">
+          <article class="tier-card">
             <div class="license-head">
-              <span class="mono-pill">COMMERCIAL PERPETUAL LICENSE</span>
-              <span class="mono-dim">v1.4.1 · 3 MAC ACTIVATIONS</span>
+              <span class="mono-pill">MONTHLY SUBSCRIPTION</span>
+              <span class="mono-dim">3 MACS</span>
             </div>
-
             <div class="price-lockup">
-              <span class="price-figure">$299</span>
-              <span class="price-note">one-time purchase<br />no recurring subscription</span>
+              <span class="price-figure">$19</span>
+              <span class="price-note">per month<br />cancel anytime</span>
             </div>
-
             <ul class="license-list">
-              <li>Unrestricted 14-day free trial — try on your own shoots first</li>
-              <li>All 1.x updates included via Sparkle appcast auto-updates</li>
-              <li>1,258 cameras (LibRaw 0.22.3 + Apple RAW) &amp; USB tether</li>
-              <li>Export Recipes, Watermarking, Offline Proofing &amp; ⌘P Print</li>
-              <li>Studio Agent with 44 native tools, on your own OpenAI, Claude, or Codex subscription at $0 markup</li>
+              <li>All local RAW editing, culling, 16-bit Auto Retouch &amp; export tools</li>
+              <li>Up to 3 Mac activations with Sparkle auto-updates while active</li>
+              <li>Studio Agent (44 native tools) on your own AI subscription at $0 markup</li>
+              <li>Self-serve billing &amp; 7-day grace window via Stripe Billing Portal</li>
             </ul>
-
-            <div class="license-ctas">
-              <a class="btn btn-primary btn-lg" href="https://buy.stripe.com/9B600k0jB5IY0JZ1gpfEk00" target="_blank" rel="noopener noreferrer">
-                <span>Buy Commercial License · $299</span>
-              </a>
-              <a class="btn btn-outline btn-lg" href="https://github.com/ReyesRealtyAdvisors/iamraw-site/releases/latest/download/IAMRaw-1.4.1.dmg" download="IAMRaw-1.4.1.dmg">
-                <span>Download 14-Day Free Trial</span>
+            <div class="tier-cta">
+              <a class="btn btn-outline btn-lg" href="https://buy.stripe.com/5kQbJ27M3gnC3Wb4sBfEk05" target="_blank" rel="noopener noreferrer">
+                <span>Subscribe Monthly · $19/mo</span>
               </a>
             </div>
+          </article>
 
-            <p class="license-fine">
-              Instant license key delivery via Stripe &amp; <code>studio@iamimagery.com</code>.
-            </p>
+          <article class="tier-card">
+            <div class="license-head">
+              <span class="mono-pill">ANNUAL SUBSCRIPTION</span>
+              <span class="bonus-tag">SAVE 35%</span>
+            </div>
+            <div class="price-lockup">
+              <span class="price-figure">$149</span>
+              <span class="price-note">per year<br />$12.42/mo equivalent</span>
+            </div>
+            <ul class="license-list">
+              <li>Everything in Monthly across up to 3 Mac activations</li>
+              <li>All feature &amp; camera updates included via Sparkle while active</li>
+              <li>1,258 cameras (LibRaw 0.22.3 + Apple RAW), USB tether &amp; offline proofing</li>
+              <li>Switch plans or cancel anytime in the Stripe Billing Portal</li>
+            </ul>
+            <div class="tier-cta">
+              <a class="btn btn-outline btn-lg" href="https://buy.stripe.com/cNi5kE6HZgnCdwLbV3fEk06" target="_blank" rel="noopener noreferrer">
+                <span>Subscribe Annual · $149/yr</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="tier-card tier-card-featured">
+            <div class="license-head">
+              <span class="mono-pill">PERPETUAL LICENSE</span>
+              <span class="mono-dim">OWN v1.x FOREVER</span>
+            </div>
+            <div class="price-lockup">
+              <span class="price-figure">$300</span>
+              <span class="price-note">one-time purchase<br />zero recurring subscription</span>
+            </div>
+            <ul class="license-list">
+              <li>Own I AM RAW 1.x permanently — no monthly or annual renewal</li>
+              <li>Up to 3 Mac activations &amp; all 1.x updates via Sparkle appcast</li>
+              <li>1,258 cameras, Export Recipes, Watermarking, Proofing &amp; ⌘P Print</li>
+              <li>Studio Agent with 44 native tools on your own AI keys at $0 markup</li>
+            </ul>
+            <div class="tier-cta">
+              <a class="btn btn-primary btn-lg" href="https://buy.stripe.com/00w8wQ0jB0oE0JZ7ENfEk04" target="_blank" rel="noopener noreferrer">
+                <span>Buy Perpetual · $300</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="pricing-subbar reveal">
+          <div class="pricing-subbar-copy">
+            <strong>Try every tool free for 14 days</strong> — signed, Apple-notarized macOS DMG, no credit card or account required. Instant license key delivery via Stripe &amp; <code>studio@iamimagery.com</code>.
+          </div>
+          <div class="pricing-subbar-actions">
+            <a class="btn btn-outline btn-sm" href="https://github.com/ReyesRealtyAdvisors/iamraw-site/releases/latest/download/IAMRaw-1.4.1.dmg" download="IAMRaw-1.4.1.dmg">Download 14-Day Trial</a>
+            <a class="btn btn-quiet btn-sm" href="https://billing.stripe.com/p/login/9B600k0jB5IY0JZ1gpfEk00" target="_blank" rel="noopener noreferrer">Manage Subscription</a>
+          </div>
+        </div>
+
+        <div class="credits-box credits-box-wide reveal" id="credits">
+          <div class="credits-head">
+            <span class="mono-pill">OPTIONAL · PREPAID AI CREDITS</span>
+            <h3>Top up only if you want 1-click cloud AI</h3>
+            <p>Skip API keys entirely. Credited atomically to your I AM RAW license wallet via Stripe.</p>
           </div>
 
-          <div class="credits-box reveal" id="credits">
-            <div class="credits-head">
-              <span class="mono-pill">OPTIONAL · PREPAID AI CREDITS</span>
-              <h3>Top up only if you want 1-click cloud AI</h3>
-              <p>Skip API keys entirely. Credited atomically to your I AM RAW license wallet via Stripe.</p>
+          <div class="pack-stack pack-stack-grid">
+            <div class="pack-row">
+              <div>
+                <div class="pack-name">Starter Pack <span class="pack-val">$10.00 credits</span></div>
+                <p>~50–100 AI image edits or 1,000+ slider assistant turns</p>
+              </div>
+              <a class="btn btn-outline btn-sm" href="https://buy.stripe.com/6oU4gA9Ubfjy1O3gbjfEk02" target="_blank" rel="noopener noreferrer">Top Up $10</a>
             </div>
 
-            <div class="pack-stack">
-              <div class="pack-row">
-                <div>
-                  <div class="pack-name">Starter Pack <span class="pack-val">$10.00 credits</span></div>
-                  <p>~50–100 AI image edits or 1,000+ slider assistant turns</p>
+            <div class="pack-row pack-row-featured">
+              <div>
+                <div class="pack-name">
+                  Studio Pack
+                  <span class="bonus-tag">+10%</span>
+                  <span class="pack-val">$27.50 credits</span>
                 </div>
-                <a class="btn btn-outline btn-sm" href="https://buy.stripe.com/6oU4gA9Ubfjy1O3gbjfEk02" target="_blank" rel="noopener noreferrer">Top Up $10</a>
+                <p>~140–275 AI image edits for busy portrait &amp; wedding studios</p>
               </div>
+              <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/8x2aEYearc7m0JZ1gpfEk01" target="_blank" rel="noopener noreferrer">Top Up $25</a>
+            </div>
 
-              <div class="pack-row pack-row-featured">
-                <div>
-                  <div class="pack-name">
-                    Studio Pack
-                    <span class="bonus-tag">+10%</span>
-                    <span class="pack-val">$27.50 credits</span>
-                  </div>
-                  <p>~140–275 AI image edits for busy portrait &amp; wedding studios</p>
+            <div class="pack-row">
+              <div>
+                <div class="pack-name">
+                  Agency Pack
+                  <span class="bonus-tag">+13%</span>
+                  <span class="pack-val">$85.00 credits</span>
                 </div>
-                <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/8x2aEYearc7m0JZ1gpfEk01" target="_blank" rel="noopener noreferrer">Top Up $25</a>
+                <p>~450–850 AI image edits for high-volume commercial teams</p>
               </div>
-
-              <div class="pack-row">
-                <div>
-                  <div class="pack-name">
-                    Agency Pack
-                    <span class="bonus-tag">+13%</span>
-                    <span class="pack-val">$85.00 credits</span>
-                  </div>
-                  <p>~450–850 AI image edits for high-volume commercial teams</p>
-                </div>
-                <a class="btn btn-outline btn-sm" href="https://buy.stripe.com/dRm6oIgizc7m1O39MVfEk03" target="_blank" rel="noopener noreferrer">Top Up $75</a>
-              </div>
+              <a class="btn btn-outline btn-sm" href="https://buy.stripe.com/dRm6oIgizc7m1O39MVfEk03" target="_blank" rel="noopener noreferrer">Top Up $75</a>
             </div>
           </div>
         </div>
@@ -1119,8 +1181,8 @@
               <p>Never. Original RAW masters stay bit-identical (0 bytes mutated, SHA-256 verified). Every rating, label, crop, and adjustment writes non-destructively to standard XMP sidecar files.</p>
             </details>
             <details class="faq-item">
-              <summary>How does the $299 license handle multiple Macs and updates?</summary>
-              <p>One perpetual license activates up to 3 Macs (e.g., studio desktop + location MacBook Pro) and includes all 1.x updates via built-in Sparkle appcast updates.</p>
+              <summary>How do Monthly, Annual, and the $300 Perpetual license handle Macs and updates?</summary>
+              <p>Every tier activates up to 3 Macs (e.g., studio desktop + location MacBook Pro) and receives built-in Sparkle updates. Monthly ($19/mo) and Annual ($149/yr) include all updates while active, a 7-day grace window for failed renewals or offline checks, and self-serve management in the <a href="https://billing.stripe.com/p/login/9B600k0jB5IY0JZ1gpfEk00" target="_blank" rel="noopener noreferrer">Stripe Billing Portal</a>. The $300 Perpetual license owns all 1.x releases outright with zero recurring charges.</p>
             </details>
           </div>
         </div>
@@ -1134,7 +1196,8 @@
         <p>Signed, Apple-notarized macOS DMG. Drag to Applications and shoot free for 14 days.</p>
         <div class="closing-actions">
           <a class="btn btn-primary btn-lg" href="https://github.com/ReyesRealtyAdvisors/iamraw-site/releases/latest/download/IAMRaw-1.4.1.dmg" download="IAMRaw-1.4.1.dmg">Download IAMRaw-1.4.1.dmg</a>
-          <a class="btn btn-outline btn-lg" href="https://buy.stripe.com/9B600k0jB5IY0JZ1gpfEk00" target="_blank" rel="noopener noreferrer">Buy Perpetual License · $299</a>
+          <a class="btn btn-outline btn-lg" href="https://buy.stripe.com/00w8wQ0jB0oE0JZ7ENfEk04" target="_blank" rel="noopener noreferrer">Buy Perpetual · $300</a>
+          <a class="btn btn-quiet btn-lg" href="#pricing">Or Subscribe from $19/mo</a>
         </div>
       </div>
     </section>
@@ -1154,6 +1217,8 @@
         <a href="/privacy">Privacy</a>
         <span>·</span>
         <a href="/refunds">Refunds</a>
+        <span>·</span>
+        <a href="https://billing.stripe.com/p/login/9B600k0jB5IY0JZ1gpfEk00" target="_blank" rel="noopener noreferrer">Manage Billing</a>
         <span>·</span>
         <a href="mailto:studio@iamimagery.com">studio@iamimagery.com</a>
         <span>·</span>
