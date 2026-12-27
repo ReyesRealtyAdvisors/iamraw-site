@@ -719,7 +719,44 @@
   } else {
     reveals.forEach((el) => el.classList.add("is-visible"));
   }
+
+  // Before/after split: drag, click-to-jump, touch, and keyboard.
+  function bindSplit(range, apply) {
+    if (!range || range.dataset.splitBound) return;
+    range.dataset.splitBound = "1";
+    const setFromX = (clientX) => {
+      const rect = range.getBoundingClientRect();
+      if (!rect.width) return;
+      const min = Number(range.min);
+      const max = Number(range.max);
+      const t = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+      range.value = String(Math.round(min + t * (max - min)));
+      apply();
+    };
+    let dragging = false;
+    range.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      dragging = true;
+      try { range.setPointerCapture(e.pointerId); } catch {}
+      range.focus({ preventScroll: true });
+      setFromX(e.clientX);
+    });
+    range.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      setFromX(e.clientX);
+    });
+    const stop = () => { dragging = false; };
+    range.addEventListener("pointerup", stop);
+    range.addEventListener("pointercancel", stop);
+    range.addEventListener("input", apply);
+  }
+  bindSplit(document.getElementById("compareSlider"), syncCompare);
+  bindSplit(document.getElementById("retouchSlider"), syncRetouchSplit);
+
+
 })();
+
+
 
   // 1.4.1 Auto Adjust, Auto WB, Flash Lighting, Skin Retouch
   (function mirror141() {
