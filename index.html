@@ -1,211 +1,554 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>I AM RAW — Retouching, Guided by Your Hand</title>
-<meta name="description" content="I AM RAW is a retouching companion for Capture One, built by a working photographer. It never lifts a face or an exposure on its own — every edit stays yours.">
-<link rel="stylesheet" href="https://cdn.smugmug.com/img/fonts/sofia-pro/v2/stylesheet.css">
-<style>
-  :root{
-    --ink:#0f0f0f; --panel:#1a1a1a; --bone:#dedede; --bone-dim:#7a7a7a; --line:#2b2b2b;
-    --accent:#cc1e1e; --accent2:#fca059;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{background:var(--ink);color:var(--bone);font-family:"sofia-pro","Sofia Pro","Avenir Next","Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-  .serif{font-family:"sofia-pro","Sofia Pro","Avenir Next","Segoe UI",Helvetica,Arial,sans-serif}
-  a{color:inherit}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
-
-  header{position:sticky;top:0;z-index:10;background:rgba(15,15,15,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
-  .brand{display:flex;align-items:center;gap:14px;font-weight:700;letter-spacing:.34em;font-size:15px}
-  .brand img{height:36px;width:auto;display:block}
-  .brand span{color:var(--accent)}
-  .nav-links{display:flex;gap:30px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--bone-dim)}
-  .nav-links a{text-decoration:none}
-  .nav-links a:hover{color:var(--bone)}
-  @media(max-width:640px){.nav-links{display:none}}
-
-  .hero{padding:110px 0 90px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-  .hero .kicker{font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--accent);margin-bottom:26px}
-  .hero h1{font-size:clamp(52px,9vw,108px);line-height:.98;font-weight:600;letter-spacing:.01em}
-  .hero h1 em{font-style:italic;color:var(--accent2)}
-  .hero p.lede{margin-top:30px;max-width:620px;font-size:19px;line-height:1.65;color:var(--bone-dim)}
-  .hero .cta{margin-top:42px;display:flex;gap:16px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:15px 30px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border:1px solid var(--accent);color:#fff;background:var(--accent);font-weight:700}
-  .btn.ghost{background:transparent;color:var(--bone);border-color:var(--line)}
-  .btn.ghost:hover{border-color:var(--accent);color:var(--accent2)}
-  .hero .watermark{position:absolute;right:-30px;bottom:-58px;font-size:300px;font-weight:800;letter-spacing:.02em;color:rgba(222,222,222,.04);pointer-events:none;line-height:1}
-
-  section{padding:84px 0;border-bottom:1px solid var(--line)}
-  .sec-head{display:flex;align-items:baseline;gap:22px;margin-bottom:44px}
-  .sec-num{font-size:12px;letter-spacing:.3em;color:var(--accent)}
-  .sec-head h2{font-size:clamp(28px,4.4vw,44px);font-weight:600;line-height:1.12}
-  .sec-head h2 em{font-style:italic;color:var(--accent2)}
-
-  .law{background:var(--panel);border:1px solid var(--line);padding:52px 46px}
-  .law .big{font-size:clamp(24px,3.6vw,36px);line-height:1.35;font-weight:500}
-  .law .big em{color:var(--accent2);font-style:italic}
-  .law p{margin-top:20px;color:var(--bone-dim);line-height:1.7;max-width:720px;font-size:16px}
-  @media(max-width:640px){.law{padding:36px 26px}}
-
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  @media(max-width:900px){.grid{grid-template-columns:1fr}}
-  .card{border:1px solid var(--line);padding:34px 30px;background:var(--panel)}
-  .card h3{font-size:19px;font-weight:600;margin-bottom:12px}
-  .card h3 span{color:var(--accent2);font-style:italic;font-weight:400}
-  .card p{color:var(--bone-dim);line-height:1.65;font-size:15px}
-
-  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:step}
-  @media(max-width:900px){.flow{grid-template-columns:1fr}}
-  .step{padding:30px 0 0;border-top:2px solid var(--accent)}
-  .step .n{font-style:italic;color:var(--accent2);font-size:15px;letter-spacing:.1em}
-  .step h3{margin:10px 0 8px;font-size:18px}
-  .step p{color:var(--bone-dim);line-height:1.6;font-size:15px}
-
-  .maker{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start}
-  @media(max-width:900px){.maker{grid-template-columns:1fr}}
-  .maker p{color:var(--bone-dim);line-height:1.75;font-size:16.5px}
-  .maker p + p{margin-top:16px}
-  .maker .sig{font-style:italic;font-size:22px;color:var(--bone);margin-top:26px}
-  .facts{border:1px solid var(--line);padding:28px}
-  .facts div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
-  .facts div:last-child{border-bottom:none}
-  .facts dt{color:var(--bone-dim);letter-spacing:.08em;text-transform:uppercase;font-size:11.5px;padding-top:2px}
-  .facts dd{font-weight:600;text-align:right}
-
-  .final{padding:100px 0;text-align:center;border-bottom:none}
-  .final h2{font-size:clamp(30px,5vw,52px);font-weight:600;line-height:1.15}
-  .final h2 em{color:var(--accent2);font-style:italic}
-  .final p{margin:22px auto 0;max-width:560px;color:var(--bone-dim);line-height:1.7}
-  .final .cta{margin-top:38px}
-
-  footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--bone-dim);font-size:13px}
-  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-  footer .brand{font-size:13px}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>I AM RAW 1.4.1 — Fast Native macOS RAW Culling, Retouching &amp; Client Delivery | IAMIMAGERY</title>
+  <meta name="description" content="Open 520 RAW files in 120ms. Support for 1,258 cameras, non-destructive AI studio retouching, one-click export recipes, and offline client proofing galleries — 100% local on macOS." />
+  <meta name="theme-color" content="#09090B" />
+  <meta property="og:title" content="I AM RAW 1.4.1 — Native macOS RAW Studio by IAMIMAGERY" />
+  <meta property="og:description" content="520 RAWs open in 120ms. 0.57ms Loupe flips. 1,258 cameras. Non-destructive AI retouching, export recipes, and client proofing — with zero cloud lock-in." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<header>
-  <div class="wrap nav">
-    <div class="brand"><img src="https://photos.smugmug.com/photos/i-fKgPRQJ/0/Lbt2547Q2LMXRdNVmLLQ4cFXRMcL7xJWbMjx5jLSF/L/i-fKgPRQJ-L.png" alt="IAMIMAGERY">I AM <span>RAW</span></div>
-    <nav class="nav-links">
-      <a href="#law">The Law</a>
-      <a href="#craft">The Craft</a>
-      <a href="#workflow">Workflow</a>
-      <a href="#maker">The Maker</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="I AM RAW Home">
+        <img src="./favicon.svg" alt="" width="28" height="28" class="brand-mark" />
+        <span class="brand-name">I AM RAW</span>
+        <span class="brand-ver">1.4.1</span>
+      </a>
 
-<div class="hero">
-  <div class="wrap">
-    <div class="kicker">A Retouching Companion for Capture One</div>
-    <h1 class="serif">Your hand.<br>Your eye.<br><em>Nothing automatic.</em></h1>
-    <p class="lede">I AM RAW is a retouching companion built by a working photographer for one reason: professional skin work that stays honest. It assists the edits you make — it never replaces them.</p>
-    <div class="cta">
-      <a class="btn" href="#contact">Get in Touch</a>
-      <a class="btn ghost" href="#law">Read the Law</a>
-    </div>
-  </div>
-  <div class="watermark">RAW</div>
-</div>
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="#benchmarks">Speed</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#ai-modes">AI Studio</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#credits">Credits</a>
+      </nav>
 
-<section id="law">
-  <div class="wrap">
-    <div class="sec-head"><div class="sec-num">01</div><h2 class="serif">The law of the house: <em>the hand decides</em></h2></div>
-    <div class="law">
-      <div class="big serif">No automatic face lift. No automatic exposure lift. <em>Only your hand edits.</em></div>
-      <p>Most retouching software quietly reshapes your subject the moment you import — smoothing, lifting, “enhancing” faces you never asked it to touch. I AM RAW is built on the opposite rule. Nothing in your photograph changes unless your hand put it there. The tool prepares, guides and refines; the decisions — every single one — remain the photographer's.</p>
-    </div>
-  </div>
-</section>
-
-<section id="craft">
-  <div class="wrap">
-    <div class="sec-head"><div class="sec-num">02</div><h2 class="serif">Built for <em>real skin</em></h2></div>
-    <div class="grid">
-      <div class="card">
-        <h3>Skin, <span>kept real</span></h3>
-        <p>Texture is not a defect. I AM RAW works with the skin that is actually in the frame — pores, character and all — cleaning what distracts and leaving what makes the person themselves.</p>
-      </div>
-      <div class="card">
-        <h3>Body skin, <span>even and calm</span></h3>
-        <p>Arms, shoulders, necklines — the areas clients notice and software usually forgets. Body skin is evened with the same restraint as the face, so the whole portrait reads as one photograph.</p>
-      </div>
-      <div class="card">
-        <h3>Stray hair, <span>handled</span></h3>
-        <p>The flyaways that cost retouchers their evenings. I AM RAW finds and cleans stray strands against the backdrop and the silhouette, so a finished portrait doesn't come back for one loose hair.</p>
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-sm" data-action="checkout-license">Buy License</button>
+        <button type="button" class="btn btn-gold btn-sm" data-action="download-dmg">Download Trial</button>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+          <span></span>
+          <span></span>
+        </button>
       </div>
     </div>
-  </div>
-</section>
 
-<section id="workflow">
-  <div class="wrap">
-    <div class="sec-head"><div class="sec-num">03</div><h2 class="serif">Inside <em>your workflow</em></h2></div>
-    <div class="flow">
-      <div class="step">
-        <div class="n">Step one</div>
-        <h3>Shoot and select in Capture One</h3>
-        <p>Your session runs the way it always has. I AM RAW lives alongside Capture One, where professional RAW work already happens.</p>
-      </div>
-      <div class="step">
-        <div class="n">Step two</div>
-        <h3>Retouch with a guide, not an autopilot</h3>
-        <p>The companion prepares the tedious groundwork and follows your direction on every photograph. You approve, adjust, or reject — nothing ships behind your back.</p>
-      </div>
-      <div class="step">
-        <div class="n">Step three</div>
-        <h3>Deliver portraits that look like people</h3>
-        <p>Finished images your clients recognize as themselves — polished, consistent, and free of the plastic look that gives automated retouching away.</p>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#benchmarks">Speed</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#ai-modes">AI Studio</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#credits">Credits</a>
+        <div class="mobile-nav-ctas">
+          <button type="button" class="btn btn-gold" data-action="download-dmg">Download macOS DMG</button>
+          <button type="button" class="btn btn-outline" data-action="checkout-license">Buy License — $299</button>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </header>
 
-<section id="maker">
-  <div class="wrap">
-    <div class="sec-head"><div class="sec-num">04</div><h2 class="serif">Made by <em>a photographer</em></h2></div>
-    <div class="maker">
-      <div>
-        <p>I AM RAW comes out of I Am Imagery, the studio of Vladimir Reyes Fuentes — a working photographer shooting portraits and events across Long Island and New York. It was not designed in a boardroom. It was built at the retouching desk, night after night, out of one frustration: tools that retouch <em>at</em> the photographer instead of <em>for</em> him.</p>
-        <p>Every rule in the software is a rule from the studio floor. If a feature would change a photograph in a way the photographer didn't choose, it doesn't ship.</p>
-        <div class="sig">— Vladimir Reyes Fuentes, I Am Imagery</div>
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">IAMIMAGERY · MACOS NATIVE · VERSION 1.4.1</p>
+          <h1>
+            520 RAWs open in <span class="serif-accent">120ms</span>.<br />
+            Zero cloud lock-in.
+          </h1>
+          <p class="hero-lead">
+            Built for working portrait, wedding, commercial, and real-estate photographers.
+            Photo Mechanic–class culling, color-accurate RAW editing across 1,258 cameras,
+            natural AI studio retouching, and one-click client proofing — 100% local on your Mac.
+          </p>
+
+          <div class="hero-ctas">
+            <button type="button" class="btn btn-gold btn-lg" data-action="download-dmg">
+              <span>Download macOS DMG</span>
+              <span class="btn-sub">14-Day Free Trial · Universal</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-lg" data-action="checkout-license">
+              <span>Buy License — $299</span>
+              <span class="btn-sub">One-time · 3 Macs</span>
+            </button>
+          </div>
+
+          <ul class="trust-row" aria-label="Release details">
+            <li>macOS 14 Sonoma &amp; newer</li>
+            <li>Developer ID Signed</li>
+            <li>SHA-256 Untouched Originals</li>
+          </ul>
+        </div>
+
+        <!-- Interactive Studio Frame -->
+        <div class="studio-frame reveal" aria-label="Interactive I AM RAW Studio Preview">
+          <div class="studio-chrome">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="studio-title">I AM RAW — Editorial_Portrait_Session (520 ARW)</div>
+            <div class="studio-badge">120.9 ms</div>
+          </div>
+
+          <div class="studio-tabs" role="tablist" aria-label="Studio workspace views">
+            <button type="button" role="tab" aria-selected="true" class="studio-tab is-active" data-tab="retouch">AI Retouch</button>
+            <button type="button" role="tab" aria-selected="false" class="studio-tab" data-tab="cull">Cull 60fps</button>
+            <button type="button" role="tab" aria-selected="false" class="studio-tab" data-tab="export">Export Recipes</button>
+            <button type="button" role="tab" aria-selected="false" class="studio-tab" data-tab="proofing">Client Proofing</button>
+          </div>
+
+          <!-- Panel 1: Interactive Retouch Before/After -->
+          <div class="studio-stage" data-panel="retouch">
+            <div class="compare-stage" id="compareStage">
+              <div class="compare-layer compare-before" aria-hidden="true">
+                <div class="photo-sim photo-sim-raw">
+                  <div class="sim-subject"></div>
+                  <div class="sim-light-raw"></div>
+                  <span class="stage-tag stage-tag-left">RAW ORIGINAL · UNTOUCHED</span>
+                </div>
+              </div>
+              <div class="compare-layer compare-after" id="compareAfter" style="clip-path: inset(0 0 0 48%);" aria-hidden="true">
+                <div class="photo-sim photo-sim-graded">
+                  <div class="sim-subject sim-subject-graded"></div>
+                  <div class="sim-light-graded"></div>
+                  <span class="stage-tag stage-tag-right">I AM RAW · SKIN + TONE</span>
+                </div>
+              </div>
+              <div class="compare-divider" id="compareDivider" style="left: 48%;">
+                <span class="compare-knob" aria-hidden="true">↔</span>
+              </div>
+              <input
+                type="range"
+                id="compareSlider"
+                class="compare-range"
+                min="8"
+                max="92"
+                value="48"
+                aria-label="Compare RAW original and I AM RAW retouched look"
+              />
+            </div>
+
+            <div class="studio-inspector">
+              <div class="inspector-row">
+                <span>Exposure</span>
+                <div class="meter"><span style="width: 62%;"></span></div>
+                <code>+0.42 EV</code>
+              </div>
+              <div class="inspector-row">
+                <span>Skin Texture</span>
+                <div class="meter"><span style="width: 44%;"></span></div>
+                <code>Natural 44</code>
+              </div>
+              <div class="inspector-row">
+                <span>Warm Highlight</span>
+                <div class="meter"><span style="width: 70%;"></span></div>
+                <code>5650 K</code>
+              </div>
+              <div class="inspector-foot">
+                <span>Non-destructive XMP · 16-bit Display P3</span>
+                <span class="gold-dot">Original SHA-256 Locked</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Cull 60fps -->
+          <div class="studio-stage" data-panel="cull" hidden>
+            <div class="cull-sim">
+              <div class="cull-hero-box">
+                <div class="cull-meta-top">
+                  <span>IAM08149.ARW · 61 MP · 85mm f/1.4</span>
+                  <span class="pick-pill">★ 5 Keeper · Eyes Sharp</span>
+                </div>
+                <div class="cull-frame-art">
+                  <div class="focus-reticle"></div>
+                </div>
+                <div class="cull-meta-bot">
+                  <span>Burst Group 4 of 6 · 0.57ms Loupe Flip</span>
+                  <span>Keys 1–5 · 0.03ms XMP Write</span>
+                </div>
+              </div>
+              <div class="cull-strip" aria-label="Docked burst filmstrip">
+                <div class="strip-cell is-selected"><span>01</span><small>Sharp</small></div>
+                <div class="strip-cell"><span>02</span><small>Blink</small></div>
+                <div class="strip-cell"><span>03</span><small>Soft</small></div>
+                <div class="strip-cell is-rated"><span>04</span><small>★ 4</small></div>
+                <div class="strip-cell"><span>05</span><small>Alt</small></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Export Recipes -->
+          <div class="studio-stage" data-panel="export" hidden>
+            <div class="recipe-list">
+              <div class="recipe-item is-active">
+                <div>
+                  <strong>Web Delivery · 2048px sRGB</strong>
+                  <p>Sharpened JPEG 88% · Optional © IAMIMAGERY watermark</p>
+                </div>
+                <code>1-Click</code>
+              </div>
+              <div class="recipe-item">
+                <div>
+                  <strong>Gallery Print · 300 DPI Display P3</strong>
+                  <p>16-bit uncompressed TIFF · Embedded ICC profile</p>
+                </div>
+                <code>300 DPI</code>
+              </div>
+              <div class="recipe-item">
+                <div>
+                  <strong>Fine Art Print · 300 DPI Adobe RGB</strong>
+                  <p>Wide-gamut archival master · Zero clipping</p>
+                </div>
+                <code>16-bit</code>
+              </div>
+              <div class="recipe-item">
+                <div>
+                  <strong>Real Estate MLS · 1920px sRGB</strong>
+                  <p>Vertical-corrected batch · Ready for immediate upload</p>
+                </div>
+                <code>Batch</code>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 4: Client Proofing -->
+          <div class="studio-stage" data-panel="proofing" hidden>
+            <div class="proof-sim">
+              <div class="proof-head">
+                <div>
+                  <strong>Offline Client Proofing Gallery</strong>
+                  <p>Self-contained HTML + web previews · Send via Drive, Dropbox, or USB</p>
+                </div>
+                <span class="pick-pill">18 Picks Selected</span>
+              </div>
+              <div class="proof-grid">
+                <div class="proof-card is-picked"><span>♥</span></div>
+                <div class="proof-card"><span></span></div>
+                <div class="proof-card is-picked"><span>♥</span></div>
+                <div class="proof-card is-picked"><span>♥</span></div>
+                <div class="proof-card"><span></span></div>
+                <div class="proof-card"><span></span></div>
+              </div>
+              <div class="proof-foot">
+                <span>Zero monthly gallery hosting fees · Export client favorites list in one click</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <dl class="facts">
-        <div><dt>Product</dt><dd>I AM RAW</dd></div>
-        <div><dt>Works with</dt><dd>Capture One</dd></div>
-        <div><dt>Platform</dt><dd>macOS</dd></div>
-        <div><dt>Studio</dt><dd>I Am Imagery</dd></div>
-        <div><dt>Based in</dt><dd>Long Island, New York</dd></div>
-      </dl>
+    </section>
+
+    <!-- Verified Benchmark Strip -->
+    <section class="benchmarks" id="benchmarks" aria-label="Verified performance benchmarks">
+      <div class="container">
+        <div class="bench-grid reveal">
+          <div class="bench-item">
+            <div class="bench-val">120.9<span>ms</span></div>
+            <div class="bench-label">520-RAW Cold Folder Open</div>
+            <p>First interactive contact sheet before full RAW decode ever blocks you.</p>
+          </div>
+          <div class="bench-item">
+            <div class="bench-val">0.57<span>ms</span></div>
+            <div class="bench-label">Median Loupe Frame Flip</div>
+            <p>0.94ms at p95 — 17× faster than 60fps across full-resolution shoots.</p>
+          </div>
+          <div class="bench-item">
+            <div class="bench-val">1,258</div>
+            <div class="bench-label">Supported Camera Models</div>
+            <p>Bundled LibRaw 0.22.3 + Apple RAW for Sony, Nikon, Canon, Fujifilm, and DNG.</p>
+          </div>
+          <div class="bench-item">
+            <div class="bench-val">0<span>bytes</span></div>
+            <div class="bench-label">Original File Mutation</div>
+            <p>Every RAW stays bit-identical (SHA-256 verified) with non-destructive XMP sidecars.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asymmetric Bento Workflow Showcase -->
+    <section class="section" id="workflow">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">BUILT FOR PRODUCTION SHOOT DAYS</p>
+          <h2>Everything between card ingest and <span class="serif-accent">final delivery</span>.</h2>
+          <p class="section-sub">
+            Replace fragile multi-app round-trips with one calm, neutral darkroom engineered for color accuracy and low eye fatigue.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-span-2 reveal">
+            <div class="bento-kicker">01 · PHOTO MECHANIC–CLASS CULLING</div>
+            <h3>Full-height Hero Canvas &amp; docked Burst Filmstrip</h3>
+            <p>
+              Score bursts with on-device Apple Vision sharpness and blink detection, group subjects automatically with SFace People clustering,
+              and flush 1–5 star ratings to standard XMP sidecars in 0.03ms.
+            </p>
+            <div class="spec-chips">
+              <span>0.03ms XMP Rating</span>
+              <span>Burst Grouping</span>
+              <span>SFace People Sort</span>
+              <span>⌘Z Undo Confirm</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-kicker">02 · MULTI-BRAND RAW ENGINE</div>
+            <h3>1,258 cameras out of the box</h3>
+            <p>
+              Sony ARW, Nikon NEF, Canon CR3 &amp; CR2, Fujifilm RAF, Leica &amp; Adobe DNG — decoded locally with bundled, Developer ID–signed LibRaw 0.22.3 and native Apple CIRAWFilter.
+            </p>
+            <div class="spec-chips">
+              <span>Sony · Nikon · Canon · Fuji</span>
+              <span>16-Bit Color</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-kicker">03 · EXPORT RECIPES &amp; WATERMARKS</div>
+            <h3>One-click delivery standards</h3>
+            <p>
+              Ship consistent deliverables without re-entering export settings: Web 2048px sRGB, Print 300 DPI Display P3, Print 300 DPI Adobe RGB, and Real Estate MLS 1920px — with custom text or PNG logo watermarking.
+            </p>
+            <div class="spec-chips">
+              <span>Web · Print · MLS</span>
+              <span>Text &amp; PNG Watermarks</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-kicker">04 · CLIENT PROOFING &amp; PRINT</div>
+            <h3>1-Click Offline Proofing Gallery</h3>
+            <p>
+              Generate a self-contained HTML proofing gallery with thumbnails, web previews, and client favorite picking — zero subscription hosting required. Plus native <code>⌘P</code> color-managed print.
+            </p>
+            <div class="spec-chips">
+              <span>Self-Contained HTML</span>
+              <span>Native ⌘P Print</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-2 reveal">
+            <div class="bento-kicker">05 · AI RETOUCHING &amp; PRO PRESET STUDIO</div>
+            <h3>Natural retouching, voice Agent Sidebar &amp; portable looks</h3>
+            <p>
+              Retouch portrait skin, stray hairs, and studio lighting while preserving genuine texture. Drive edits by text or voice with <code>⌘J</code>,
+              and export your looks as <code>.imrawpreset</code>, Lightroom <code>.xmp</code>, or 33×33×33 <code>.cube</code> LUTs.
+            </p>
+            <div class="spec-chips">
+              <span>⌘J Agent Sidebar</span>
+              <span>Voice Barge-In</span>
+              <span>.imrawpreset / .xmp / .cube</span>
+              <span>Undo Agent Turn</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three Operating Modes (Local / BYOK / I AM RAW Credits) -->
+    <section class="section section-tinted" id="ai-modes">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">ZERO SUBSCRIPTION TRAP</p>
+          <h2>Three clean ways to run <span class="serif-accent">AI tools</span>.</h2>
+          <p class="section-sub">
+            Every core RAW, culling, preset, watermarking, proofing, and print tool works 100% offline forever. Turn on cloud AI only when you want it — on your terms.
+          </p>
+        </div>
+
+        <div class="modes-table reveal">
+          <div class="mode-col">
+            <span class="mode-tag">INCLUDED</span>
+            <h3>Local Offline Studio</h3>
+            <p class="mode-cost">$0 ongoing</p>
+            <ul>
+              <li>Full RAW culling, editing, presets &amp; LUT/XMP export</li>
+              <li>On-device Vision burst culling &amp; portrait retouching</li>
+              <li>Export Recipes, Watermarking, Proofing &amp; Tether</li>
+              <li>Zero account &amp; zero API keys required</li>
+            </ul>
+          </div>
+
+          <div class="mode-col">
+            <span class="mode-tag">ZERO MARKUP</span>
+            <h3>Bring Your Own Key</h3>
+            <p class="mode-cost">Direct provider cost</p>
+            <ul>
+              <li>Connect OpenRouter, OpenAI, Gemini, or local CLIs</li>
+              <li>Stored securely in your macOS Keychain</li>
+              <li>Live green/red key health check inside Studio Settings</li>
+              <li>Automatic multi-provider failover chain</li>
+            </ul>
+          </div>
+
+          <div class="mode-col mode-col-featured">
+            <span class="mode-tag mode-tag-gold">1-CLICK CONVENIENCE</span>
+            <h3>I AM RAW Credits</h3>
+            <p class="mode-cost">Pay-as-you-go packs</p>
+            <ul>
+              <li>Zero API keys or developer dashboards to manage</li>
+              <li>Activated automatically with your license key</li>
+              <li>Curated Gemini, OpenAI &amp; Claude studio models</li>
+              <li>Switch back to BYOK or Offline anytime</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Commercial Pricing + Credits Top-Up -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="pricing-split">
+          <!-- Commercial License -->
+          <div class="license-card reveal">
+            <p class="eyebrow">COMMERCIAL LICENSE</p>
+            <h2>I AM RAW 1.4.1 Pro</h2>
+            <p class="license-desc">
+              Own your darkroom outright. Start with an unrestricted 14-day free trial — every local feature unlocked from minute one.
+            </p>
+            <div class="price-row">
+              <span class="price-amount">$299</span>
+              <span class="price-terms">one-time purchase · 3 Mac activations</span>
+            </div>
+            <ul class="check-list">
+              <li>All 1.x updates included (Sparkle appcast auto-updates)</li>
+              <li>100% offline RAW culling, editing, retouching &amp; presets</li>
+              <li>1,258 cameras (LibRaw 0.22.3 + Apple RAW) &amp; USB tether</li>
+              <li>Export Recipes, custom Watermarking &amp; Offline Proofing</li>
+              <li>BYOK AI mode included at $0 markup</li>
+            </ul>
+            <div class="license-actions">
+              <button type="button" class="btn btn-gold btn-lg" data-action="checkout-license">Buy I AM RAW License</button>
+              <button type="button" class="btn btn-outline btn-lg" data-action="download-dmg">Start 14-Day Free Trial</button>
+            </div>
+          </div>
+
+          <!-- Optional Credits Top-Up Packs -->
+          <div class="credits-panel reveal" id="credits">
+            <p class="eyebrow">OPTIONAL · I AM RAW CREDITS</p>
+            <h3>Top-Up AI Credits</h3>
+            <p class="credits-desc">
+              Prefer one-click cloud AI retouching and Agent Sidebar turns without setting up API keys? Top up your license wallet anytime — credits never expire while your license is active.
+            </p>
+
+            <div class="pack-list">
+              <div class="pack-card">
+                <div class="pack-info">
+                  <div class="pack-title">
+                    <strong>Starter Pack</strong>
+                    <span class="pack-credit">$10.00 Credits</span>
+                  </div>
+                  <p>~50–100 AI image edits or 1,000+ slider assistant turns</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-action="checkout-credits" data-pack="starter">Top Up $10</button>
+              </div>
+
+              <div class="pack-card pack-card-popular">
+                <div class="pack-info">
+                  <div class="pack-title">
+                    <strong>Studio Pack</strong>
+                    <span class="pack-badge">+10% Bonus</span>
+                    <span class="pack-credit">$27.50 Credits</span>
+                  </div>
+                  <p>~140–275 AI image edits — built for busy portrait &amp; wedding studios</p>
+                </div>
+                <button type="button" class="btn btn-gold btn-sm" data-action="checkout-credits" data-pack="studio">Top Up $25</button>
+              </div>
+
+              <div class="pack-card">
+                <div class="pack-info">
+                  <div class="pack-title">
+                    <strong>Agency Pack</strong>
+                    <span class="pack-badge">+13% Bonus</span>
+                    <span class="pack-credit">$85.00 Credits</span>
+                  </div>
+                  <p>~450–850 AI image edits for high-volume commercial teams</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-action="checkout-credits" data-pack="agency">Top Up $75</button>
+              </div>
+            </div>
+
+            <p class="credits-footnote">
+              Billed via Stripe and credited atomically to your I AM RAW license wallet via <code>raw.iamimagery.com</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Conversion Band -->
+    <section class="closing-cta">
+      <div class="container closing-inner reveal">
+        <p class="eyebrow">READY FOR YOUR NEXT SHOOT</p>
+        <h2>Open your next 500-RAW card in <span class="serif-accent">one tenth of a second</span>.</h2>
+        <p>
+          Download the signed macOS DMG, drag I AM RAW to Applications, and work on your own shoots free for 14 days — no credit card required.
+        </p>
+        <div class="closing-actions">
+          <button type="button" class="btn btn-gold btn-lg" data-action="download-dmg">Download IAMRaw-1.4.1.dmg</button>
+          <button type="button" class="btn btn-ghost btn-lg" data-action="checkout-license">Purchase License Key</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./favicon.svg" alt="" width="22" height="22" />
+        <span><strong>I AM RAW 1.4.1</strong> by IAMIMAGERY</span>
+      </div>
+      <div class="footer-meta">
+        <span>macOS 14+ · Developer ID Signed</span>
+        <span>·</span>
+        <a href="/terms">Terms</a>
+        <span>·</span>
+        <a href="/privacy">Privacy</a>
+        <span>·</span>
+        <a href="/refunds">Refund Policy</a>
+        <span>·</span>
+        <a href="mailto:studio@iamimagery.com">studio@iamimagery.com</a>
+        <span>·</span>
+        <span>© 2026 IAMIMAGERY. All rights reserved.</span>
+      </div>
     </div>
-  </div>
-</section>
+  </footer>
 
-<section class="final" id="contact">
-  <div class="wrap">
-    <h2 class="serif">Retouching that answers<br>to <em>the photographer.</em></h2>
-    <p>I AM RAW is in active development and studio testing. Photographers who want to follow the work — or talk about their own retouching desk — are welcome to reach out.</p>
-    <div class="cta">
-      <a class="btn" href="tel:+15165955932">Call (516) 595-5932</a>
-      <a class="btn ghost" href="https://iamimagery.com">iamimagery.com</a>
+  <!-- Clean Checkout / Download Status Modal -->
+  <dialog class="studio-modal" id="actionModal" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <p class="eyebrow" id="modalEyebrow">I AM RAW 1.4.1</p>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close dialog">×</button>
+      </div>
+      <h3 id="modalTitle">Ready to launch</h3>
+      <p id="modalBody" class="modal-body"></p>
+      <div class="modal-details" id="modalDetails"></div>
+      <div class="modal-actions">
+        <a class="btn btn-gold" id="modalPrimary" href="#">Continue</a>
+        <button type="button" class="btn btn-outline" id="modalDismiss">Close</button>
+      </div>
     </div>
-  </div>
-</section>
+  </dialog>
 
-<footer>
-  <div class="wrap foot">
-    <div class="brand">I AM <span>RAW</span></div>
-    <div>© 2026 I Am Imagery — Iamimagery Creations. All rights reserved.</div>
-    <div>Long Island, New York</div>
-  </div>
-</footer>
-
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>

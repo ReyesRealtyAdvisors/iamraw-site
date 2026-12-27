@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>I AM RAW Updates</title>
+    <link>https://raw.iamimagery.com/appcast.xml</link>
+    <description>Official macOS software updates for I AM RAW by IAMIMAGERY.</description>
+    <language>en</language>
+    <item>
+      <title>I AM RAW 1.4.1</title>
+      <pubDate>Sat, 26 Dec 2026 20:51:00 -0500</pubDate>
+      <sparkle:shortVersionString>1.4.1</sparkle:shortVersionString>
+      <sparkle:version>141</sparkle:version>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description>I AM RAW 1.4.1: Responsive zero-lag slider rendering, Retouch Auto/Manual mode with named presets and bulk apply, improved portrait highlight protection, server-side Mac license deactivation, and Diagnostics Log export.</description>
+      <enclosure
+        url="https://github.com/ReyesRealtyAdvisors/iamraw-site/releases/latest/download/IAMRaw-1.4.1.dmg"
+        length="28474149"
+        sparkle:shortVersionString="1.4.1"
+        sparkle:version="141"
+        type="application/octet-stream" />
+    </item>
+  </channel>
+</rss>

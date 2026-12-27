@@ -1,0 +1,22 @@
+{
+  "name": "imraw-credits-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "IAM Raw 1.0.0 Credits Proxy — Vercel Node.js Functions + Supabase Postgres + Stripe Webhooks + OpenRouter/OpenAI/Gemini metering",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/proxy.test.mjs",
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
