@@ -1006,3 +1006,81 @@
     paintFlash();
     syncSkin();
   })();
+
+
+// Real macOS Interface Showcase Switcher
+(() => {
+  const shot = document.getElementById("realAppShot");
+  const callouts = document.getElementById("realAppCallouts");
+  const triggers = document.querySelectorAll("[data-real-ws]");
+  if (!shot || !callouts || !triggers.length) return;
+
+  const WORKSPACES = {
+    retouch: {
+      src: "./assets/app-retouch.webp",
+      alt: "Real I AM RAW macOS Retouch workspace showing 34 native portrait sliders across Skin, Dodge and Burn, Eyes, Mouth, and Hair with Safe-Batch badges and the Protected Marks Review Queue",
+      items: [
+        { k: "34 NATIVE SLIDERS", p: "Skin, Dodge &amp; Burn, Eyes, Mouth, and Hair grouped with real-time <code>Safe-Batch</code>, <code>Review</code>, and <code>Per-Image</code> guardrails." },
+        { k: "PROTECTED MARKS QUEUE", p: "Moles, scars, and uncertain marks stay protected automatically until you explicitly click <code>Unprotect</code> in the right Review Queue." },
+        { k: "16-BIT NON-DESTRUCTIVE", p: "Master strength slider, instant <code>Split</code> / <code>Side by side</code> compare, snapshots, and 4-at-a-time Safe-Batch portrait queue." }
+      ]
+    },
+    aiedit: {
+      src: "./assets/app-aiedit.webp",
+      alt: "Real I AM RAW macOS AI Edit workspace showing RGB histogram, 51-panel workspace dock, Studio Agent natural language prompt for Codex ChatGPT or Claude, Apple Vision subject masking, and bottom filmstrip",
+      items: [
+        { k: "STUDIO AGENT · 44 TOOLS", p: "Type or speak plain-language edits powered by your own <code>Codex · ChatGPT</code> or Claude subscription — zero middleware markup." },
+        { k: "51-PANEL DOCK & HISTOGRAM", p: "Live RGB clipping readout, Zoom, Snapshots, <code>Split</code> / <code>Side by side</code> compare, and the full 9-group studio tool dock." },
+        { k: "ON-DEVICE VISION MASKING", p: "Apple Vision detects subject and background locally on your Mac with adjustable Strength and Feather controls." }
+      ]
+    },
+    cull: {
+      src: "./assets/app-cull.webp",
+      alt: "Real I AM RAW macOS AI Burst Cull workspace showing side-by-side burst frame comparison with Apple Vision Keeper and Alternate confidence badges",
+      items: [
+        { k: "APPLE VISION BURST CULL", p: "Automatically groups rapid bursts and scores sharpness, duplicates, and exposure locally with zero cloud upload." },
+        { k: "KEEPER & CONFIDENCE BADGES", p: "Every frame shows clear <code>KEEPER</code>, <code>ALT</code>, <code>REVIEW</code>, or <code>REJECT</code> reasoning and confidence percentage." },
+        { k: "KEYBOARD-FIRST SPEED", p: "Press <code>c</code> to confirm a burst group, flip frames in <code>0.57ms</code>, or ask for an optional AI second opinion." }
+      ]
+    },
+    library: {
+      src: "./assets/app-library.webp",
+      alt: "Real I AM RAW macOS Library workspace showing Projects, Session folders, Favorites, Smart albums, and contact sheet grid with keeper badges and star ratings",
+      items: [
+        { k: "120.9ms COLD FOLDER OPEN", p: "Open a 520-RAW shoot directly from disk or card without waiting for slow catalog imports." },
+        { k: "PROJECTS & SMART ALBUMS", p: "Organize shoots with Session folders, pinned Favorites, Smart albums, and one-click Album from selection." },
+        { k: "0-BYTE RAW MUTATION", p: "Original camera RAW files stay bit-identical (SHA-256 verified); ratings and edits write to clean XMP sidecars." }
+      ]
+    },
+    export: {
+      src: "./assets/app-export.webp",
+      alt: "Real I AM RAW macOS Export workspace showing Output Tools, JPEG sRGB export recipes, batch selection export, and Contact Sheet Print controls",
+      items: [
+        { k: "ONE-CLICK EXPORT RECIPES", p: "Deliver Web sRGB, Display P3, 16-bit TIFF, or 300 DPI Print Adobe RGB with repeatable naming and watermarks." },
+        { k: "LOCAL AUTOSAVE & BATCH", p: "Process full selections with non-blocking background export while you keep culling or retouching." },
+        { k: "CONTACT SHEET & ⌘P PRINT", p: "Generate offline client HTML proofing galleries or print directly through native macOS color management." }
+      ]
+    }
+  };
+
+  function selectWorkspace(key) {
+    const ws = WORKSPACES[key];
+    if (!ws) return;
+    shot.src = ws.src;
+    shot.alt = ws.alt;
+    callouts.innerHTML = ws.items.map(item =>
+      '<div class="real-callout"><span class="real-callout-k">' + item.k + '</span><p>' + item.p + '</p></div>'
+    ).join("");
+    triggers.forEach(btn => {
+      const active = btn.getAttribute("data-real-ws") === key;
+      btn.classList.toggle("is-active", active);
+      if (btn.getAttribute("role") === "tab") {
+        btn.setAttribute("aria-selected", String(active));
+      }
+    });
+  }
+
+  triggers.forEach(btn => {
+    btn.addEventListener("click", () => selectWorkspace(btn.getAttribute("data-real-ws")));
+  });
+})();

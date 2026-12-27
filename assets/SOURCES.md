@@ -18,3 +18,16 @@ Removed: tether-editorial.webp (bearded man portrait, https://burst.shopify.com/
 Camera data: the fashion and swimwear downloads carried no camera or lens EXIF, so the showcase shows "EXIF not embedded" rather than inventing camera settings. Earlier files without EXIF keep their previous display strings.
 
 StockSnap photos are published as CC0. Burst photos are published under the Shopify Burst license, which allows commercial use.
+
+
+## Real macOS Application Captures
+
+First-party Retina (2992x1760 downscaled cleanly to 1600x941 WebP) captures of I AM RAW running on macOS (IAMIMAGERY):
+
+| File | Workspace |
+| --- | --- |
+| app-retouch.webp | 16-bit Retouch workspace (34 sliders + Protected Marks Review Queue) |
+| app-aiedit.webp | AI Edit & Studio Agent workspace (RGB histogram, 51-panel dock, Apple Vision masking) |
+| app-cull.webp | AI Burst Cull workspace (Apple Vision burst grouping & Keeper badges) |
+| app-library.webp | Library workspace (Projects, Session folders, Smart albums, contact sheet) |
+| app-export.webp | Export workspace (Output recipes, batch export, Contact Sheet / Print) |

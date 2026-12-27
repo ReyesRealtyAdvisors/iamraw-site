@@ -22,11 +22,11 @@
   <meta name="twitter:image" content="https://raw.iamimagery.com/assets/og-iamraw.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="preload" as="image" href="./assets/studio-portrait.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="./assets/app-retouch.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=1.4.1-r8" />
+  <link rel="stylesheet" href="./styles.css?v=1.4.1-r9" />
 
   <script type="application/ld+json">
   {
@@ -127,10 +127,10 @@
       </a>
 
       <nav class="nav-desktop" aria-label="Primary">
-        <a href="#darkroom">Darkroom</a>
+        <a href="#interface">Interface</a>
+        <a href="#darkroom">Live Loupe</a>
         <a href="#benchmarks">Speed</a>
         <a href="#workflow">Workflow</a>
-        <a href="#ai-modes">AI Modes</a>
         <a href="#pricing">Pricing</a>
       </nav>
 
@@ -146,10 +146,10 @@
 
     <div class="mobile-nav" id="mobileNav" hidden>
       <div class="container mobile-nav-inner">
-        <a href="#darkroom">Darkroom</a>
+        <a href="#interface">Interface</a>
+        <a href="#darkroom">Live Loupe</a>
         <a href="#benchmarks">Speed</a>
         <a href="#workflow">Workflow</a>
-        <a href="#ai-modes">AI Modes</a>
         <a href="#pricing">Pricing</a>
         <div class="mobile-nav-ctas">
           <a class="btn btn-primary" href="https://github.com/ReyesRealtyAdvisors/iamraw-site/releases/latest/download/IAMRaw-1.4.1.dmg" download="IAMRaw-1.4.1.dmg">Download macOS DMG (14-Day Trial)</a>
@@ -213,6 +213,85 @@
               <span class="rail-label">Supported camera models</span>
             </div>
           </aside>
+        </div>
+
+
+        <!-- Real macOS Application Interface Showcase -->
+        <div class="real-app-showcase" id="interface">
+          <div class="real-app-bar">
+            <div class="real-app-heading">
+              <span class="mono-pill mono-pill-gold">REAL MACOS APP · UNALTERED RETINA CAPTURES</span>
+              <span class="real-app-sub">What you see here is the exact I AM RAW 1.4.1 interface you install.</span>
+            </div>
+            <div class="real-app-tabs" role="tablist" aria-label="Real I AM RAW macOS workspaces">
+              <button type="button" class="real-tab is-active" role="tab" aria-selected="true" data-real-ws="retouch">Retouch (34 Sliders)</button>
+              <button type="button" class="real-tab" role="tab" aria-selected="false" data-real-ws="aiedit">AI Edit &amp; Studio Agent</button>
+              <button type="button" class="real-tab" role="tab" aria-selected="false" data-real-ws="cull">AI Burst Cull</button>
+              <button type="button" class="real-tab" role="tab" aria-selected="false" data-real-ws="library">Library</button>
+              <button type="button" class="real-tab" role="tab" aria-selected="false" data-real-ws="export">Export Recipes</button>
+            </div>
+          </div>
+
+          <div class="real-app-frame">
+            <img
+              id="realAppShot"
+              src="./assets/app-retouch.webp"
+              width="1600"
+              height="941"
+              fetchpriority="high"
+              decoding="async"
+              alt="Real I AM RAW macOS Retouch workspace showing 34 native portrait sliders across Skin, Dodge and Burn, Eyes, Mouth, and Hair with Safe-Batch badges and the Protected Marks Review Queue"
+            />
+          </div>
+
+          <div class="real-app-callouts" id="realAppCallouts">
+            <div class="real-callout">
+              <span class="real-callout-k">34 NATIVE SLIDERS</span>
+              <p>Skin, Dodge &amp; Burn, Eyes, Mouth, and Hair grouped with real-time <code>Safe-Batch</code>, <code>Review</code>, and <code>Per-Image</code> guardrails.</p>
+            </div>
+            <div class="real-callout">
+              <span class="real-callout-k">PROTECTED MARKS QUEUE</span>
+              <p>Moles, scars, and uncertain marks stay protected automatically until you explicitly click <code>Unprotect</code> in the right Review Queue.</p>
+            </div>
+            <div class="real-callout">
+              <span class="real-callout-k">16-BIT NON-DESTRUCTIVE</span>
+              <p>Master strength slider, instant <code>Split</code> / <code>Side by side</code> compare, snapshots, and 4-at-a-time Safe-Batch portrait queue.</p>
+            </div>
+          </div>
+
+          <div class="real-app-thumbs" aria-label="Switch real macOS workspace screenshot">
+            <button type="button" class="real-thumb is-active" data-real-ws="retouch">
+              <img src="./assets/app-retouch.webp" width="320" height="188" loading="lazy" alt="Retouch workspace thumbnail" />
+              <span><strong>Retouch</strong> · 34 sliders &amp; Protected Marks</span>
+            </button>
+            <button type="button" class="real-thumb" data-real-ws="aiedit">
+              <img src="./assets/app-aiedit.webp" width="320" height="188" loading="lazy" alt="AI Edit workspace thumbnail" />
+              <span><strong>AI Edit</strong> · Studio Agent &amp; Vision Masking</span>
+            </button>
+            <button type="button" class="real-thumb" data-real-ws="cull">
+              <img src="./assets/app-cull.webp" width="320" height="188" loading="lazy" alt="AI Cull workspace thumbnail" />
+              <span><strong>AI Cull</strong> · Burst scoring &amp; Keeper badges</span>
+            </button>
+            <button type="button" class="real-thumb" data-real-ws="library">
+              <img src="./assets/app-library.webp" width="320" height="188" loading="lazy" alt="Library workspace thumbnail" />
+              <span><strong>Library</strong> · Sessions, Projects &amp; Smart Albums</span>
+            </button>
+            <button type="button" class="real-thumb" data-real-ws="export">
+              <img src="./assets/app-export.webp" width="320" height="188" loading="lazy" alt="Export workspace thumbnail" />
+              <span><strong>Export</strong> · Display P3, TIFF &amp; Contact Sheets</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Optical Darkroom Loupe -->
+    <section class="section section-loupe" id="darkroom-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-index">01 / INTERACTIVE LOUPE</div>
+          <h2>Test the <em>16-bit darkroom</em> right here.</h2>
+          <p class="section-sub">Drag the split divider, switch between 7 real camera photographs, and try live exposure, contrast, white balance, and studio looks.</p>
         </div>
 
         <!-- Interactive Darkroom Centerpiece -->
@@ -822,7 +901,7 @@
     <section class="section" id="workflow">
       <div class="container">
         <div class="section-header reveal">
-          <div class="section-index">01 / WORKFLOW</div>
+          <div class="section-index">02 / WORKFLOW</div>
           <h2>Card ingest to <em>final delivery</em>, without switching apps.</h2>
         </div>
 
@@ -975,7 +1054,7 @@
     <section class="section section-surface" id="ai-modes">
       <div class="container">
         <div class="section-header reveal">
-          <div class="section-index">02 / AI FREEDOM</div>
+          <div class="section-index">03 / AI FREEDOM</div>
           <h2>Your subscription, your keys, or <em>100% offline</em>.</h2>
         </div>
 
@@ -1032,7 +1111,7 @@
     <section class="section" id="pricing">
       <div class="container">
         <div class="section-header reveal">
-          <div class="section-index">03 / LICENSING</div>
+          <div class="section-index">04 / LICENSING</div>
           <h2>Start light, or <em>own it outright</em>.</h2>
         </div>
 
@@ -1163,7 +1242,7 @@
       <div class="container">
         <div class="faq-layout reveal">
           <div class="faq-intro">
-            <div class="section-index">04 / QUESTIONS</div>
+            <div class="section-index">05 / QUESTIONS</div>
             <h2>Straight answers, <em>no fine print</em>.</h2>
           </div>
 
@@ -1228,6 +1307,6 @@
   </footer>
 
   <script src="./config.js"></script>
-  <script src="./app.js?v=1.4.1-r7"></script>
+  <script src="./app.js?v=1.4.1-r9"></script>
 </body>
 </html>
