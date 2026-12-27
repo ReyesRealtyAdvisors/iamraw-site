@@ -1,12 +1,4 @@
 (() => {
-  const cfg = window.IMRAW_CONFIG || {
-    version: "1.4.1",
-    dmgFilename: "IAMRaw-1.4.1.dmg",
-    downloadUrl: "https://github.com/ReyesRealtyAdvisors/iamraw-site/releases/latest/download/IAMRaw-1.4.1.dmg",
-    checkout: {},
-    supportEmail: "studio@iamimagery.com",
-  };
-
   // Mobile navigation drawer
   const navToggle = document.getElementById("navToggle");
   const mobileNav = document.getElementById("mobileNav");
@@ -16,7 +8,7 @@
       navToggle.setAttribute("aria-expanded", String(!open));
       mobileNav.hidden = open;
     });
-    mobileNav.querySelectorAll("a, button").forEach((el) => {
+    mobileNav.querySelectorAll("a").forEach((el) => {
       el.addEventListener("click", () => {
         navToggle.setAttribute("aria-expanded", "false");
         mobileNav.hidden = true;
@@ -24,145 +16,108 @@
     });
   }
 
-  // Interactive Studio Frame Tabs
-  const tabs = document.querySelectorAll(".studio-tab");
-  const panels = document.querySelectorAll(".studio-stage");
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const target = tab.dataset.tab;
-      tabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle("is-active", active);
-        t.setAttribute("aria-selected", String(active));
-      });
-      panels.forEach((panel) => {
-        panel.hidden = panel.dataset.panel !== target;
-      });
-    });
-  });
-
-  // Before / After Retouch Slider
+  // Interactive Darkroom Loupe + Live Looks + Tone Dials + SVG Histogram
   const slider = document.getElementById("compareSlider");
-  const afterLayer = document.getElementById("compareAfter");
-  const divider = document.getElementById("compareDivider");
-  if (slider && afterLayer && divider) {
-    const syncCompare = () => {
-      const pct = Number(slider.value);
-      afterLayer.style.clipPath = `inset(0 0 0 ${pct}%)`;
-      divider.style.left = `${pct}%`;
-    };
+  const gradedImg = document.getElementById("loupeGraded");
+  const divider = document.getElementById("loupeDivider");
+  const lookBtns = document.querySelectorAll(".look-btn");
+  const activeLookLabel = document.getElementById("activeLookLabel");
+  const loupeRightTag = document.getElementById("loupeRightTag");
+  const expDial = document.getElementById("expDial");
+  const conDial = document.getElementById("conDial");
+  const warmDial = document.getElementById("warmDial");
+  const expVal = document.getElementById("expVal");
+  const conVal = document.getElementById("conVal");
+  const warmVal = document.getElementById("warmVal");
+  const resetDials = document.getElementById("resetDials");
+  const histR = document.getElementById("histPathR");
+  const histG = document.getElementById("histPathG");
+  const histB = document.getElementById("histPathB");
+
+  const LOOKS = {
+    editorial: { label: "EDITORIAL P3", sat: 1.06, con: 1.06, bri: 1.02, sep: 0.02, hue: 0, exp: 15, c: 12, w: 4 },
+    tungsten:  { label: "WARM TUNGSTEN", sat: 1.12, con: 1.08, bri: 1.03, sep: 0.16, hue: -4, exp: 18, c: 16, w: 18 },
+    silver:    { label: "SILVER B&W", sat: 0.0,  con: 1.24, bri: 1.04, sep: 0.04, hue: 0, exp: 10, c: 28, w: 0 },
+    cinema:    { label: "CLEAN CINEMA", sat: 0.94, con: 1.12, bri: 1.0,  sep: 0.06, hue: 6, exp: 8,  c: 18, w: -6 },
+  };
+
+  let currentLook = "editorial";
+
+  function syncCompare() {
+    if (!slider || !gradedImg || !divider) return;
+    const pct = Number(slider.value);
+    gradedImg.style.clipPath = `inset(0 0 0 ${pct}%)`;
+    divider.style.left = `${pct}%`;
+  }
+
+  function buildCurve(shift, spread, amp) {
+    const pts = [];
+    for (let x = 0; x <= 240; x += 8) {
+      const t = x / 240;
+      const bell1 = Math.exp(-Math.pow((t - (0.28 + shift)) / (0.16 * spread), 2));
+      const bell2 = 0.65 * Math.exp(-Math.pow((t - (0.62 + shift * 0.8)) / (0.20 * spread), 2));
+      const y = Math.max(4, 62 - (bell1 + bell2) * 34 * amp);
+      pts.push(`${x},${y.toFixed(1)}`);
+    }
+    return `M0,64 L${pts.join(" L")} L240,64 Z`;
+  }
+
+  function syncGrade() {
+    if (!gradedImg || !expDial || !conDial || !warmDial) return;
+    const look = LOOKS[currentLook] || LOOKS.editorial;
+    const exp = Number(expDial.value);
+    const con = Number(conDial.value);
+    const warm = Number(warmDial.value);
+
+    const brightness = (look.bri + exp / 220).toFixed(3);
+    const contrast = (look.con + con / 140).toFixed(3);
+    const sepia = Math.max(0, look.sep + Math.max(0, warm) / 140).toFixed(3);
+    const hue = Math.round(look.hue + (warm < 0 ? warm * 0.45 : -warm * 0.12));
+    const saturate = look.sat === 0 ? 0 : Math.max(0.2, look.sat + warm / 260).toFixed(3);
+
+    gradedImg.style.filter = `brightness(${brightness}) contrast(${contrast}) saturate(${saturate}) sepia(${sepia}) hue-rotate(${hue}deg)`;
+
+    if (expVal) expVal.textContent = `${exp >= 0 ? "+" : ""}${(exp / 100).toFixed(2)} EV`;
+    if (conVal) conVal.textContent = `${con >= 0 ? "+" : ""}${con}`;
+    if (warmVal) warmVal.textContent = `${warm >= 0 ? "+" : ""}${warm}`;
+
+    const shift = exp / 420;
+    const spread = 1 - con / 220;
+    if (histR) histR.setAttribute("d", buildCurve(shift + warm / 500, spread, 1.05));
+    if (histG) histG.setAttribute("d", buildCurve(shift, spread * 1.04, 0.96));
+    if (histB) histB.setAttribute("d", buildCurve(shift - warm / 450, spread * 0.96, look.sat === 0 ? 0.95 : 0.88));
+  }
+
+  if (slider) {
     slider.addEventListener("input", syncCompare);
     syncCompare();
   }
 
-  // Modal helpers for DMG Download & Stripe/LemonSqueezy Checkout hooks
-  const modal = document.getElementById("actionModal");
-  const modalEyebrow = document.getElementById("modalEyebrow");
-  const modalTitle = document.getElementById("modalTitle");
-  const modalBody = document.getElementById("modalBody");
-  const modalDetails = document.getElementById("modalDetails");
-  const modalPrimary = document.getElementById("modalPrimary");
-  const modalClose = document.getElementById("modalClose");
-  const modalDismiss = document.getElementById("modalDismiss");
-
-  const closeModal = () => {
-    if (modal && modal.open) modal.close();
-  };
-  modalClose?.addEventListener("click", closeModal);
-  modalDismiss?.addEventListener("click", closeModal);
-  modal?.addEventListener("click", (e) => {
-    if (e.target === modal) closeModal();
-  });
-
-  function openModal({ eyebrow, title, body, details, primaryLabel, primaryHref, downloadName }) {
-    if (!modal) return;
-    modalEyebrow.textContent = eyebrow;
-    modalTitle.textContent = title;
-    modalBody.textContent = body;
-    modalDetails.innerHTML = details;
-    modalPrimary.textContent = primaryLabel;
-    modalPrimary.href = primaryHref;
-    if (downloadName) {
-      modalPrimary.setAttribute("download", downloadName);
-    } else {
-      modalPrimary.removeAttribute("download");
-    }
-    modal.showModal();
-  }
-
-  const PACK_META = {
-    starter: { label: "Starter Pack ($10 → $10.00 Credits)", key: "creditsStarter" },
-    studio: { label: "Studio Pack ($25 → $27.50 Credits · +10% Bonus)", key: "creditsStudio" },
-    agency: { label: "Agency Pack ($75 → $85.00 Credits · +13% Bonus)", key: "creditsAgency" },
-  };
-
-  document.querySelectorAll("[data-action]").forEach((btn) => {
+  lookBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const action = btn.dataset.action;
-
-      if (action === "download-dmg") {
-        openModal({
-          eyebrow: `I AM RAW ${cfg.version} · MACOS DMG`,
-          title: `Download ${cfg.dmgFilename}`,
-          body: "Drag I AM RAW.app into Applications and open any RAW shoot folder. Every local tool is unlocked free for 14 days — no credit card or account required.",
-          details: [
-            `Package: ${cfg.dmgFilename}`,
-            "Requirements: macOS 14 Sonoma or newer",
-            "Signing: Developer ID Application (QP9N29YWRL)",
-            "Includes: Bundled LibRaw 0.22.3 (1,258 cameras)",
-          ].join("<br>"),
-          primaryLabel: `Download ${cfg.dmgFilename}`,
-          primaryHref: cfg.downloadUrl,
-          downloadName: cfg.dmgFilename,
-        });
-        return;
-      }
-
-      if (action === "checkout-license") {
-        const url = cfg.checkout?.license;
-        if (url) {
-          window.open(url, "_blank", "noopener,noreferrer");
-          return;
-        }
-        openModal({
-          eyebrow: "COMMERCIAL LICENSE · $299 ONE-TIME",
-          title: "I AM RAW 1.4.1 Pro Checkout",
-          body: "Your Stripe checkout link plugs directly into launch-site/config.js (checkout.license). Once connected, completed orders automatically issue a license key via credits-proxy.",
-          details: [
-            "Webhook: POST /api/v1/webhooks/stripe",
-            "Metadata: product_type=license",
-            "Activations: 3 Macs per license",
-            `Support: ${cfg.supportEmail}`,
-          ].join("<br>"),
-          primaryLabel: "Contact Studio Sales",
-          primaryHref: `mailto:${cfg.supportEmail}?subject=I%20AM%20RAW%201.4.1%20License`,
-        });
-        return;
-      }
-
-      if (action === "checkout-credits") {
-        const packId = btn.dataset.pack || "studio";
-        const meta = PACK_META[packId] || PACK_META.studio;
-        const url = cfg.checkout?.[meta.key];
-        if (url) {
-          window.open(url, "_blank", "noopener,noreferrer");
-          return;
-        }
-        openModal({
-          eyebrow: "I AM RAW CREDITS · TOP-UP",
-          title: meta.label,
-          body: "Connect your Stripe Payment Link in launch-site/config.js to enable instant 1-click credit top-ups. Completed payments atomically credit the photographer's license wallet.",
-          details: [
-            `Config key: checkout.${meta.key}`,
-            `Webhook metadata: product_type=credits_topup, pack=${packId}`,
-            `Credits API: ${cfg.creditsApiBase}/api/v1/ai/edit`,
-          ].join("<br>"),
-          primaryLabel: "Request Credits Top-Up",
-          primaryHref: `mailto:${cfg.supportEmail}?subject=I%20AM%20RAW%20Credits%20(${encodeURIComponent(packId)})`,
-        });
-      }
+      const id = btn.dataset.look;
+      if (!LOOKS[id]) return;
+      currentLook = id;
+      lookBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      const look = LOOKS[id];
+      if (expDial) expDial.value = String(look.exp);
+      if (conDial) conDial.value = String(look.c);
+      if (warmDial) warmDial.value = String(look.w);
+      if (activeLookLabel) activeLookLabel.textContent = look.label;
+      if (loupeRightTag) loupeRightTag.textContent = `GRADED · ${look.label}`;
+      syncGrade();
     });
   });
+
+  [expDial, conDial, warmDial].forEach((d) => d?.addEventListener("input", syncGrade));
+  resetDials?.addEventListener("click", () => {
+    const look = LOOKS[currentLook] || LOOKS.editorial;
+    if (expDial) expDial.value = String(look.exp);
+    if (conDial) conDial.value = String(look.c);
+    if (warmDial) warmDial.value = String(look.w);
+    syncGrade();
+  });
+  syncGrade();
 
   // Scroll reveal (GPU transform/opacity only, once: true)
   const reveals = document.querySelectorAll(".reveal");
@@ -176,7 +131,7 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
     );
     reveals.forEach((el) => observer.observe(el));
   } else {

@@ -3,41 +3,121 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>I AM RAW 1.4.1 — Fast Native macOS RAW Culling, Retouching &amp; Client Delivery | IAMIMAGERY</title>
-  <meta name="description" content="Open 520 RAW files in 120ms. Support for 1,258 cameras, non-destructive AI studio retouching, one-click export recipes, and offline client proofing galleries — 100% local on macOS." />
-  <meta name="theme-color" content="#09090B" />
-  <meta property="og:title" content="I AM RAW 1.4.1 — Native macOS RAW Studio by IAMIMAGERY" />
-  <meta property="og:description" content="520 RAWs open in 120ms. 0.57ms Loupe flips. 1,258 cameras. Non-destructive AI retouching, export recipes, and client proofing — with zero cloud lock-in." />
+  <title>I AM RAW 1.4.1 — Native macOS RAW Darkroom by IAMIMAGERY</title>
+  <meta name="description" content="Open 520 RAW files in 120.9ms. 1,258 cameras, 0.57ms Loupe flips, non-destructive XMP sidecars, and your own OpenAI, Claude, or Codex subscription out of the box." />
+  <link rel="canonical" href="https://raw.iamimagery.com/" />
+  <meta name="theme-color" content="#0A0A0B" />
+
+  <meta property="og:title" content="I AM RAW 1.4.1 — Native macOS RAW Darkroom" />
+  <meta property="og:description" content="520 RAWs open in 120.9ms. 0.57ms Loupe flips. 1,258 cameras. Perpetual $299 macOS license — zero subscription trap." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://raw.iamimagery.com/" />
+  <meta property="og:image" content="https://raw.iamimagery.com/assets/og-iamraw.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="I AM RAW 1.4.1 — Native macOS RAW Darkroom" />
+  <meta name="twitter:description" content="520 RAWs open in 120.9ms. 1,258 cameras. Use your own OpenAI, Claude, or Codex subscription out of the box." />
+  <meta name="twitter:image" content="https://raw.iamimagery.com/assets/og-iamraw.jpg" />
+
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preload" as="image" href="./assets/studio-portrait.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=1.4.1-r2" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "I AM RAW",
+        "softwareVersion": "1.4.1",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "macOS 14.0+",
+        "url": "https://raw.iamimagery.com/",
+        "downloadUrl": "https://github.com/ReyesRealtyAdvisors/iamraw-site/releases/latest/download/IAMRaw-1.4.1.dmg",
+        "publisher": {
+          "@type": "Organization",
+          "name": "IAMIMAGERY",
+          "url": "https://raw.iamimagery.com/",
+          "email": "studio@iamimagery.com"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "299.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://buy.stripe.com/9B600k0jB5IY0JZ1gpfEk00"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is included in the 14-day free trial?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every local RAW culling, editing, preset, watermarking, offline proofing, and print tool is unlocked for 14 days on macOS 14 Sonoma or newer. No credit card or account is required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use my own OpenAI, Claude, or Codex subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. I AM RAW supports Bring Your Own Key and connected AI subscriptions (OpenAI, Claude, Codex, OpenRouter, and Gemini) out of the box at $0 markup, stored in your macOS Keychain. Optional prepaid I AM RAW Credits are also available."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does I AM RAW modify my original RAW files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Every original RAW stays bit-identical (SHA-256 verified, 0 bytes mutated). Ratings, color labels, and adjustments are written non-destructively to standard XMP sidecar files."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many Macs does the $299 perpetual license cover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One $299 commercial license includes 3 Mac activations and all 1.x updates delivered via Sparkle appcast auto-updates, with zero recurring subscription fees."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Header -->
+  <!-- Precision Top Bar -->
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="I AM RAW Home">
-        <img src="./favicon.svg" alt="" width="28" height="28" class="brand-mark" />
+        <span class="shutter-dot" aria-hidden="true"></span>
         <span class="brand-name">I AM RAW</span>
         <span class="brand-ver">1.4.1</span>
       </a>
 
       <nav class="nav-desktop" aria-label="Primary">
+        <a href="#darkroom">Darkroom</a>
         <a href="#benchmarks">Speed</a>
         <a href="#workflow">Workflow</a>
-        <a href="#ai-modes">AI Studio</a>
+        <a href="#ai-modes">AI Modes</a>
         <a href="#pricing">Pricing</a>
-        <a href="#credits">Credits</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-ghost btn-sm" data-action="checkout-license">Buy License</button>
-        <button type="button" class="btn btn-gold btn-sm" data-action="download-dmg">Download Trial</button>
+        <a class="btn btn-quiet btn-sm" href="https://buy.stripe.com/9B600k0jB5IY0JZ1gpfEk00" target="_blank" rel="noopener noreferrer">Buy · $299</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/ReyesRealtyAdvisors/iamraw-site/releases/latest/download/IAMRaw-1.4.1.dmg" download="IAMRaw-1.4.1.dmg">Download Trial</a>
         <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
           <span></span>
           <span></span>
@@ -47,204 +127,199 @@
 
     <div class="mobile-nav" id="mobileNav" hidden>
       <div class="container mobile-nav-inner">
+        <a href="#darkroom">Darkroom</a>
         <a href="#benchmarks">Speed</a>
         <a href="#workflow">Workflow</a>
-        <a href="#ai-modes">AI Studio</a>
+        <a href="#ai-modes">AI Modes</a>
         <a href="#pricing">Pricing</a>
-        <a href="#credits">Credits</a>
         <div class="mobile-nav-ctas">
-          <button type="button" class="btn btn-gold" data-action="download-dmg">Download macOS DMG</button>
-          <button type="button" class="btn btn-outline" data-action="checkout-license">Buy License — $299</button>
+          <a class="btn btn-primary" href="https://github.com/ReyesRealtyAdvisors/iamraw-site/releases/latest/download/IAMRaw-1.4.1.dmg" download="IAMRaw-1.4.1.dmg">Download macOS DMG (14-Day Trial)</a>
+          <a class="btn btn-outline" href="https://buy.stripe.com/9B600k0jB5IY0JZ1gpfEk00" target="_blank" rel="noopener noreferrer">Buy Perpetual License · $299</a>
         </div>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero -->
+    <!-- Asymmetric Editorial Hero -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <p class="eyebrow">IAMIMAGERY · MACOS NATIVE · VERSION 1.4.1</p>
-          <h1>
-            520 RAWs open in <span class="serif-accent">120ms</span>.<br />
-            Zero cloud lock-in.
-          </h1>
-          <p class="hero-lead">
-            Built for working portrait, wedding, commercial, and real-estate photographers.
-            Photo Mechanic–class culling, color-accurate RAW editing across 1,258 cameras,
-            natural AI studio retouching, and one-click client proofing — 100% local on your Mac.
-          </p>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-meta">
+              <span class="mono-pill">MACOS 14+ · UNIVERSAL</span>
+              <span class="mono-sep">/</span>
+              <span class="mono-text">SIGNED &amp; APPLE-NOTARIZED</span>
+            </div>
 
-          <div class="hero-ctas">
-            <button type="button" class="btn btn-gold btn-lg" data-action="download-dmg">
-              <span>Download macOS DMG</span>
-              <span class="btn-sub">14-Day Free Trial · Universal</span>
-            </button>
-            <button type="button" class="btn btn-outline btn-lg" data-action="checkout-license">
-              <span>Buy License — $299</span>
-              <span class="btn-sub">One-time · 3 Macs</span>
-            </button>
+            <h1>
+              520 RAWs open in <em>120ms</em>.<br />
+              Own your darkroom.
+            </h1>
+
+            <p class="hero-lede">
+              Native macOS RAW culling, 16-bit retouching, and offline client delivery for working photographers.
+              1,258 cameras out of the box. Connect your own OpenAI, Claude, or Codex subscription — no monthly lock-in.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="https://github.com/ReyesRealtyAdvisors/iamraw-site/releases/latest/download/IAMRaw-1.4.1.dmg" download="IAMRaw-1.4.1.dmg">
+                <span>Download macOS DMG</span>
+                <span class="btn-meta">14-Day Free Trial · 28.4 MB</span>
+              </a>
+              <a class="btn btn-outline btn-lg" href="https://buy.stripe.com/9B600k0jB5IY0JZ1gpfEk00" target="_blank" rel="noopener noreferrer">
+                <span>Buy License · $299</span>
+                <span class="btn-meta">Perpetual · 3 Macs</span>
+              </a>
+            </div>
+
+            <div class="hero-specs" aria-label="Release specifications">
+              <span>LibRaw 0.22.3 + Apple RAW</span>
+              <span>SHA-256 Zero-Mutation XMP</span>
+              <span>Developer ID Signed</span>
+            </div>
           </div>
 
-          <ul class="trust-row" aria-label="Release details">
-            <li>macOS 14 Sonoma &amp; newer</li>
-            <li>Developer ID Signed</li>
-            <li>SHA-256 Untouched Originals</li>
-          </ul>
+          <aside class="hero-rail" aria-label="Key telemetry">
+            <div class="rail-stat">
+              <span class="rail-num">120.9<small>ms</small></span>
+              <span class="rail-label">Cold open · 520 RAW folder</span>
+            </div>
+            <div class="rail-stat">
+              <span class="rail-num">0.57<small>ms</small></span>
+              <span class="rail-label">Median Loupe frame flip</span>
+            </div>
+            <div class="rail-stat">
+              <span class="rail-num">1,258</span>
+              <span class="rail-label">Supported camera models</span>
+            </div>
+          </aside>
         </div>
 
-        <!-- Interactive Studio Frame -->
-        <div class="studio-frame reveal" aria-label="Interactive I AM RAW Studio Preview">
-          <div class="studio-chrome">
+        <!-- Interactive Darkroom Centerpiece -->
+        <div class="darkroom-stage reveal" id="darkroom">
+          <div class="window-chrome">
             <div class="window-dots" aria-hidden="true">
               <span></span><span></span><span></span>
             </div>
-            <div class="studio-title">I AM RAW — Editorial_Portrait_Session (520 ARW)</div>
-            <div class="studio-badge">120.9 ms</div>
+            <div class="window-title">
+              <span class="rec-dot" aria-hidden="true"></span>
+              <span>IAM_0842.ARW</span>
+              <span class="dim">· 16-BIT LINEAR · DISPLAY P3 · 61 MP</span>
+            </div>
+            <div class="window-status">
+              <span id="activeLookLabel">EDITORIAL P3</span>
+              <span class="dim">·</span>
+              <span>XMP SYNCED 0.03ms</span>
+            </div>
           </div>
 
-          <div class="studio-tabs" role="tablist" aria-label="Studio workspace views">
-            <button type="button" role="tab" aria-selected="true" class="studio-tab is-active" data-tab="retouch">AI Retouch</button>
-            <button type="button" role="tab" aria-selected="false" class="studio-tab" data-tab="cull">Cull 60fps</button>
-            <button type="button" role="tab" aria-selected="false" class="studio-tab" data-tab="export">Export Recipes</button>
-            <button type="button" role="tab" aria-selected="false" class="studio-tab" data-tab="proofing">Client Proofing</button>
-          </div>
+          <div class="darkroom-workspace">
+            <!-- Interactive Before / After Optical Loupe -->
+            <div class="loupe-viewport" id="loupeViewport">
+              <div class="loupe-frame">
+                <!-- Base Layer: Flat Linear RAW Sensor Profile -->
+                <img
+                  src="./assets/studio-portrait.webp"
+                  alt="Editorial studio portrait in I AM RAW darkroom showing linear RAW sensor output versus graded studio finish"
+                  width="1280"
+                  height="720"
+                  class="loupe-img loupe-raw"
+                  draggable="false"
+                  fetchpriority="high"
+                />
+                <!-- Top Layer: Live Graded Finish -->
+                <img
+                  src="./assets/studio-portrait.webp"
+                  alt=""
+                  width="1280"
+                  height="720"
+                  class="loupe-img loupe-graded"
+                  id="loupeGraded"
+                  draggable="false"
+                  aria-hidden="true"
+                />
 
-          <!-- Panel 1: Interactive Retouch Before/After -->
-          <div class="studio-stage" data-panel="retouch">
-            <div class="compare-stage" id="compareStage">
-              <div class="compare-layer compare-before" aria-hidden="true">
-                <div class="photo-sim photo-sim-raw">
-                  <div class="sim-subject"></div>
-                  <div class="sim-light-raw"></div>
-                  <span class="stage-tag stage-tag-left">RAW ORIGINAL · UNTOUCHED</span>
+                <!-- Split Hairline & Handle -->
+                <div class="loupe-divider" id="loupeDivider" style="left: 52%;">
+                  <div class="loupe-knob" aria-hidden="true">
+                    <span>‹</span><span>›</span>
+                  </div>
                 </div>
+
+                <!-- Corner EXIF Overlays -->
+                <div class="loupe-tag loupe-tag-left">RAW · LINEAR SENSOR</div>
+                <div class="loupe-tag loupe-tag-right" id="loupeRightTag">GRADED · EDITORIAL P3</div>
+
+                <input
+                  type="range"
+                  id="compareSlider"
+                  class="loupe-range"
+                  min="4"
+                  max="96"
+                  value="52"
+                  aria-label="Drag to compare Linear RAW before and Studio Graded after"
+                />
               </div>
-              <div class="compare-layer compare-after" id="compareAfter" style="clip-path: inset(0 0 0 48%);" aria-hidden="true">
-                <div class="photo-sim photo-sim-graded">
-                  <div class="sim-subject sim-subject-graded"></div>
-                  <div class="sim-light-graded"></div>
-                  <span class="stage-tag stage-tag-right">I AM RAW · SKIN + TONE</span>
-                </div>
+
+              <div class="exif-bar">
+                <span>FE 85mm F1.4 GM</span>
+                <span>f/1.4</span>
+                <span>1/250s</span>
+                <span>ISO 100</span>
+                <span class="exif-right">ORIGINAL: 0 BYTES MUTATED</span>
               </div>
-              <div class="compare-divider" id="compareDivider" style="left: 48%;">
-                <span class="compare-knob" aria-hidden="true">↔</span>
-              </div>
-              <input
-                type="range"
-                id="compareSlider"
-                class="compare-range"
-                min="8"
-                max="92"
-                value="48"
-                aria-label="Compare RAW original and I AM RAW retouched look"
-              />
             </div>
 
-            <div class="studio-inspector">
-              <div class="inspector-row">
-                <span>Exposure</span>
-                <div class="meter"><span style="width: 62%;"></span></div>
-                <code>+0.42 EV</code>
+            <!-- Tactile Right Inspector Panel -->
+            <div class="darkroom-inspector">
+              <div class="inspector-block">
+                <div class="inspector-head">
+                  <span>RGB HISTOGRAM</span>
+                  <span class="mono-dim" id="histReadout">P3 · 16-BIT</span>
+                </div>
+                <svg class="histogram-svg" id="histogramSvg" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true">
+                  <path id="histPathR" fill="rgba(204,41,41,0.28)" stroke="rgba(204,41,41,0.75)" stroke-width="1" />
+                  <path id="histPathG" fill="rgba(244,241,234,0.14)" stroke="rgba(244,241,234,0.5)" stroke-width="1" />
+                  <path id="histPathB" fill="rgba(130,165,210,0.18)" stroke="rgba(130,165,210,0.6)" stroke-width="1" />
+                </svg>
               </div>
-              <div class="inspector-row">
-                <span>Skin Texture</span>
-                <div class="meter"><span style="width: 44%;"></span></div>
-                <code>Natural 44</code>
+
+              <div class="inspector-block">
+                <div class="inspector-head">
+                  <span>STUDIO LOOKS</span>
+                  <span class="mono-dim">.IMRAWPRESET</span>
+                </div>
+                <div class="look-grid" role="group" aria-label="Choose a live studio look">
+                  <button type="button" class="look-btn is-active" data-look="editorial">Editorial P3</button>
+                  <button type="button" class="look-btn" data-look="tungsten">Warm Tungsten</button>
+                  <button type="button" class="look-btn" data-look="silver">Silver B&amp;W</button>
+                  <button type="button" class="look-btn" data-look="cinema">Clean Cinema</button>
+                </div>
               </div>
-              <div class="inspector-row">
-                <span>Warm Highlight</span>
-                <div class="meter"><span style="width: 70%;"></span></div>
-                <code>5650 K</code>
+
+              <div class="inspector-block">
+                <div class="inspector-head">
+                  <span>LIVE TONE DIALS</span>
+                  <button type="button" class="reset-btn" id="resetDials">Reset</button>
+                </div>
+                <label class="dial-row">
+                  <span class="dial-meta"><span>Exposure</span><output id="expVal">+0.15 EV</output></span>
+                  <input type="range" id="expDial" min="-100" max="100" value="15" />
+                </label>
+                <label class="dial-row">
+                  <span class="dial-meta"><span>Contrast</span><output id="conVal">+12</output></span>
+                  <input type="range" id="conDial" min="-40" max="60" value="12" />
+                </label>
+                <label class="dial-row">
+                  <span class="dial-meta"><span>Warmth</span><output id="warmVal">+4</output></span>
+                  <input type="range" id="warmDial" min="-30" max="40" value="4" />
+                </label>
               </div>
+
               <div class="inspector-foot">
-                <span>Non-destructive XMP · 16-bit Display P3</span>
-                <span class="gold-dot">Original SHA-256 Locked</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Panel 2: Cull 60fps -->
-          <div class="studio-stage" data-panel="cull" hidden>
-            <div class="cull-sim">
-              <div class="cull-hero-box">
-                <div class="cull-meta-top">
-                  <span>IAM08149.ARW · 61 MP · 85mm f/1.4</span>
-                  <span class="pick-pill">★ 5 Keeper · Eyes Sharp</span>
-                </div>
-                <div class="cull-frame-art">
-                  <div class="focus-reticle"></div>
-                </div>
-                <div class="cull-meta-bot">
-                  <span>Burst Group 4 of 6 · 0.57ms Loupe Flip</span>
-                  <span>Keys 1–5 · 0.03ms XMP Write</span>
-                </div>
-              </div>
-              <div class="cull-strip" aria-label="Docked burst filmstrip">
-                <div class="strip-cell is-selected"><span>01</span><small>Sharp</small></div>
-                <div class="strip-cell"><span>02</span><small>Blink</small></div>
-                <div class="strip-cell"><span>03</span><small>Soft</small></div>
-                <div class="strip-cell is-rated"><span>04</span><small>★ 4</small></div>
-                <div class="strip-cell"><span>05</span><small>Alt</small></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Panel 3: Export Recipes -->
-          <div class="studio-stage" data-panel="export" hidden>
-            <div class="recipe-list">
-              <div class="recipe-item is-active">
-                <div>
-                  <strong>Web Delivery · 2048px sRGB</strong>
-                  <p>Sharpened JPEG 88% · Optional © IAMIMAGERY watermark</p>
-                </div>
-                <code>1-Click</code>
-              </div>
-              <div class="recipe-item">
-                <div>
-                  <strong>Gallery Print · 300 DPI Display P3</strong>
-                  <p>16-bit uncompressed TIFF · Embedded ICC profile</p>
-                </div>
-                <code>300 DPI</code>
-              </div>
-              <div class="recipe-item">
-                <div>
-                  <strong>Fine Art Print · 300 DPI Adobe RGB</strong>
-                  <p>Wide-gamut archival master · Zero clipping</p>
-                </div>
-                <code>16-bit</code>
-              </div>
-              <div class="recipe-item">
-                <div>
-                  <strong>Real Estate MLS · 1920px sRGB</strong>
-                  <p>Vertical-corrected batch · Ready for immediate upload</p>
-                </div>
-                <code>Batch</code>
-              </div>
-            </div>
-          </div>
-
-          <!-- Panel 4: Client Proofing -->
-          <div class="studio-stage" data-panel="proofing" hidden>
-            <div class="proof-sim">
-              <div class="proof-head">
-                <div>
-                  <strong>Offline Client Proofing Gallery</strong>
-                  <p>Self-contained HTML + web previews · Send via Drive, Dropbox, or USB</p>
-                </div>
-                <span class="pick-pill">18 Picks Selected</span>
-              </div>
-              <div class="proof-grid">
-                <div class="proof-card is-picked"><span>♥</span></div>
-                <div class="proof-card"><span></span></div>
-                <div class="proof-card is-picked"><span>♥</span></div>
-                <div class="proof-card is-picked"><span>♥</span></div>
-                <div class="proof-card"><span></span></div>
-                <div class="proof-card"><span></span></div>
-              </div>
-              <div class="proof-foot">
-                <span>Zero monthly gallery hosting fees · Export client favorites list in one click</span>
+                <span class="shortcut-badge">⌘J</span>
+                <span>Agent Sidebar · OpenAI, Claude, Codex, or Local Offline</span>
               </div>
             </div>
           </div>
@@ -252,258 +327,324 @@
       </div>
     </section>
 
-    <!-- Verified Benchmark Strip -->
+    <!-- Full-Bleed Swiss Telemetry Band -->
     <section class="benchmarks" id="benchmarks" aria-label="Verified performance benchmarks">
       <div class="container">
-        <div class="bench-grid reveal">
-          <div class="bench-item">
+        <div class="bench-strip reveal">
+          <div class="bench-cell">
+            <div class="bench-kicker">INGEST</div>
             <div class="bench-val">120.9<span>ms</span></div>
-            <div class="bench-label">520-RAW Cold Folder Open</div>
-            <p>First interactive contact sheet before full RAW decode ever blocks you.</p>
+            <p>Cold open on a 520-RAW shoot folder. Interactive contact sheet before full decode ever blocks you.</p>
           </div>
-          <div class="bench-item">
+          <div class="bench-cell">
+            <div class="bench-kicker">LOUPE</div>
             <div class="bench-val">0.57<span>ms</span></div>
-            <div class="bench-label">Median Loupe Frame Flip</div>
-            <p>0.94ms at p95 — 17× faster than 60fps across full-resolution shoots.</p>
+            <p>Median frame flip (0.94ms at p95) — 17× faster than 60fps across full-resolution shoots.</p>
           </div>
-          <div class="bench-item">
+          <div class="bench-cell">
+            <div class="bench-kicker">OPTICS</div>
             <div class="bench-val">1,258</div>
-            <div class="bench-label">Supported Camera Models</div>
-            <p>Bundled LibRaw 0.22.3 + Apple RAW for Sony, Nikon, Canon, Fujifilm, and DNG.</p>
+            <p>Supported cameras via bundled LibRaw 0.22.3 + Apple RAW: Sony, Nikon, Canon, Fujifilm, Leica, DNG.</p>
           </div>
-          <div class="bench-item">
+          <div class="bench-cell">
+            <div class="bench-kicker">INTEGRITY</div>
             <div class="bench-val">0<span>bytes</span></div>
-            <div class="bench-label">Original File Mutation</div>
-            <p>Every RAW stays bit-identical (SHA-256 verified) with non-destructive XMP sidecars.</p>
+            <p>Original RAW mutation. Every master file stays SHA-256 bit-identical with standard XMP sidecars.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Asymmetric Bento Workflow Showcase -->
+    <!-- Editorial Workflow Index (Asymmetric Architectural Ledger) -->
     <section class="section" id="workflow">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">BUILT FOR PRODUCTION SHOOT DAYS</p>
-          <h2>Everything between card ingest and <span class="serif-accent">final delivery</span>.</h2>
-          <p class="section-sub">
-            Replace fragile multi-app round-trips with one calm, neutral darkroom engineered for color accuracy and low eye fatigue.
-          </p>
+        <div class="section-header reveal">
+          <div class="section-index">01 / WORKFLOW</div>
+          <h2>Card ingest to <em>final delivery</em>, without switching apps.</h2>
         </div>
 
-        <div class="bento-grid">
-          <article class="bento-card bento-span-2 reveal">
-            <div class="bento-kicker">01 · PHOTO MECHANIC–CLASS CULLING</div>
-            <h3>Full-height Hero Canvas &amp; docked Burst Filmstrip</h3>
-            <p>
-              Score bursts with on-device Apple Vision sharpness and blink detection, group subjects automatically with SFace People clustering,
-              and flush 1–5 star ratings to standard XMP sidecars in 0.03ms.
-            </p>
-            <div class="spec-chips">
-              <span>0.03ms XMP Rating</span>
-              <span>Burst Grouping</span>
-              <span>SFace People Sort</span>
-              <span>⌘Z Undo Confirm</span>
+        <div class="ledger">
+          <article class="ledger-row reveal">
+            <div class="ledger-num">01</div>
+            <div class="ledger-title">
+              <h3>Photo Mechanic–class culling</h3>
+              <span class="ledger-sub">Hero Canvas &amp; Burst Filmstrip</span>
+            </div>
+            <div class="ledger-body">
+              <p>
+                Score bursts with on-device Apple Vision sharpness and blink detection, cluster subjects with SFace People grouping,
+                and flush 1–5 star ratings to standard XMP sidecars in 0.03ms.
+              </p>
+              <div class="mono-tags">
+                <span>0.03ms XMP Write</span>
+                <span>Burst Grouping</span>
+                <span>SFace People Sort</span>
+                <span>⌘Z Undo Confirm</span>
+              </div>
             </div>
           </article>
 
-          <article class="bento-card reveal">
-            <div class="bento-kicker">02 · MULTI-BRAND RAW ENGINE</div>
-            <h3>1,258 cameras out of the box</h3>
-            <p>
-              Sony ARW, Nikon NEF, Canon CR3 &amp; CR2, Fujifilm RAF, Leica &amp; Adobe DNG — decoded locally with bundled, Developer ID–signed LibRaw 0.22.3 and native Apple CIRAWFilter.
-            </p>
-            <div class="spec-chips">
-              <span>Sony · Nikon · Canon · Fuji</span>
-              <span>16-Bit Color</span>
+          <article class="ledger-row reveal">
+            <div class="ledger-num">02</div>
+            <div class="ledger-title">
+              <h3>1,258-camera local RAW engine</h3>
+              <span class="ledger-sub">LibRaw 0.22.3 + Apple CIRAWFilter</span>
+            </div>
+            <div class="ledger-body">
+              <p>
+                Sony ARW, Nikon NEF, Canon CR3 &amp; CR2, Fujifilm RAF, Leica, and Adobe DNG decoded locally in 16-bit color —
+                bundled inside a single Developer ID–signed macOS app with USB tether support.
+              </p>
+              <div class="mono-tags">
+                <span>Sony · Nikon · Canon · Fuji · Leica</span>
+                <span>16-Bit Pipeline</span>
+                <span>USB Tether</span>
+              </div>
             </div>
           </article>
 
-          <article class="bento-card reveal">
-            <div class="bento-kicker">03 · EXPORT RECIPES &amp; WATERMARKS</div>
-            <h3>One-click delivery standards</h3>
-            <p>
-              Ship consistent deliverables without re-entering export settings: Web 2048px sRGB, Print 300 DPI Display P3, Print 300 DPI Adobe RGB, and Real Estate MLS 1920px — with custom text or PNG logo watermarking.
-            </p>
-            <div class="spec-chips">
-              <span>Web · Print · MLS</span>
-              <span>Text &amp; PNG Watermarks</span>
+          <article class="ledger-row reveal">
+            <div class="ledger-num">03</div>
+            <div class="ledger-title">
+              <h3>One-click export recipes</h3>
+              <span class="ledger-sub">Delivery standards &amp; watermarks</span>
+            </div>
+            <div class="ledger-body">
+              <p>
+                Ship consistent files without re-entering export settings: Web 2048px sRGB, Print 300 DPI Display P3,
+                Print 300 DPI Adobe RGB, and MLS 1920px — with custom text or PNG logo watermarking.
+              </p>
+              <div class="mono-tags">
+                <span>Display P3 / Adobe RGB / sRGB</span>
+                <span>Text &amp; PNG Watermarks</span>
+              </div>
             </div>
           </article>
 
-          <article class="bento-card reveal">
-            <div class="bento-kicker">04 · CLIENT PROOFING &amp; PRINT</div>
-            <h3>1-Click Offline Proofing Gallery</h3>
-            <p>
-              Generate a self-contained HTML proofing gallery with thumbnails, web previews, and client favorite picking — zero subscription hosting required. Plus native <code>⌘P</code> color-managed print.
-            </p>
-            <div class="spec-chips">
-              <span>Self-Contained HTML</span>
-              <span>Native ⌘P Print</span>
+          <article class="ledger-row reveal">
+            <div class="ledger-num">04</div>
+            <div class="ledger-title">
+              <h3>Offline client proofing &amp; print</h3>
+              <span class="ledger-sub">Zero monthly gallery hosting</span>
+            </div>
+            <div class="ledger-body">
+              <p>
+                Generate a self-contained HTML proofing gallery with thumbnails, web previews, and client favorite picking —
+                export client selects in one click, or print directly with native color-managed <code>⌘P</code>.
+              </p>
+              <div class="mono-tags">
+                <span>Self-Contained HTML Gallery</span>
+                <span>1-Click Favorites Export</span>
+                <span>⌘P Color-Managed Print</span>
+              </div>
             </div>
           </article>
 
-          <article class="bento-card bento-span-2 reveal">
-            <div class="bento-kicker">05 · AI RETOUCHING &amp; PRO PRESET STUDIO</div>
-            <h3>Natural retouching, voice Agent Sidebar &amp; portable looks</h3>
-            <p>
-              Retouch portrait skin, stray hairs, and studio lighting while preserving genuine texture. Drive edits by text or voice with <code>⌘J</code>,
-              and export your looks as <code>.imrawpreset</code>, Lightroom <code>.xmp</code>, or 33×33×33 <code>.cube</code> LUTs.
-            </p>
-            <div class="spec-chips">
-              <span>⌘J Agent Sidebar</span>
-              <span>Voice Barge-In</span>
-              <span>.imrawpreset / .xmp / .cube</span>
-              <span>Undo Agent Turn</span>
+          <article class="ledger-row reveal">
+            <div class="ledger-num">05</div>
+            <div class="ledger-title">
+              <h3>Natural AI retouching &amp; portable looks</h3>
+              <span class="ledger-sub">Text, voice &amp; open preset formats</span>
+            </div>
+            <div class="ledger-body">
+              <p>
+                Retouch portrait skin, stray hairs, and studio lighting while preserving real texture. Drive adjustments by text or voice
+                with <code>⌘J</code> Agent Sidebar, and export looks as <code>.imrawpreset</code>, Lightroom <code>.xmp</code>, or 33×33×33 <code>.cube</code> LUTs.
+              </p>
+              <div class="mono-tags">
+                <span>⌘J Agent Sidebar</span>
+                <span>Voice Barge-In</span>
+                <span>.imrawpreset · .xmp · .cube</span>
+              </div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Three Operating Modes (Local / BYOK / I AM RAW Credits) -->
-    <section class="section section-tinted" id="ai-modes">
+    <!-- Three Operating Modes -->
+    <section class="section section-surface" id="ai-modes">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">ZERO SUBSCRIPTION TRAP</p>
-          <h2>Three clean ways to run <span class="serif-accent">AI tools</span>.</h2>
-          <p class="section-sub">
-            Every core RAW, culling, preset, watermarking, proofing, and print tool works 100% offline forever. Turn on cloud AI only when you want it — on your terms.
-          </p>
+        <div class="section-header reveal">
+          <div class="section-index">02 / AI FREEDOM</div>
+          <h2>Your subscription, your keys, or <em>100% offline</em>.</h2>
         </div>
 
-        <div class="modes-table reveal">
-          <div class="mode-col">
-            <span class="mode-tag">INCLUDED</span>
+        <div class="modes-grid reveal">
+          <div class="mode-panel">
+            <div class="mode-top">
+              <span class="mode-badge">INCLUDED</span>
+              <span class="mode-price">$0 ongoing</span>
+            </div>
             <h3>Local Offline Studio</h3>
-            <p class="mode-cost">$0 ongoing</p>
+            <p class="mode-lead">Every core RAW, culling, preset, watermarking, proofing, and print tool runs locally forever.</p>
             <ul>
-              <li>Full RAW culling, editing, presets &amp; LUT/XMP export</li>
-              <li>On-device Vision burst culling &amp; portrait retouching</li>
-              <li>Export Recipes, Watermarking, Proofing &amp; Tether</li>
-              <li>Zero account &amp; zero API keys required</li>
+              <li>Full 16-bit RAW decode, culling &amp; XMP/LUT export</li>
+              <li>On-device Apple Vision burst scoring &amp; retouching</li>
+              <li>Export recipes, watermarking, proofing &amp; tether</li>
+              <li>No account, no cloud upload, no API keys required</li>
             </ul>
           </div>
 
-          <div class="mode-col">
-            <span class="mode-tag">ZERO MARKUP</span>
-            <h3>Bring Your Own Key</h3>
-            <p class="mode-cost">Direct provider cost</p>
+          <div class="mode-panel mode-panel-highlight">
+            <div class="mode-top">
+              <span class="mode-badge mode-badge-red">OUT OF THE BOX · $0 MARKUP</span>
+              <span class="mode-price">Your AI plan</span>
+            </div>
+            <h3>Bring Your Own AI Subscription</h3>
+            <p class="mode-lead">Already pay for OpenAI, Claude, or Codex? Connect it directly — zero middleware markup.</p>
             <ul>
-              <li>Connect OpenRouter, OpenAI, Gemini, or local CLIs</li>
-              <li>Stored securely in your macOS Keychain</li>
-              <li>Live green/red key health check inside Studio Settings</li>
+              <li>OpenAI, Claude, Codex, OpenRouter &amp; Gemini supported</li>
+              <li>Credentials stored strictly in your macOS Keychain</li>
+              <li>Live green/red health check inside Studio Settings</li>
               <li>Automatic multi-provider failover chain</li>
             </ul>
           </div>
 
-          <div class="mode-col mode-col-featured">
-            <span class="mode-tag mode-tag-gold">1-CLICK CONVENIENCE</span>
-            <h3>I AM RAW Credits</h3>
-            <p class="mode-cost">Pay-as-you-go packs</p>
+          <div class="mode-panel">
+            <div class="mode-top">
+              <span class="mode-badge">OPTIONAL</span>
+              <span class="mode-price">Pay-as-you-go</span>
+            </div>
+            <h3>I AM RAW Prepaid Credits</h3>
+            <p class="mode-lead">Want 1-click cloud AI retouching with zero developer dashboards? Top up only when you need it.</p>
             <ul>
-              <li>Zero API keys or developer dashboards to manage</li>
               <li>Activated automatically with your license key</li>
               <li>Curated Gemini, OpenAI &amp; Claude studio models</li>
-              <li>Switch back to BYOK or Offline anytime</li>
+              <li>Credits never expire while your license is active</li>
+              <li>Switch back to BYO AI or Offline anytime</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Commercial Pricing + Credits Top-Up -->
+    <!-- Pricing & Optional Credits -->
     <section class="section" id="pricing">
       <div class="container">
-        <div class="pricing-split">
-          <!-- Commercial License -->
-          <div class="license-card reveal">
-            <p class="eyebrow">COMMERCIAL LICENSE</p>
-            <h2>I AM RAW 1.4.1 Pro</h2>
-            <p class="license-desc">
-              Own your darkroom outright. Start with an unrestricted 14-day free trial — every local feature unlocked from minute one.
-            </p>
-            <div class="price-row">
-              <span class="price-amount">$299</span>
-              <span class="price-terms">one-time purchase · 3 Mac activations</span>
+        <div class="section-header reveal">
+          <div class="section-index">03 / LICENSING</div>
+          <h2>Buy it once. <em>Shoot with it for years</em>.</h2>
+        </div>
+
+        <div class="pricing-layout">
+          <div class="license-box reveal">
+            <div class="license-head">
+              <span class="mono-pill">COMMERCIAL PERPETUAL LICENSE</span>
+              <span class="mono-dim">v1.4.1 · 3 MAC ACTIVATIONS</span>
             </div>
-            <ul class="check-list">
-              <li>All 1.x updates included (Sparkle appcast auto-updates)</li>
-              <li>100% offline RAW culling, editing, retouching &amp; presets</li>
+
+            <div class="price-lockup">
+              <span class="price-figure">$299</span>
+              <span class="price-note">one-time purchase<br />no recurring subscription</span>
+            </div>
+
+            <ul class="license-list">
+              <li>Unrestricted 14-day free trial — try on your own shoots first</li>
+              <li>All 1.x updates included via Sparkle appcast auto-updates</li>
               <li>1,258 cameras (LibRaw 0.22.3 + Apple RAW) &amp; USB tether</li>
-              <li>Export Recipes, custom Watermarking &amp; Offline Proofing</li>
-              <li>BYOK AI mode included at $0 markup</li>
+              <li>Export Recipes, Watermarking, Offline Proofing &amp; ⌘P Print</li>
+              <li>Use your own OpenAI, Claude, or Codex subscription at $0 markup</li>
             </ul>
-            <div class="license-actions">
-              <button type="button" class="btn btn-gold btn-lg" data-action="checkout-license">Buy I AM RAW License</button>
-              <button type="button" class="btn btn-outline btn-lg" data-action="download-dmg">Start 14-Day Free Trial</button>
+
+            <div class="license-ctas">
+              <a class="btn btn-primary btn-lg" href="https://buy.stripe.com/9B600k0jB5IY0JZ1gpfEk00" target="_blank" rel="noopener noreferrer">
+                <span>Buy Commercial License · $299</span>
+              </a>
+              <a class="btn btn-outline btn-lg" href="https://github.com/ReyesRealtyAdvisors/iamraw-site/releases/latest/download/IAMRaw-1.4.1.dmg" download="IAMRaw-1.4.1.dmg">
+                <span>Download 14-Day Free Trial</span>
+              </a>
             </div>
+
+            <p class="license-fine">
+              Instant license key delivery via Stripe &amp; <code>studio@iamimagery.com</code>.
+            </p>
           </div>
 
-          <!-- Optional Credits Top-Up Packs -->
-          <div class="credits-panel reveal" id="credits">
-            <p class="eyebrow">OPTIONAL · I AM RAW CREDITS</p>
-            <h3>Top-Up AI Credits</h3>
-            <p class="credits-desc">
-              Prefer one-click cloud AI retouching and Agent Sidebar turns without setting up API keys? Top up your license wallet anytime — credits never expire while your license is active.
-            </p>
+          <div class="credits-box reveal" id="credits">
+            <div class="credits-head">
+              <span class="mono-pill">OPTIONAL · PREPAID AI CREDITS</span>
+              <h3>Top up only if you want 1-click cloud AI</h3>
+              <p>Skip API keys entirely. Credited atomically to your I AM RAW license wallet via Stripe.</p>
+            </div>
 
-            <div class="pack-list">
-              <div class="pack-card">
-                <div class="pack-info">
-                  <div class="pack-title">
-                    <strong>Starter Pack</strong>
-                    <span class="pack-credit">$10.00 Credits</span>
-                  </div>
+            <div class="pack-stack">
+              <div class="pack-row">
+                <div>
+                  <div class="pack-name">Starter Pack <span class="pack-val">$10.00 credits</span></div>
                   <p>~50–100 AI image edits or 1,000+ slider assistant turns</p>
                 </div>
-                <button type="button" class="btn btn-outline btn-sm" data-action="checkout-credits" data-pack="starter">Top Up $10</button>
+                <a class="btn btn-outline btn-sm" href="https://buy.stripe.com/6oU4gA9Ubfjy1O3gbjfEk02" target="_blank" rel="noopener noreferrer">Top Up $10</a>
               </div>
 
-              <div class="pack-card pack-card-popular">
-                <div class="pack-info">
-                  <div class="pack-title">
-                    <strong>Studio Pack</strong>
-                    <span class="pack-badge">+10% Bonus</span>
-                    <span class="pack-credit">$27.50 Credits</span>
+              <div class="pack-row pack-row-featured">
+                <div>
+                  <div class="pack-name">
+                    Studio Pack
+                    <span class="bonus-tag">+10%</span>
+                    <span class="pack-val">$27.50 credits</span>
                   </div>
-                  <p>~140–275 AI image edits — built for busy portrait &amp; wedding studios</p>
+                  <p>~140–275 AI image edits for busy portrait &amp; wedding studios</p>
                 </div>
-                <button type="button" class="btn btn-gold btn-sm" data-action="checkout-credits" data-pack="studio">Top Up $25</button>
+                <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/8x2aEYearc7m0JZ1gpfEk01" target="_blank" rel="noopener noreferrer">Top Up $25</a>
               </div>
 
-              <div class="pack-card">
-                <div class="pack-info">
-                  <div class="pack-title">
-                    <strong>Agency Pack</strong>
-                    <span class="pack-badge">+13% Bonus</span>
-                    <span class="pack-credit">$85.00 Credits</span>
+              <div class="pack-row">
+                <div>
+                  <div class="pack-name">
+                    Agency Pack
+                    <span class="bonus-tag">+13%</span>
+                    <span class="pack-val">$85.00 credits</span>
                   </div>
                   <p>~450–850 AI image edits for high-volume commercial teams</p>
                 </div>
-                <button type="button" class="btn btn-outline btn-sm" data-action="checkout-credits" data-pack="agency">Top Up $75</button>
+                <a class="btn btn-outline btn-sm" href="https://buy.stripe.com/dRm6oIgizc7m1O39MVfEk03" target="_blank" rel="noopener noreferrer">Top Up $75</a>
               </div>
             </div>
-
-            <p class="credits-footnote">
-              Billed via Stripe and credited atomically to your I AM RAW license wallet via <code>raw.iamimagery.com</code>.
-            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Closing Conversion Band -->
-    <section class="closing-cta">
+    <!-- Crisp Answer-Ready FAQ -->
+    <section class="section section-surface" id="faq">
+      <div class="container">
+        <div class="faq-layout reveal">
+          <div class="faq-intro">
+            <div class="section-index">04 / QUESTIONS</div>
+            <h2>Straight answers, <em>no fine print</em>.</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>What happens when I download the 14-day free trial?</summary>
+              <p>Your browser downloads the signed, Apple-notarized <code>IAMRaw-1.4.1.dmg</code> (28.4 MB) directly. Drag I AM RAW into Applications, open any RAW folder on macOS 14 Sonoma or newer, and use every local feature free for 14 days — no credit card or account required.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Do I need to buy credits if I already pay for OpenAI, Claude, or Codex?</summary>
+              <p>No. Connect your existing OpenAI, Claude, Codex, OpenRouter, or Gemini key directly inside Studio Settings at $0 markup. Prepaid credits are strictly optional for photographers who prefer one-click billing without managing API keys.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Will I AM RAW ever alter my original camera RAW files?</summary>
+              <p>Never. Original RAW masters stay bit-identical (0 bytes mutated, SHA-256 verified). Every rating, label, crop, and adjustment writes non-destructively to standard XMP sidecar files.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How does the $299 license handle multiple Macs and updates?</summary>
+              <p>One perpetual license activates up to 3 Macs (e.g., studio desktop + location MacBook Pro) and includes all 1.x updates via built-in Sparkle appcast updates.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Band -->
+    <section class="closing">
       <div class="container closing-inner reveal">
-        <p class="eyebrow">READY FOR YOUR NEXT SHOOT</p>
-        <h2>Open your next 500-RAW card in <span class="serif-accent">one tenth of a second</span>.</h2>
-        <p>
-          Download the signed macOS DMG, drag I AM RAW to Applications, and work on your own shoots free for 14 days — no credit card required.
-        </p>
+        <h2>Open your next 500-RAW card in <em>one tenth of a second</em>.</h2>
+        <p>Signed, Apple-notarized macOS DMG. Drag to Applications and shoot free for 14 days.</p>
         <div class="closing-actions">
-          <button type="button" class="btn btn-gold btn-lg" data-action="download-dmg">Download IAMRaw-1.4.1.dmg</button>
-          <button type="button" class="btn btn-ghost btn-lg" data-action="checkout-license">Purchase License Key</button>
+          <a class="btn btn-primary btn-lg" href="https://github.com/ReyesRealtyAdvisors/iamraw-site/releases/latest/download/IAMRaw-1.4.1.dmg" download="IAMRaw-1.4.1.dmg">Download IAMRaw-1.4.1.dmg</a>
+          <a class="btn btn-outline btn-lg" href="https://buy.stripe.com/9B600k0jB5IY0JZ1gpfEk00" target="_blank" rel="noopener noreferrer">Buy Perpetual License · $299</a>
         </div>
       </div>
     </section>
@@ -512,7 +653,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="./favicon.svg" alt="" width="22" height="22" />
+        <span class="shutter-dot" aria-hidden="true"></span>
         <span><strong>I AM RAW 1.4.1</strong> by IAMIMAGERY</span>
       </div>
       <div class="footer-meta">
@@ -522,33 +663,16 @@
         <span>·</span>
         <a href="/privacy">Privacy</a>
         <span>·</span>
-        <a href="/refunds">Refund Policy</a>
+        <a href="/refunds">Refunds</a>
         <span>·</span>
         <a href="mailto:studio@iamimagery.com">studio@iamimagery.com</a>
         <span>·</span>
-        <span>© 2026 IAMIMAGERY. All rights reserved.</span>
+        <span>© 2026 IAMIMAGERY</span>
       </div>
     </div>
   </footer>
 
-  <!-- Clean Checkout / Download Status Modal -->
-  <dialog class="studio-modal" id="actionModal" aria-labelledby="modalTitle">
-    <div class="modal-card">
-      <div class="modal-head">
-        <p class="eyebrow" id="modalEyebrow">I AM RAW 1.4.1</p>
-        <button type="button" class="modal-close" id="modalClose" aria-label="Close dialog">×</button>
-      </div>
-      <h3 id="modalTitle">Ready to launch</h3>
-      <p id="modalBody" class="modal-body"></p>
-      <div class="modal-details" id="modalDetails"></div>
-      <div class="modal-actions">
-        <a class="btn btn-gold" id="modalPrimary" href="#">Continue</a>
-        <button type="button" class="btn btn-outline" id="modalDismiss">Close</button>
-      </div>
-    </div>
-  </dialog>
-
   <script src="./config.js"></script>
-  <script src="./app.js"></script>
+  <script src="./app.js?v=1.4.1-r2"></script>
 </body>
 </html>

@@ -34,7 +34,16 @@
       ]
     },
     {
-      "source": "/(styles\\.css|app\\.js|favicon\\.svg)",
+      "source": "/(styles\\.css|app\\.js|config\\.js|favicon\\.svg)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
