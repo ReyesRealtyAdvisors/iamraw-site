@@ -188,7 +188,8 @@
     { id: "IAM_1022", rating: 5, pick: "pick", label: "Green", src: "./assets/beauty-closeup.webp", lens: "FE 90mm F2.8 Macro", aperture: "f/2.8", shutter: "1/160s", iso: "ISO 100", name: "Beauty" },
     { id: "IAM_1104", rating: 4, pick: "pick", label: "Yellow", src: "./assets/wedding-golden.webp", lens: "FE 50mm F1.2 GM", aperture: "f/1.2", shutter: "1/500s", iso: "ISO 100", name: "Wedding" },
     { id: "IAM_1208", rating: 3, pick: "", label: "Red", src: "./assets/night-detail.webp", lens: "FE 35mm F1.4 GM", aperture: "f/1.4", shutter: "1/60s", iso: "ISO 3200", name: "Night" },
-    { id: "IAM_1310", rating: 5, pick: "pick", label: "Purple", src: "./assets/tether-editorial.webp", lens: "Canon EOS 5D Mark III · EF100mm f/2.8L Macro IS USM", aperture: "f/2.8", shutter: "1/125s", iso: "ISO 800", name: "Strobe" },
+    { id: "IAM_1310", rating: 5, pick: "pick", label: "Purple", src: "./assets/fashion-editorial.webp", lens: "EXIF not embedded", aperture: "—", shutter: "—", iso: "—", name: "High fashion" },
+    { id: "IAM_1406", rating: 4, pick: "pick", label: "Blue", src: "./assets/swimwear-editorial.webp", lens: "EXIF not embedded", aperture: "—", shutter: "—", iso: "—", name: "Swimwear" },
   ];
   let selectedFrame = 0;
   const PANEL_PHOTO = {
