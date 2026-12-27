@@ -9,14 +9,14 @@
       <title>I AM RAW 1.4.1</title>
       <pubDate>Sun, 27 Dec 2026 13:40:00 -0500</pubDate>
       <sparkle:shortVersionString>1.4.1</sparkle:shortVersionString>
-      <sparkle:version>154</sparkle:version>
+      <sparkle:version>155</sparkle:version>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
       <description>I AM RAW 1.4.1: Responsive zero-lag slider rendering, Retouch Auto/Manual mode with named presets and bulk apply, improved portrait highlight protection, server-side Mac license deactivation, and Diagnostics Log export.</description>
       <enclosure
         url="https://github.com/ReyesRealtyAdvisors/iamraw-site/releases/latest/download/IAMRaw-1.4.1.dmg"
-        length="29268425"
+        length="30155133"
         sparkle:shortVersionString="1.4.1"
-        sparkle:version="154"
+        sparkle:version="155"
         type="application/octet-stream" />
     </item>
   </channel>
