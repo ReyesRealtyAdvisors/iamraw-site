@@ -2,7 +2,7 @@
 // Update these URLs once your signed/notarized DMG is uploaded and Stripe checkout links are live.
 window.IMRAW_CONFIG = {
   version: "1.4.1",
-  build: "151",
+  build: "154",
   releaseDate: "2026-12-27",
   brand: "IAMIMAGERY",
   dmgFilename: "IAMRaw-1.4.1.dmg",
