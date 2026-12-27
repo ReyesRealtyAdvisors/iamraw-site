@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=1.4.1-r2" />
+  <link rel="stylesheet" href="./styles.css?v=1.4.1-r3" />
 
   <script type="application/ld+json">
   {
@@ -214,17 +214,36 @@
             </div>
           </div>
 
+          <div class="panel-rail" role="tablist" aria-label="I AM RAW panels">
+            <button type="button" class="panel-tab" role="tab" id="tab-library" data-panel="library" aria-selected="false">Library</button>
+            <button type="button" class="panel-tab" role="tab" id="tab-tethered" data-panel="tethered" aria-selected="false">Tethered</button>
+            <button type="button" class="panel-tab" role="tab" id="tab-cull" data-panel="cull" aria-selected="false">Cull</button>
+            <button type="button" class="panel-tab" role="tab" id="tab-shape" data-panel="shape" aria-selected="false">Shape</button>
+            <button type="button" class="panel-tab" role="tab" id="tab-style" data-panel="style" aria-selected="false">Style</button>
+            <button type="button" class="panel-tab is-active" role="tab" id="tab-adjust" data-panel="adjust" aria-selected="true">Adjust</button>
+            <button type="button" class="panel-tab" role="tab" id="tab-layers" data-panel="layers" aria-selected="false">Layers</button>
+            <button type="button" class="panel-tab" role="tab" id="tab-retouch" data-panel="retouch" aria-selected="false">Retouch</button>
+            <button type="button" class="panel-tab" role="tab" id="tab-refine" data-panel="refine" aria-selected="false">Refine</button>
+            <button type="button" class="panel-tab" role="tab" id="tab-aiedit" data-panel="aiedit" aria-selected="false">AI Edit</button>
+            <button type="button" class="panel-tab" role="tab" id="tab-review" data-panel="review" aria-selected="false">Review</button>
+            <button type="button" class="panel-tab" role="tab" id="tab-export" data-panel="export" aria-selected="false">Export</button>
+          </div>
+          <div class="panel-caption">
+            <span class="panel-caption-name" id="panelCaptionName">Adjust</span>
+            <span class="panel-caption-tip" id="panelCaptionTip">Every adjustment</span>
+          </div>
+
           <div class="darkroom-workspace">
             <!-- Interactive Before / After Optical Loupe -->
             <div class="loupe-viewport" id="loupeViewport">
-              <div class="loupe-frame">
+              <div class="loupe-frame" id="loupeFrame" data-mode="adjust">
                 <!-- Base Layer: Flat Linear RAW Sensor Profile -->
                 <img
                   src="./assets/studio-portrait.webp"
                   alt="Editorial studio portrait in I AM RAW darkroom showing linear RAW sensor output versus graded studio finish"
                   width="1280"
                   height="720"
-                  class="loupe-img loupe-raw"
+                  class="loupe-img loupe-raw adjust-only"
                   draggable="false"
                   fetchpriority="high"
                 />
@@ -234,27 +253,108 @@
                   alt=""
                   width="1280"
                   height="720"
-                  class="loupe-img loupe-graded"
+                  class="loupe-img loupe-graded adjust-only"
                   id="loupeGraded"
                   draggable="false"
                   aria-hidden="true"
                 />
 
                 <!-- Split Hairline & Handle -->
-                <div class="loupe-divider" id="loupeDivider" style="left: 52%;">
+                <div class="loupe-divider adjust-only" id="loupeDivider" style="left: 52%;">
                   <div class="loupe-knob" aria-hidden="true">
                     <span>‹</span><span>›</span>
                   </div>
                 </div>
 
                 <!-- Corner EXIF Overlays -->
-                <div class="loupe-tag loupe-tag-left">RAW · LINEAR SENSOR</div>
-                <div class="loupe-tag loupe-tag-right" id="loupeRightTag">GRADED · EDITORIAL P3</div>
+                <div class="loupe-tag loupe-tag-left adjust-only">RAW · LINEAR SENSOR</div>
+                <div class="loupe-tag loupe-tag-right adjust-only" id="loupeRightTag">GRADED · EDITORIAL P3</div>
+
+
+                <div class="canvas-layer" data-canvas="library" hidden>
+                  <div class="lib-toolbar">
+                    <button type="button" class="chip is-active" data-lib-filter="all">All</button>
+                    <button type="button" class="chip" data-lib-filter="rated">Rated</button>
+                    <button type="button" class="chip" data-lib-filter="picked">Picked</button>
+                  </div>
+                  <div class="lib-grid" id="libGrid"></div>
+                </div>
+
+                <div class="canvas-layer tether-layer" data-canvas="tethered" hidden>
+                  <div class="tether-live" id="tetherLive">STANDBY</div>
+                  <img src="./assets/studio-portrait.webp" alt="Latest tethered frame" width="1280" height="720" class="loupe-img" draggable="false" />
+                  <div class="tether-badge" id="tetherBadge">Camera not started</div>
+                </div>
+
+                <div class="canvas-layer" data-canvas="cull" hidden>
+                  <img src="./assets/studio-portrait.webp" alt="Cull loupe" width="1280" height="720" class="loupe-img" id="cullHero" draggable="false" />
+                  <div class="cull-readout" id="cullReadout">IAM_0842.ARW · Unrated</div>
+                  <div class="filmstrip" id="cullStrip"></div>
+                </div>
+
+                <div class="canvas-layer" data-canvas="shape" hidden>
+                  <img src="./assets/studio-portrait.webp" alt="Shape crop and rotation preview" width="1280" height="720" class="loupe-img" id="shapeImg" draggable="false" />
+                  <div class="crop-box" id="cropBox" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                </div>
+
+                <div class="canvas-layer" data-canvas="style" hidden>
+                  <img src="./assets/studio-portrait.webp" alt="Style and preset preview" width="1280" height="720" class="loupe-img" id="styleImg" draggable="false" />
+                  <div class="loupe-tag loupe-tag-right" id="styleTag">STYLES &amp; PRESETS</div>
+                </div>
+
+                <div class="canvas-layer" data-canvas="layers" hidden>
+                  <img src="./assets/studio-portrait.webp" alt="Layers and masks preview" width="1280" height="720" class="loupe-img" id="layersImg" draggable="false" />
+                  <div class="mask-wash" id="maskWash" hidden></div>
+                </div>
+
+                <div class="canvas-layer" data-canvas="retouch" hidden>
+                  <img src="./assets/studio-portrait.webp" alt="Retouch before" width="1280" height="720" class="loupe-img retouch-before" draggable="false" />
+                  <img src="./assets/studio-portrait.webp" alt="Retouch after" width="1280" height="720" class="loupe-img" id="retouchAfter" draggable="false" />
+                  <div class="loupe-divider" id="retouchDivider" style="left: 50%;"><div class="loupe-knob" aria-hidden="true"><span>‹</span><span>›</span></div></div>
+                  <div class="loupe-tag loupe-tag-left">BEFORE</div>
+                  <div class="loupe-tag loupe-tag-right">RETOUCH</div>
+                  <input type="range" id="retouchSlider" class="loupe-range" min="4" max="96" value="50" aria-label="Drag to compare before and retouch" />
+                </div>
+
+                <div class="canvas-layer" data-canvas="refine" hidden>
+                  <img src="./assets/studio-portrait.webp" alt="Refine detail preview" width="1280" height="720" class="loupe-img" id="refineImg" draggable="false" />
+                  <div class="grain-layer" id="grainLayer" aria-hidden="true"></div>
+                </div>
+
+                <div class="canvas-layer" data-canvas="aiedit" hidden>
+                  <img src="./assets/studio-portrait.webp" alt="AI Edit preview" width="1280" height="720" class="loupe-img" id="aiImg" draggable="false" />
+                  <div class="loupe-tag loupe-tag-left" id="aiProviderTag">CLAUDE</div>
+                  <div class="loupe-tag loupe-tag-right" id="aiTag">AI EDIT</div>
+                  <div class="ai-hist" aria-hidden="true">
+                    <span>RGB</span>
+                    <svg viewBox="0 0 240 64" preserveAspectRatio="none">
+                      <path id="aiHistR" fill="rgba(204,41,41,0.28)" stroke="rgba(204,41,41,0.75)" stroke-width="1"></path>
+                      <path id="aiHistG" fill="rgba(244,241,234,0.14)" stroke="rgba(244,241,234,0.5)" stroke-width="1"></path>
+                      <path id="aiHistB" fill="rgba(130,165,210,0.18)" stroke="rgba(130,165,210,0.6)" stroke-width="1"></path>
+                    </svg>
+                  </div>
+                  <div class="ai-loupe" id="aiLoupeNote">Loupe · waiting for a sample</div>
+                </div>
+
+                <div class="canvas-layer" data-canvas="review" hidden>
+                  <img src="./assets/studio-portrait.webp" alt="Assistant Review preview" width="1280" height="720" class="loupe-img" id="reviewImg" draggable="false" />
+                  <div class="review-stamp" id="reviewStamp">WAITING FOR REVIEW</div>
+                </div>
+
+                <div class="canvas-layer export-layer" data-canvas="export" hidden>
+                  <img src="./assets/studio-portrait.webp" alt="Export preview" width="1280" height="720" class="loupe-img" id="exportImg" draggable="false" />
+                  <div class="export-card" id="exportCard">
+                    <span class="mono-dim">SIDECAR</span>
+                    <strong>IAM_0842.xmp</strong>
+                    <span id="exportRecipeLine">Web • 2048px sRGB (JPEG)</span>
+                    <span>Original SHA-256 unchanged</span>
+                  </div>
+                </div>
 
                 <input
                   type="range"
                   id="compareSlider"
-                  class="loupe-range"
+                  class="loupe-range adjust-only"
                   min="4"
                   max="96"
                   value="52"
@@ -273,6 +373,7 @@
 
             <!-- Tactile Right Inspector Panel -->
             <div class="darkroom-inspector">
+              <div class="panel-inspector" data-inspector="adjust">
               <div class="inspector-block">
                 <div class="inspector-head">
                   <span>RGB HISTOGRAM</span>
@@ -317,10 +418,182 @@
                 </label>
               </div>
 
+              <div class="inspector-block flash-block">
+                <div class="inspector-head"><span>FLASH LIGHTING</span><span class="mono-dim">ADJUST TOOL</span></div>
+                <label class="dial-row"><span class="dial-meta"><span>Flash exposure</span><output id="flashVal">0.00</output></span><input type="range" id="flashDial" min="-40" max="60" value="0" /></label>
+                <label class="dial-row"><span class="dial-meta"><span>Skin match amount</span><output id="skinMatchVal">100%</output></span><input type="range" id="skinMatchDial" min="0" max="100" value="100" /></label>
+              </div>
               <div class="inspector-foot">
                 <span class="shortcut-badge">⌘J</span>
                 <span>Agent Sidebar · OpenAI, Claude, Codex, or Local Offline</span>
               </div>
+              </div>
+
+              <div class="panel-inspector" data-inspector="library" hidden>
+                <div class="inspector-block">
+                  <div class="inspector-head"><span>LIBRARY</span><span class="mono-dim">BROWSE · RATE · FILTER</span></div>
+                  <p class="insp-copy">Browse the shoot, rate frames, and filter the contact sheet. Select a thumbnail to inspect it.</p>
+                  <div class="stack-btns">
+                    <button type="button" class="look-btn" data-lib-rate="1">★ 1</button>
+                    <button type="button" class="look-btn" data-lib-rate="3">★★★ 3</button>
+                    <button type="button" class="look-btn" data-lib-rate="5">★★★★★ 5</button>
+                  </div>
+                </div>
+                <div class="inspector-foot"><span class="shortcut-badge">⌘O</span><span>Open Folder · ratings stay in XMP sidecars</span></div>
+              </div>
+
+              <div class="panel-inspector" data-inspector="tethered" hidden>
+                <div class="inspector-block">
+                  <div class="inspector-head"><span>TETHERED</span><span class="mono-dim" id="tetherState">NOT STARTED</span></div>
+                  <p class="insp-copy">Shoot straight into this gallery. New frames arrive in the session as you shoot.</p>
+                  <div class="stack-btns">
+                    <button type="button" class="look-btn" id="tetherStart">Start Tethering</button>
+                    <button type="button" class="look-btn" id="tetherShot" disabled>Take Photo</button>
+                  </div>
+                  <label class="check-line"><input type="checkbox" id="tetherKeep" checked /> Always show the newest shot</label>
+                  <label class="check-line"><input type="checkbox" id="tetherApply" /> Copy the last edit to each new shot</label>
+                </div>
+                <div class="inspector-block">
+                  <div class="inspector-head"><span>ARRIVED</span></div>
+                  <ol class="trace" id="tetherLog"><li>No frames yet</li></ol>
+                </div>
+              </div>
+
+              <div class="panel-inspector" data-inspector="cull" hidden>
+                <div class="inspector-block">
+                  <div class="inspector-head"><span>CULL</span><span class="mono-dim">PICK THE KEEPERS</span></div>
+                  <p class="insp-copy">Rate the open frame, mark a pick or a reject, and tag a color label. Loupe flips stay at the measured 0.57 ms median.</p>
+                  <div class="star-row" id="starRow" role="group" aria-label="Star rating">
+                    <button type="button" data-star="1">★</button>
+                    <button type="button" data-star="2">★</button>
+                    <button type="button" data-star="3">★</button>
+                    <button type="button" data-star="4">★</button>
+                    <button type="button" data-star="5">★</button>
+                  </div>
+                  <div class="stack-btns">
+                    <button type="button" class="look-btn" id="cullPick">Pick · P</button>
+                    <button type="button" class="look-btn" id="cullReject">Reject · X</button>
+                  </div>
+                  <div class="label-row" role="group" aria-label="Color labels">
+                    <button type="button" class="swatch sw-red" data-label="Red" title="6 red"></button>
+                    <button type="button" class="swatch sw-yellow" data-label="Yellow" title="7 yellow"></button>
+                    <button type="button" class="swatch sw-green" data-label="Green" title="8 green"></button>
+                    <button type="button" class="swatch sw-blue" data-label="Blue" title="9 blue"></button>
+                    <button type="button" class="swatch sw-purple" data-label="Purple" title="U purple"></button>
+                  </div>
+                </div>
+                <div class="inspector-foot"><span class="shortcut-badge">1–5</span><span>Stars · P pick · X reject · 6–9 color labels</span></div>
+              </div>
+
+              <div class="panel-inspector" data-inspector="shape" hidden>
+                <div class="inspector-block">
+                  <div class="inspector-head"><span>SHAPE</span><span class="mono-dim">CROP · ROTATION · KEYSTONE · LENS</span></div>
+                  <label class="dial-row"><span class="dial-meta"><span>Rotation</span><output id="rotVal">0.0°</output></span><input type="range" id="rotDial" min="-15" max="15" value="0" /></label>
+                  <label class="dial-row"><span class="dial-meta"><span>Keystone</span><output id="keyVal">0</output></span><input type="range" id="keyDial" min="-20" max="20" value="0" /></label>
+                  <label class="dial-row"><span class="dial-meta"><span>Crop</span><output id="cropVal">100%</output></span><input type="range" id="cropDial" min="70" max="100" value="100" /></label>
+                  <label class="check-line"><input type="checkbox" id="lensToggle" /> Lens Correction</label>
+                  <label class="check-line"><input type="checkbox" id="guidesToggle" checked /> Grid &amp; Guides</label>
+                </div>
+              </div>
+
+              <div class="panel-inspector" data-inspector="style" hidden>
+                <div class="inspector-block">
+                  <div class="inspector-head"><span>STYLE</span><span class="mono-dim">STYLES · PRESETS · CAMERA LOOK</span></div>
+                  <div class="look-grid">
+                    <button type="button" class="look-btn is-active" data-style="base">Base Characteristics</button>
+                    <button type="button" class="look-btn" data-style="match">Match Look</button>
+                    <button type="button" class="look-btn" data-style="bw">Black &amp; White</button>
+                    <button type="button" class="look-btn" data-style="neg">Film Negative</button>
+                  </div>
+                </div>
+                <div class="inspector-foot"><span class="shortcut-badge">.cube</span><span>Looks export as .imrawpreset, .xmp, or LUT</span></div>
+              </div>
+
+              <div class="panel-inspector" data-inspector="layers" hidden>
+                <div class="inspector-block">
+                  <div class="inspector-head"><span>LAYERS</span><span class="mono-dim">LAYERS · MASKS · BACKGROUND</span></div>
+                  <div class="layer-list" id="layerList">
+                    <button type="button" class="layer-row is-on" data-layer="skin"><span>Skin</span><span>Mask</span></button>
+                    <button type="button" class="layer-row is-on" data-layer="hair"><span>Hair</span><span>Mask</span></button>
+                    <button type="button" class="layer-row is-on" data-layer="bg"><span>Background</span><span>Visible</span></button>
+                  </div>
+                  <label class="dial-row"><span class="dial-meta"><span>Layer opacity</span><output id="layerOpVal">100%</output></span><input type="range" id="layerOp" min="0" max="100" value="100" /></label>
+                </div>
+              </div>
+
+              <div class="panel-inspector" data-inspector="retouch" hidden>
+                <div class="inspector-block">
+                  <div class="inspector-head"><span>RETOUCH</span><span class="mono-dim">SKIN · EYES · HAIR</span></div>
+                  <p class="insp-copy">Nothing is written until you press Retouch. The original stays untouched.</p>
+                  <label class="dial-row"><span class="dial-meta"><span>Master</span><output id="masterVal">100%</output></span><input type="range" id="masterDial" min="0" max="100" value="70" /></label>
+                  <label class="dial-row"><span class="dial-meta"><span>Skin</span><output id="skinVal">60</output></span><input type="range" id="skinDial" min="0" max="100" value="60" /></label>
+                  <label class="dial-row"><span class="dial-meta"><span>Hair</span><output id="hairVal">40</output></span><input type="range" id="hairDial" min="0" max="100" value="40" /></label>
+                  <label class="check-line"><input type="checkbox" id="makeupKeep" checked /> Keep makeup</label>
+                  <label class="check-line"><input type="checkbox" id="eyesEven" /> Even eyes</label>
+                </div>
+                <div class="inspector-foot"><span class="shortcut-badge">⌘R</span><span>Retouch · 16-bit working copy</span></div>
+              </div>
+
+              <div class="panel-inspector" data-inspector="refine" hidden>
+                <div class="inspector-block">
+                  <div class="inspector-head"><span>REFINE</span><span class="mono-dim">DETAIL · TEXTURE · CLEANUP</span></div>
+                  <label class="dial-row"><span class="dial-meta"><span>Sharpening</span><output id="sharpVal">20</output></span><input type="range" id="sharpDial" min="0" max="100" value="20" /></label>
+                  <label class="dial-row"><span class="dial-meta"><span>Noise Reduction</span><output id="noiseVal">10</output></span><input type="range" id="noiseDial" min="0" max="100" value="10" /></label>
+                  <label class="dial-row"><span class="dial-meta"><span>Film Grain</span><output id="grainVal">0</output></span><input type="range" id="grainDial" min="0" max="100" value="0" /></label>
+                  <label class="check-line"><input type="checkbox" id="spotToggle" /> Spot Removal, Heal &amp; Clone</label>
+                </div>
+              </div>
+
+              <div class="panel-inspector" data-inspector="aiedit" hidden>
+                <div class="inspector-block">
+                  <div class="inspector-head"><span>AI EDIT</span><span class="mono-dim">EDIT WITH THE ASSISTANT</span></div>
+                  <div class="provider-row" role="group" aria-label="AI provider">
+                    <button type="button" class="chip is-active" data-provider="Claude">Claude</button>
+                    <button type="button" class="chip" data-provider="ChatGPT">ChatGPT</button>
+                    <button type="button" class="chip" data-provider="Gemini">Gemini</button>
+                    <button type="button" class="chip" data-provider="Prepaid Credits">Prepaid Credits</button>
+                  </div>
+                  <p class="provider-note" id="providerNote">Claude · your subscription · $0 markup</p>
+                  <div class="prompt-stack">
+                    <button type="button" class="prompt-btn" data-prompt="relight">Relight with soft studio flash and lift shadows</button>
+                    <button type="button" class="prompt-btn" data-prompt="grade">Match editorial P3 grade across the whole set</button>
+                    <button type="button" class="prompt-btn" data-prompt="skin">Retouch skin, keep natural pores, tame flyaways</button>
+                    <button type="button" class="prompt-btn" data-prompt="cull">Cull out-of-focus frames and rate selects 4–5★</button>
+                    <button type="button" class="prompt-btn" data-prompt="deliver">Prep a watermarked client gallery and print exports</button>
+                  </div>
+                  <ol class="trace" id="agentTrace"><li>Pick a provider, then a sample. The trace lists the native tools I AM RAW runs.</li></ol>
+                </div>
+                <div class="inspector-foot"><span class="shortcut-badge">⌘J</span><span>Agent sidebar · your own subscription, $0 markup</span></div>
+              </div>
+
+              <div class="panel-inspector" data-inspector="review" hidden>
+                <div class="inspector-block">
+                  <div class="inspector-head"><span>REVIEW</span><span class="mono-dim">ASSISTANT REVIEW</span></div>
+                  <p class="insp-copy">See, approve, or correct the assistant’s work before it is kept.</p>
+                  <div class="review-proposal" id="reviewProposal">Proposed: lift shadows, keep skin texture.</div>
+                  <div class="stack-btns">
+                    <button type="button" class="look-btn" id="reviewApprove">Approve</button>
+                    <button type="button" class="look-btn" id="reviewCorrect">Correct</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-inspector" data-inspector="export" hidden>
+                <div class="inspector-block">
+                  <div class="inspector-head"><span>EXPORT</span><span class="mono-dim">DELIVER FINISHED FILES</span></div>
+                  <p class="insp-copy">One-Click Export Recipe. The original file is never rewritten.</p>
+                  <div class="recipe-list" id="recipeList">
+                    <button type="button" class="recipe-btn" data-recipe="Original Resolution (Selected Format)">Original Resolution</button>
+                    <button type="button" class="recipe-btn is-active" data-recipe="Web • 2048px sRGB (JPEG)">Web • 2048px sRGB (JPEG)</button>
+                    <button type="button" class="recipe-btn" data-recipe="Print • 300 DPI Display P3 (TIFF)">Print • 300 DPI Display P3 (TIFF)</button>
+                    <button type="button" class="recipe-btn" data-recipe="Print • 300 DPI Adobe RGB (TIFF)">Print • 300 DPI Adobe RGB (TIFF)</button>
+                    <button type="button" class="recipe-btn" data-recipe="MLS • 1920px sRGB (JPEG)">MLS • 1920px sRGB (JPEG)</button>
+                    <button type="button" class="recipe-btn" data-recipe="Enlarge 2× • 300 DPI Adobe RGB (TIFF)">Enlarge 2× • 300 DPI Adobe RGB (TIFF)</button>
+                  </div>
+                </div>
+                <div class="inspector-foot"><span class="shortcut-badge">XMP</span><span>Sidecar written · 0 bytes mutated on the RAW</span></div>
+              </div>
+
             </div>
           </div>
         </div>
@@ -673,6 +946,6 @@
   </footer>
 
   <script src="./config.js"></script>
-  <script src="./app.js?v=1.4.1-r2"></script>
+  <script src="./app.js?v=1.4.1-r3"></script>
 </body>
 </html>
