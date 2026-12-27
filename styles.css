@@ -887,3 +887,63 @@ code {
   .ai-hist { width: 42%; top: 42px; }
   .ai-loupe { bottom: 10px; }
 }
+
+.photo-switcher {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 10px;
+  border-top: 1px solid var(--hairline);
+  background: #0e0e11;
+  scrollbar-width: none;
+}
+.photo-switcher[hidden] { display: none; }
+.photo-switcher::-webkit-scrollbar { display: none; }
+.photo-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 3px 8px 3px 3px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: #141418;
+  color: var(--ink-secondary);
+  font-size: 11px;
+  cursor: pointer;
+}
+.photo-pill img { width: 28px; height: 28px; object-fit: cover; border-radius: 50%; }
+.photo-pill.is-active { border-color: var(--ink); color: var(--ink); }
+.mask-region {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms var(--ease);
+}
+.mask-skin {
+  background: radial-gradient(ellipse 28% 46% at 50% 48%, rgba(232, 168, 132, 0.72), transparent 70%);
+  mix-blend-mode: screen;
+}
+.mask-hair {
+  background:
+    radial-gradient(ellipse 42% 38% at 50% 22%, rgba(204, 41, 41, 0.55), transparent 72%),
+    radial-gradient(ellipse 22% 48% at 18% 48%, rgba(204, 41, 41, 0.42), transparent 70%),
+    radial-gradient(ellipse 22% 48% at 82% 48%, rgba(204, 41, 41, 0.42), transparent 70%);
+  mix-blend-mode: screen;
+}
+.mask-bg {
+  background: linear-gradient(90deg, rgba(70, 110, 170, 0.55), transparent 22%, transparent 78%, rgba(70, 110, 170, 0.55));
+  mix-blend-mode: screen;
+}
+#shapeImg { transform-origin: 50% 50%; }
+.filmstrip { bottom: 0; }
+
+.mask-skin { background: radial-gradient(ellipse 26% 42% at 50% 50%, rgba(255, 186, 140, 0.85), transparent 68%); }
+.mask-hair {
+  background:
+    radial-gradient(ellipse 46% 34% at 50% 16%, rgba(220, 48, 48, 0.7), transparent 70%),
+    radial-gradient(ellipse 20% 55% at 14% 50%, rgba(220, 48, 48, 0.55), transparent 72%),
+    radial-gradient(ellipse 20% 55% at 86% 48%, rgba(220, 48, 48, 0.55), transparent 72%);
+}

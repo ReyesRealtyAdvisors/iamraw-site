@@ -161,26 +161,44 @@
     if (captionTip) captionTip.textContent = PANELS[id].tip;
     if (activeLookLabel && id !== "adjust") activeLookLabel.textContent = PANELS[id].name.toUpperCase();
     if (activeLookLabel && id === "adjust") activeLookLabel.textContent = (LOOKS[currentLook] || LOOKS.editorial).label;
+    if (typeof applyPhoto === "function" && PANEL_PHOTO[id] != null) {
+      selectedFrame = PANEL_PHOTO[id];
+      applyPhoto(selectedFrame);
+      renderLibrary();
+      renderCull();
+    }
   }
 
   panelTabs.forEach((tab) => tab.addEventListener("click", () => setPanel(tab.dataset.panel)));
 
   const params = new URLSearchParams(location.search);
   const wanted = params.get("panel") || (location.hash.startsWith("#panel-") ? location.hash.slice(7) : "");
-  if (wanted && PANELS[wanted]) setPanel(wanted);
+  // panel query applied after photo catalog is ready
 
   // Shared demo frames
   const FRAMES = [
-    { id: "IAM_0840", rating: 0, pick: "", label: "" },
-    { id: "IAM_0841", rating: 3, pick: "pick", label: "Green" },
-    { id: "IAM_0842", rating: 5, pick: "pick", label: "" },
-    { id: "IAM_0843", rating: 0, pick: "reject", label: "Red" },
-    { id: "IAM_0844", rating: 2, pick: "", label: "Yellow" },
-    { id: "IAM_0845", rating: 4, pick: "pick", label: "Blue" },
-    { id: "IAM_0846", rating: 0, pick: "", label: "" },
-    { id: "IAM_0847", rating: 1, pick: "", label: "Purple" },
+    { id: "IAM_0842", rating: 5, pick: "pick", label: "", src: "./assets/studio-portrait.webp", lens: "FE 85mm F1.4 GM", aperture: "f/1.4", shutter: "1/250s", iso: "ISO 100", name: "Studio portrait" },
+    { id: "IAM_0915", rating: 4, pick: "pick", label: "Blue", src: "./assets/arch-interior.webp", lens: "FE 16-35mm F2.8 GM", aperture: "f/8", shutter: "1/60s", iso: "ISO 100", name: "Architecture" },
+    { id: "IAM_1022", rating: 5, pick: "pick", label: "Green", src: "./assets/beauty-closeup.webp", lens: "FE 90mm F2.8 Macro", aperture: "f/2.8", shutter: "1/160s", iso: "ISO 100", name: "Beauty" },
+    { id: "IAM_1104", rating: 4, pick: "pick", label: "Yellow", src: "./assets/wedding-golden.webp", lens: "FE 50mm F1.2 GM", aperture: "f/1.2", shutter: "1/500s", iso: "ISO 100", name: "Wedding" },
+    { id: "IAM_1208", rating: 3, pick: "", label: "Red", src: "./assets/night-detail.webp", lens: "FE 35mm F1.4 GM", aperture: "f/1.4", shutter: "1/60s", iso: "ISO 3200", name: "Night" },
+    { id: "IAM_1310", rating: 5, pick: "pick", label: "Purple", src: "./assets/tether-editorial.webp", lens: "FE 70-200mm F2.8 GM II", aperture: "f/2.8", shutter: "1/200s", iso: "ISO 100", name: "Strobe" },
   ];
-  let selectedFrame = 2;
+  let selectedFrame = 0;
+  const PANEL_PHOTO = {
+    library: 0,
+    tethered: 5,
+    cull: 3,
+    shape: 1,
+    style: 0,
+    adjust: 0,
+    layers: 2,
+    retouch: 2,
+    refine: 4,
+    aiedit: 5,
+    review: 3,
+    export: 3,
+  };
   let libFilter = "all";
 
   function frameMeta(f) {
@@ -202,8 +220,8 @@
       const b = document.createElement("button");
       b.type = "button";
       b.className = "lib-cell" + (i === selectedFrame ? " is-selected" : "");
-      b.innerHTML = '<img src="./assets/studio-portrait.webp" alt="" /><span>' + f.id + " · " + frameMeta(f) + "</span>";
-      b.addEventListener("click", () => { selectedFrame = i; renderLibrary(); renderCull(); });
+      b.innerHTML = '<img src="' + f.src + '" alt="' + f.name + '" /><span>' + f.id + " · " + frameMeta(f) + "</span>";
+      b.addEventListener("click", () => { selectedFrame = i; applyPhoto(i); renderLibrary(); renderCull(); });
       grid.appendChild(b);
     });
   }
@@ -220,8 +238,8 @@
       b.type = "button";
       b.className = i === selectedFrame ? "is-selected" : "";
       b.setAttribute("aria-label", fr.id);
-      b.innerHTML = '<img src="./assets/studio-portrait.webp" alt="" />';
-      b.addEventListener("click", () => { selectedFrame = i; renderCull(); renderLibrary(); syncStars(); });
+      b.innerHTML = '<img src="' + fr.src + '" alt="' + fr.name + '" />';
+      b.addEventListener("click", () => { selectedFrame = i; applyPhoto(i); renderCull(); renderLibrary(); syncStars(); });
       strip.appendChild(b);
     });
     syncStars();
@@ -291,6 +309,65 @@
   renderLibrary();
   renderCull();
 
+
+  function applyPhoto(index) {
+    const f = FRAMES[index];
+    if (!f) return;
+    const panel = activePanel;
+    const setSrc = (el) => { if (el) el.src = f.src; };
+    if (panel === "adjust") {
+      document.querySelectorAll(".adjust-only.loupe-img").forEach(setSrc);
+    } else if (panel === "tethered") setSrc(document.getElementById("tetherImg"));
+    else if (panel === "cull") setSrc(document.getElementById("cullHero"));
+    else if (panel === "shape") setSrc(document.getElementById("shapeImg"));
+    else if (panel === "style") setSrc(document.getElementById("styleImg"));
+    else if (panel === "layers") setSrc(document.getElementById("layersImg"));
+    else if (panel === "retouch") {
+      setSrc(document.getElementById("retouchBefore"));
+      setSrc(document.getElementById("retouchAfter"));
+    } else if (panel === "refine") setSrc(document.getElementById("refineImg"));
+    else if (panel === "aiedit") setSrc(document.getElementById("aiImg"));
+    else if (panel === "review") setSrc(document.getElementById("reviewImg"));
+    else if (panel === "export") setSrc(document.getElementById("exportImg"));
+
+    const title = document.querySelector(".window-title span:nth-child(2)");
+    if (title) title.textContent = f.id + ".ARW";
+    const lens = document.getElementById("exifLens");
+    const aperture = document.getElementById("exifAperture");
+    const shutter = document.getElementById("exifShutter");
+    const iso = document.getElementById("exifIso");
+    if (lens) lens.textContent = f.lens;
+    if (aperture) aperture.textContent = f.aperture;
+    if (shutter) shutter.textContent = f.shutter;
+    if (iso) iso.textContent = f.iso;
+    const side = document.querySelector("#exportCard strong");
+    if (side) side.textContent = f.id + ".xmp";
+    const readout = document.getElementById("cullReadout");
+    if (readout) readout.textContent = f.id + ".ARW · " + frameMeta(f);
+    renderSwitcher();
+  }
+
+  function renderSwitcher() {
+    const bar = document.getElementById("photoSwitcher");
+    if (!bar) return;
+    bar.hidden = activePanel === "library";
+    bar.innerHTML = "";
+    FRAMES.forEach((f, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "photo-pill" + (i === selectedFrame ? " is-active" : "");
+      b.setAttribute("aria-label", f.name);
+      b.innerHTML = '<img src="' + f.src + '" alt="" /><span>' + f.name + "</span>";
+      b.addEventListener("click", () => {
+        selectedFrame = i;
+        applyPhoto(i);
+        renderLibrary();
+        renderCull();
+      });
+      bar.appendChild(b);
+    });
+  }
+
   // Tethered
   let tetherOn = false;
   let tetherCount = 0;
@@ -343,7 +420,7 @@
     if (cropVal) cropVal.textContent = crop + "%";
     const lens = document.getElementById("lensToggle")?.checked;
     if (shapeImg) {
-      shapeImg.style.transform = "rotate(" + rot + "deg) skewX(" + key * 0.25 + "deg) scale(" + (lens ? 1.04 : 1) + ")";
+      shapeImg.style.transform = "perspective(700px) rotate(" + rot + "deg) rotateY(" + (key * 1.6) + "deg) skewY(" + (key * 0.35) + "deg) scale(" + (lens ? 1.12 : 1.06) + ")";
     }
     if (cropBox) {
       const inset = (100 - crop) / 2;
@@ -387,7 +464,7 @@
     if (skinMatchVal) skinMatchVal.textContent = skin + "%";
     if (!gradedImg) return;
     const base = gradedImg.style.filter || "";
-    gradedImg.style.filter = base.replace(/\s*brightness\([^)]*\)\s*$/, "") + " brightness(" + (1 + flash / 180).toFixed(3) + ")";
+    gradedImg.style.filter = base.replace(/\s*brightness\([^)]*\)\s*$/, "") + " brightness(" + (1 + flash / 70).toFixed(3) + ") contrast(" + (1 + flash / 220).toFixed(3) + ")";
   }
   flashDial?.addEventListener("input", () => { syncGrade(); syncFlash(); });
   skinMatchDial?.addEventListener("input", syncFlash);
@@ -395,7 +472,6 @@
   // Layers
   function syncLayers() {
     const img = document.getElementById("layersImg");
-    const wash = document.getElementById("maskWash");
     const op = Number(document.getElementById("layerOp")?.value || 100);
     const opVal = document.getElementById("layerOpVal");
     if (opVal) opVal.textContent = op + "%";
@@ -405,8 +481,13 @@
       img.style.opacity = String(bgOn ? 1 : 0.28);
       img.style.filter = skinOn ? "contrast(" + (1 + op / 400).toFixed(3) + ")" : "saturate(0.7)";
     }
-    if (wash) wash.hidden = !document.querySelector('[data-layer="hair"]')?.classList.contains("is-on");
-    if (wash) wash.style.opacity = String(op / 100);
+    const hairOn = document.querySelector('[data-layer="hair"]')?.classList.contains("is-on");
+    const skinMask = document.getElementById("maskSkin");
+    const hairMask = document.getElementById("maskHair");
+    const bgMask = document.getElementById("maskBg");
+    if (skinMask) { skinMask.style.opacity = skinOn ? String(0.9 * op / 100) : "0"; }
+    if (hairMask) { hairMask.style.opacity = hairOn ? String(0.85 * op / 100) : "0"; }
+    if (bgMask) { bgMask.style.opacity = bgOn ? "0" : "0.55"; }
   }
   document.querySelectorAll("[data-layer]").forEach((row) => {
     row.addEventListener("click", () => {
@@ -441,7 +522,7 @@
       const smooth = 1 + skin * master * 0.08;
       const bright = 1 + skin * master * 0.06 + (eyes ? 0.04 : 0);
       const sat = makeup ? 1.04 : 0.98;
-      retouchAfter.style.filter = "brightness(" + bright.toFixed(3) + ") contrast(" + (1.04 + hair * 0.08).toFixed(3) + ") saturate(" + sat + ") blur(" + (skin * master * 0.15).toFixed(2) + "px)";
+      retouchAfter.style.filter = "brightness(" + (bright + 0.1).toFixed(3) + ") contrast(" + (0.82 + hair * 0.05).toFixed(3) + ") saturate(" + sat + ") blur(" + (0.8 + skin * master * 2.2).toFixed(2) + "px)";
     }
     syncRetouchSplit();
   }
@@ -463,10 +544,10 @@
     set("grainVal", String(grain));
     const img = document.getElementById("refineImg");
     if (img) {
-      img.style.filter = "contrast(" + (1 + sharp / 180).toFixed(3) + ") saturate(" + (1 - noise / 400).toFixed(3) + ")" + (spot ? " brightness(1.03)" : "");
+      img.style.filter = "contrast(" + (1 + sharp / 70).toFixed(3) + ") saturate(" + (1 - noise / 180).toFixed(3) + ") blur(" + (noise / 90).toFixed(2) + "px)" + (spot ? " brightness(1.08)" : "");
     }
     const grainLayer = document.getElementById("grainLayer");
-    if (grainLayer) grainLayer.style.opacity = String(grain / 140);
+    if (grainLayer) grainLayer.style.opacity = String(Math.min(0.85, grain / 70));
   }
   ["sharpDial", "noiseDial", "grainDial"].forEach((id) => document.getElementById(id)?.addEventListener("input", syncRefine));
   document.getElementById("spotToggle")?.addEventListener("change", syncRefine);
@@ -512,6 +593,7 @@
 
   const PROMPTS = {
     relight: {
+      photo: 5,
       tag: "SOFT STUDIO FLASH",
       loupe: "Loupe · Flash Lighting + shadow lift",
       filter: "brightness(1.12) contrast(1.04) saturate(1.03)",
@@ -519,6 +601,7 @@
       steps: ["Flash Lighting · measure flash and ambient separately", "Exposure · lift shadows", "Retouch · keep skin texture", "Write adjustments to the XMP sidecar"],
     },
     grade: {
+      photo: 3,
       tag: "EDITORIAL P3 · SET",
       loupe: "Loupe · editorial P3 matched across the set",
       filter: "contrast(1.1) saturate(1.08) brightness(1.03)",
@@ -526,6 +609,7 @@
       steps: ["Style · Match Look", "Styles & Presets · editorial P3", "Apply the look across the selected set", "Original RAW stays bit-identical"],
     },
     skin: {
+      photo: 2,
       tag: "SKIN · PORES KEPT",
       loupe: "Loupe · skin retouch, pores kept, flyaways tamed",
       filter: "brightness(1.05) contrast(1.03) saturate(1.02)",
@@ -533,6 +617,7 @@
       steps: ["Retouch · analyse skin, eyes, hair", "Skin · even tone, keep natural pores", "Hair · tame flyaways", "Nothing written until Retouch is confirmed"],
     },
     cull: {
+      photo: 3,
       tag: "SELECTS · 4–5★",
       loupe: "Loupe · soft frames flagged, selects rated 4–5★",
       filter: "contrast(1.06)",
@@ -540,6 +625,7 @@
       steps: ["Cull · score focus on faces", "Flag out-of-focus frames", "Rate selects 4–5 stars", "Ratings saved to XMP · no files deleted"],
     },
     deliver: {
+      photo: 1,
       tag: "GALLERY + PRINT",
       loupe: "Loupe · watermarked gallery and print export ready",
       filter: "contrast(1.05) saturate(1.04)",
@@ -568,6 +654,10 @@
             const img = document.getElementById("aiImg");
             const tag = document.getElementById("aiTag");
             const loupe = document.getElementById("aiLoupeNote");
+            if (typeof spec.photo === "number") {
+              selectedFrame = spec.photo;
+              applyPhoto(selectedFrame);
+            }
             if (img) img.style.filter = spec.filter;
             if (tag) tag.textContent = spec.tag;
             if (loupe) loupe.textContent = spec.loupe;
@@ -601,6 +691,9 @@
       if (line) line.textContent = btn.dataset.recipe;
     });
   });
+
+  if (wanted && PANELS[wanted]) setPanel(wanted);
+  else { applyPhoto(selectedFrame); renderLibrary(); renderCull(); }
 
   // Scroll reveal (GPU transform/opacity only, once: true)
   const reveals = document.querySelectorAll(".reveal");

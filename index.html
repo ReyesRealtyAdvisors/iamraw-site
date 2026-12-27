@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=1.4.1-r3" />
+  <link rel="stylesheet" href="./styles.css?v=1.4.1-r4" />
 
   <script type="application/ld+json">
   {
@@ -282,18 +282,18 @@
 
                 <div class="canvas-layer tether-layer" data-canvas="tethered" hidden>
                   <div class="tether-live" id="tetherLive">STANDBY</div>
-                  <img src="./assets/studio-portrait.webp" alt="Latest tethered frame" width="1280" height="720" class="loupe-img" draggable="false" />
+                  <img src="./assets/tether-editorial.webp" alt="Commercial studio strobe portrait used for tethered capture" id="tetherImg" width="1280" height="720" class="loupe-img" draggable="false" />
                   <div class="tether-badge" id="tetherBadge">Camera not started</div>
                 </div>
 
                 <div class="canvas-layer" data-canvas="cull" hidden>
-                  <img src="./assets/studio-portrait.webp" alt="Cull loupe" width="1280" height="720" class="loupe-img" id="cullHero" draggable="false" />
+                  <img src="./assets/wedding-golden.webp" alt="Golden-hour wedding portrait in the cull loupe" width="1280" height="720" class="loupe-img" id="cullHero" draggable="false" />
                   <div class="cull-readout" id="cullReadout">IAM_0842.ARW · Unrated</div>
                   <div class="filmstrip" id="cullStrip"></div>
                 </div>
 
                 <div class="canvas-layer" data-canvas="shape" hidden>
-                  <img src="./assets/studio-portrait.webp" alt="Shape crop and rotation preview" width="1280" height="720" class="loupe-img" id="shapeImg" draggable="false" />
+                  <img src="./assets/arch-interior.webp" alt="Architectural interior used to show crop, rotation, and keystone" width="1280" height="720" class="loupe-img" id="shapeImg" draggable="false" />
                   <div class="crop-box" id="cropBox" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
                 </div>
 
@@ -303,13 +303,15 @@
                 </div>
 
                 <div class="canvas-layer" data-canvas="layers" hidden>
-                  <img src="./assets/studio-portrait.webp" alt="Layers and masks preview" width="1280" height="720" class="loupe-img" id="layersImg" draggable="false" />
-                  <div class="mask-wash" id="maskWash" hidden></div>
+                  <img src="./assets/beauty-closeup.webp" alt="Beauty close-up used to show skin, hair, and background layers" width="1280" height="720" class="loupe-img" id="layersImg" draggable="false" />
+                  <div class="mask-region mask-skin" id="maskSkin" aria-hidden="true"></div>
+                  <div class="mask-region mask-hair" id="maskHair" aria-hidden="true"></div>
+                  <div class="mask-region mask-bg" id="maskBg" aria-hidden="true"></div>
                 </div>
 
                 <div class="canvas-layer" data-canvas="retouch" hidden>
-                  <img src="./assets/studio-portrait.webp" alt="Retouch before" width="1280" height="720" class="loupe-img retouch-before" draggable="false" />
-                  <img src="./assets/studio-portrait.webp" alt="Retouch after" width="1280" height="720" class="loupe-img" id="retouchAfter" draggable="false" />
+                  <img src="./assets/beauty-closeup.webp" alt="Beauty close-up before retouch" id="retouchBefore" width="1280" height="720" class="loupe-img retouch-before" draggable="false" />
+                  <img src="./assets/beauty-closeup.webp" alt="Beauty close-up after retouch" width="1280" height="720" class="loupe-img" id="retouchAfter" draggable="false" />
                   <div class="loupe-divider" id="retouchDivider" style="left: 50%;"><div class="loupe-knob" aria-hidden="true"><span>‹</span><span>›</span></div></div>
                   <div class="loupe-tag loupe-tag-left">BEFORE</div>
                   <div class="loupe-tag loupe-tag-right">RETOUCH</div>
@@ -317,12 +319,12 @@
                 </div>
 
                 <div class="canvas-layer" data-canvas="refine" hidden>
-                  <img src="./assets/studio-portrait.webp" alt="Refine detail preview" width="1280" height="720" class="loupe-img" id="refineImg" draggable="false" />
+                  <img src="./assets/night-detail.webp" alt="Night street portrait used to show sharpening, noise reduction, and grain" width="1280" height="720" class="loupe-img" id="refineImg" draggable="false" />
                   <div class="grain-layer" id="grainLayer" aria-hidden="true"></div>
                 </div>
 
                 <div class="canvas-layer" data-canvas="aiedit" hidden>
-                  <img src="./assets/studio-portrait.webp" alt="AI Edit preview" width="1280" height="720" class="loupe-img" id="aiImg" draggable="false" />
+                  <img src="./assets/tether-editorial.webp" alt="Studio strobe portrait used for AI Edit samples" width="1280" height="720" class="loupe-img" id="aiImg" draggable="false" />
                   <div class="loupe-tag loupe-tag-left" id="aiProviderTag">CLAUDE</div>
                   <div class="loupe-tag loupe-tag-right" id="aiTag">AI EDIT</div>
                   <div class="ai-hist" aria-hidden="true">
@@ -337,12 +339,12 @@
                 </div>
 
                 <div class="canvas-layer" data-canvas="review" hidden>
-                  <img src="./assets/studio-portrait.webp" alt="Assistant Review preview" width="1280" height="720" class="loupe-img" id="reviewImg" draggable="false" />
+                  <img src="./assets/wedding-golden.webp" alt="Golden-hour wedding portrait in Assistant Review" width="1280" height="720" class="loupe-img" id="reviewImg" draggable="false" />
                   <div class="review-stamp" id="reviewStamp">WAITING FOR REVIEW</div>
                 </div>
 
                 <div class="canvas-layer export-layer" data-canvas="export" hidden>
-                  <img src="./assets/studio-portrait.webp" alt="Export preview" width="1280" height="720" class="loupe-img" id="exportImg" draggable="false" />
+                  <img src="./assets/wedding-golden.webp" alt="Golden-hour wedding portrait ready for export" width="1280" height="720" class="loupe-img" id="exportImg" draggable="false" />
                   <div class="export-card" id="exportCard">
                     <span class="mono-dim">SIDECAR</span>
                     <strong>IAM_0842.xmp</strong>
@@ -362,11 +364,14 @@
                 />
               </div>
 
+              
+              <div class="photo-switcher" id="photoSwitcher" role="group" aria-label="Choose a sample photograph"></div>
+
               <div class="exif-bar">
-                <span>FE 85mm F1.4 GM</span>
-                <span>f/1.4</span>
-                <span>1/250s</span>
-                <span>ISO 100</span>
+                <span id="exifLens">FE 85mm F1.4 GM</span>
+                <span id="exifAperture">f/1.4</span>
+                <span id="exifShutter">1/250s</span>
+                <span id="exifIso">ISO 100</span>
                 <span class="exif-right">ORIGINAL: 0 BYTES MUTATED</span>
               </div>
             </div>
@@ -489,7 +494,7 @@
                 <div class="inspector-block">
                   <div class="inspector-head"><span>SHAPE</span><span class="mono-dim">CROP · ROTATION · KEYSTONE · LENS</span></div>
                   <label class="dial-row"><span class="dial-meta"><span>Rotation</span><output id="rotVal">0.0°</output></span><input type="range" id="rotDial" min="-15" max="15" value="0" /></label>
-                  <label class="dial-row"><span class="dial-meta"><span>Keystone</span><output id="keyVal">0</output></span><input type="range" id="keyDial" min="-20" max="20" value="0" /></label>
+                  <label class="dial-row"><span class="dial-meta"><span>Keystone</span><output id="keyVal">-14</output></span><input type="range" id="keyDial" min="-24" max="24" value="-14" /></label>
                   <label class="dial-row"><span class="dial-meta"><span>Crop</span><output id="cropVal">100%</output></span><input type="range" id="cropDial" min="70" max="100" value="100" /></label>
                   <label class="check-line"><input type="checkbox" id="lensToggle" /> Lens Correction</label>
                   <label class="check-line"><input type="checkbox" id="guidesToggle" checked /> Grid &amp; Guides</label>
@@ -946,6 +951,6 @@
   </footer>
 
   <script src="./config.js"></script>
-  <script src="./app.js?v=1.4.1-r3"></script>
+  <script src="./app.js?v=1.4.1-r4"></script>
 </body>
 </html>
