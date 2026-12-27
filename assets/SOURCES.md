@@ -31,3 +31,15 @@ First-party Retina (2992x1760 downscaled cleanly to 1600x941 WebP) captures of I
 | app-cull.webp | AI Burst Cull workspace (Apple Vision burst grouping & Keeper badges) |
 | app-library.webp | Library workspace (Projects, Session folders, Smart albums, contact sheet) |
 | app-export.webp | Export workspace (Output recipes, batch export, Contact Sheet / Print) |
+
+## Portfolio showcase update (Dec 27, 2026)
+
+Unaltered Retina window captures from one I AM RAW session, using IAMIMAGERY portfolio photographs:
+
+| File | Photo | Workspace |
+| --- | --- | --- |
+| app-retouch.webp | Pantone Green | Retouch |
+| app-aiedit.webp | Leather with chains and necklace | AI Edit and Studio Agent |
+| app-export.webp | Urban Allure | Output / export tools |
+
+app-cull.webp and app-library.webp were left unchanged. The Build 155 Library view of these finished portfolio shots showed false "Bad exposure" labels and a REJECT badge, so that capture was not published.

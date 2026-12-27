@@ -1017,8 +1017,8 @@
 
   const WORKSPACES = {
     retouch: {
-      src: "./assets/app-retouch.webp",
-      alt: "Real I AM RAW macOS Retouch workspace showing 34 native portrait sliders across Skin, Dodge and Burn, Eyes, Mouth, and Hair with Safe-Batch badges and the Protected Marks Review Queue",
+      src: "./assets/app-retouch.webp?v=portfolio1",
+      alt: "Real I AM RAW macOS Retouch workspace showing the Pantone Green IAMIMAGERY portrait beside the native portrait retouch sliders",
       items: [
         { k: "34 NATIVE SLIDERS", p: "Skin, Dodge &amp; Burn, Eyes, Mouth, and Hair grouped with real-time <code>Safe-Batch</code>, <code>Review</code>, and <code>Per-Image</code> guardrails." },
         { k: "PROTECTED MARKS QUEUE", p: "Moles, scars, and uncertain marks stay protected automatically until you explicitly click <code>Unprotect</code> in the right Review Queue." },
@@ -1026,8 +1026,8 @@
       ]
     },
     aiedit: {
-      src: "./assets/app-aiedit.webp",
-      alt: "Real I AM RAW macOS AI Edit workspace showing RGB histogram, 51-panel workspace dock, Studio Agent natural language prompt for Codex ChatGPT or Claude, Apple Vision subject masking, and bottom filmstrip",
+      src: "./assets/app-aiedit.webp?v=portfolio1",
+      alt: "Real I AM RAW macOS AI Edit workspace showing the leather, chains and necklace IAMIMAGERY portrait with the Studio Agent panel",
       items: [
         { k: "STUDIO AGENT · 44 TOOLS", p: "Type or speak plain-language edits powered by your own <code>Codex · ChatGPT</code> or Claude subscription — zero middleware markup." },
         { k: "51-PANEL DOCK & HISTOGRAM", p: "Live RGB clipping readout, Zoom, Snapshots, <code>Split</code> / <code>Side by side</code> compare, and the full 9-group studio tool dock." },
@@ -1053,8 +1053,8 @@
       ]
     },
     export: {
-      src: "./assets/app-export.webp",
-      alt: "Real I AM RAW macOS Export workspace showing Output Tools, JPEG sRGB export recipes, batch selection export, and Contact Sheet Print controls",
+      src: "./assets/app-export.webp?v=portfolio1",
+      alt: "Real I AM RAW macOS Export tools showing the Urban Allure IAMIMAGERY portrait with Output Tools, JPEG sRGB export recipes, and Contact Sheet Print controls",
       items: [
         { k: "ONE-CLICK EXPORT RECIPES", p: "Deliver Web sRGB, Display P3, 16-bit TIFF, or 300 DPI Print Adobe RGB with repeatable naming and watermarks." },
         { k: "LOCAL AUTOSAVE & BATCH", p: "Process full selections with non-blocking background export while you keep culling or retouching." },
