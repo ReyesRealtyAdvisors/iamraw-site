@@ -1029,7 +1029,7 @@
 
   const WORKSPACES = {
     retouch: {
-      src: "./assets/app-retouch.webp?v=rfmore1",
+      src: "./assets/app-retouch.webp?v=rfretouch1",
       alt: "Real I AM RAW macOS Retouch workspace showing the clean royalty-free portrait beside the native portrait retouch sliders",
       items: [
         { k: "34 NATIVE SLIDERS", p: "Skin, Dodge &amp; Burn, Eyes, Mouth, and Hair grouped with real-time <code>Safe-Batch</code>, <code>Review</code>, and <code>Per-Image</code> guardrails." },
