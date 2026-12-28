@@ -1200,7 +1200,9 @@
     const pair = BA_PAIRS[index];
     if (!pair) return;
     activePair = index;
-    if (activePanel !== "adjust") setPanel("adjust");
+    // This block runs in its own scope; switch back to Adjust through its tab.
+    const adjustTab = document.getElementById("tab-adjust");
+    if (adjustTab && !adjustTab.classList.contains("is-active")) adjustTab.click();
     const raw = document.querySelector(".loupe-raw");
     const graded = document.getElementById("loupeGraded");
     if (raw) raw.src = pair.before;

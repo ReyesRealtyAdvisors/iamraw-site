@@ -1504,3 +1504,202 @@ input.loupe-range[type="range"] {
   .retouch-samples { justify-content: flex-start; }
   .retouch-sample { padding: 6px 10px; font-size: 11px; }
 }
+
+/* ====================================================================
+   Responsive pass: phones, tablets, laptops. Desktop (>= 1100px) unchanged.
+   Keeps every interactive control (Retouch pills + split slider, Live Loupe
+   split, photo switchers, Before & After pairs, Library grid) available
+   and touch-friendly at every breakpoint.
+   ==================================================================== */
+
+/* Grid/flex children must be allowed to shrink below their content width.
+   The photo switcher strip (19 pills) otherwise forces the Live Loupe
+   workspace to ~1160px, which the stage then clips on phones and tablets. */
+.darkroom-workspace > *,
+.loupe-viewport,
+.darkroom-inspector,
+.panel-rail,
+.photo-switcher,
+.ba-pairs {
+  min-width: 0;
+  max-width: 100%;
+}
+.photo-switcher,
+.panel-rail {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+/* Retouch showcase split slider: own the gesture on touch screens */
+.retouch-compare input[type="range"] {
+  touch-action: none;
+}
+
+/* Tablets in portrait (761–1023px): the full desktop nav needs ~883px,
+   so use the compact header with the menu button instead of overflowing. */
+@media (max-width: 1023px) {
+  .nav-desktop,
+  .header-actions .btn-quiet { display: none; }
+  .nav-toggle { display: inline-flex; }
+  .header-actions .btn-sm { min-height: 44px; }
+}
+
+/* Tablets and small laptops: touch-friendly controls, stacked editor */
+@media (max-width: 1023px) {
+  .retouch-sample {
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .real-tab { min-height: 40px; }
+  .photo-pill,
+  .ba-pair,
+  .panel-tab {
+    min-height: 40px;
+  }
+  .ba-pairs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .ba-pairs::-webkit-scrollbar { display: none; }
+  .ba-pair { flex: 0 0 auto; }
+  .ba-pairs-label { flex: 0 0 auto; }
+  .app-mirror input[type="range"]:not(.loupe-range) {
+    height: 36px;
+  }
+  .app-mirror input[type="range"]:not(.loupe-range)::-webkit-slider-thumb {
+    width: 14px; height: 24px; margin-top: -11px; border-radius: 4px;
+  }
+  .app-mirror input[type="range"]:not(.loupe-range)::-moz-range-thumb {
+    width: 14px; height: 24px; border-radius: 4px;
+  }
+  .app-mirror .app-btn,
+  .app-mirror .look-btn,
+  .app-mirror .chip,
+  .app-mirror .prompt-btn,
+  .app-mirror .recipe-btn,
+  .app-mirror .layer-row {
+    min-height: 38px;
+  }
+  .app-mirror select { min-height: 38px; font-size: 13px; }
+  .loupe-knob { width: 44px; height: 44px; }
+  .loupe-frame { touch-action: pan-y; }
+  .loupe-range { touch-action: none; }
+}
+
+/* Tablets: two-column pricing so cards stay readable but not endless */
+@media (min-width: 700px) and (max-width: 980px) {
+  .tiers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tier-card:last-child { grid-column: 1 / -1; }
+  .pack-stack-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Phones and small tablets */
+@media (max-width: 760px) {
+  .real-callout p,
+  .bench-cell p,
+  .mode-panel li,
+  .mode-lead,
+  .license-list li,
+  .faq-item p,
+  .credits-head p,
+  .pack-row p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .retouch-samples {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding: 2px 2px 6px;
+    margin-right: -16px;
+    padding-right: 16px;
+  }
+  .retouch-samples::-webkit-scrollbar { display: none; }
+  .retouch-sample { flex: 0 0 auto; }
+  .real-app-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+  .real-app-tabs::-webkit-scrollbar { display: none; }
+  .real-tab { flex: 0 0 auto; white-space: nowrap; }
+
+  /* Retouch photo + Before/After split: zoom the real capture so the
+     portrait fills the phone width instead of a narrow strip. */
+  .real-app-frame:has(> #retouchCompare:not([hidden])) {
+    aspect-ratio: 653 / 957;
+  }
+  .real-app-frame:has(> #retouchCompare:not([hidden])) > #realAppShot,
+  .real-app-frame:has(> #retouchCompare:not([hidden])) > #retouchCompare {
+    position: absolute;
+    inset: auto;
+    top: 0;
+    left: 0;
+    right: auto;
+    bottom: auto;
+    width: calc(100% / 0.3265);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 2000 / 1244;
+    transform: translate(-48.6%, -19.2926%);
+  }
+  .retouch-compare-knob {
+    width: 44px;
+    height: 44px;
+    line-height: 42px;
+    font-size: 15px;
+  }
+  .retouch-compare-pill { font-size: 11px; padding: 4px 9px; }
+
+  /* Live Loupe: taller frame so portrait photographs read clearly */
+  .loupe-frame { aspect-ratio: 3 / 2; }
+  .lib-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .hero-actions .btn,
+  .license-ctas .btn,
+  .closing-actions .btn,
+  .tier-cta .btn,
+  .pricing-subbar-actions .btn,
+  .pack-row .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+  .pricing-subbar-actions { width: 100%; }
+  .tier-card { padding: 24px 20px; }
+}
+
+@media (max-width: 420px) {
+  .hero h1 { font-size: clamp(2.3rem, 10.4vw, 2.75rem); }
+  .window-chrome { padding: 0 12px; }
+}
+
+/* Library grid on phones/tablets: keep thumbnails at a real photo shape and
+   let the grid scroll vertically instead of squashing 19 frames into slivers. */
+@media (max-width: 900px) {
+  .loupe-frame[data-mode="library"] {
+    aspect-ratio: auto;
+    height: min(78vh, 620px);
+  }
+  .loupe-frame[data-mode="library"] .lib-grid {
+    grid-auto-rows: max-content;
+    align-content: start;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  .loupe-frame[data-mode="library"] .lib-cell {
+    aspect-ratio: 3 / 2;
+    height: auto;
+  }
+}
