@@ -43,3 +43,9 @@ Unaltered Retina window captures from one I AM RAW session, using IAMIMAGERY por
 | app-export.webp | Urban Allure | Output / export tools |
 
 app-cull.webp and app-library.webp were left unchanged. The Build 155 Library view of these finished portfolio shots showed false "Bad exposure" labels and a REJECT badge, so that capture was not published.
+
+## Royalty-free restoration (Dec 27, 2026)
+
+Personal IAMIMAGERY portfolio photographs were removed from the published showcase. The Retouch, AI Edit, Export, Library, and Cull captures now show realistic royalty-free photographs from Shopify Burst (free for commercial and personal use). The interactive Library and Cull grids use the earlier royalty-free set plus additional Burst photographs. Before & After offers 10 distinct royalty-free pairs. Before images are flattened previews of the same photograph.
+
+New files live in assets/rf/.
