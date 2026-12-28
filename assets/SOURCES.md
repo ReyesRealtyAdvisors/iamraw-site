@@ -49,3 +49,15 @@ app-cull.webp and app-library.webp were left unchanged. The Build 155 Library vi
 Personal IAMIMAGERY portfolio photographs were removed from the published showcase. The Retouch, AI Edit, Export, Library, and Cull captures now show realistic royalty-free photographs from Shopify Burst (free for commercial and personal use). The interactive Library and Cull grids use the earlier royalty-free set plus additional Burst photographs. Before & After offers 10 distinct royalty-free pairs. Before images are flattened previews of the same photograph.
 
 New files live in assets/rf/.
+
+## Retouch samples and interiors (Dec 27, 2026)
+
+Early royalty-free showcase portraits restored for the Retouch switcher: dark suit (studio-portrait from 9b4157d), studio beauty (beauty-closeup from 01e0bef), cream blazer (tether-editorial from 01e0bef), and golden-hour wedding (wedding-golden from 01e0bef).
+
+Indoor real estate photographs, Shopify Burst license, free for commercial use:
+
+| File | Source |
+| --- | --- |
+| rf/interior-kitchen.webp | https://burst.shopify.com/photos/full-view-of-modern-kitchen |
+| rf/interior-living.webp | https://burst.shopify.com/photos/family-room-with-large-screen-doors |
+| rf/interior-dining.webp | https://burst.shopify.com/photos/new-modern-kitchen-with-large-windows |

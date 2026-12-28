@@ -199,6 +199,9 @@
     { id: "IAM_2104", rating: 4, pick: "pick", label: "", src: "./assets/rf/smiling-bride.webp", lens: "EXIF not embedded", aperture: "—", shutter: "—", iso: "—", name: "Smiling bride" },
     { id: "IAM_2210", rating: 4, pick: "pick", label: "Purple", src: "./assets/rf/studio-man.webp", lens: "EXIF not embedded", aperture: "—", shutter: "—", iso: "—", name: "Studio portrait" },
     { id: "IAM_2308", rating: 5, pick: "pick", label: "Yellow", src: "./assets/rf/prairie.webp", lens: "EXIF not embedded", aperture: "—", shutter: "—", iso: "—", name: "Prairie" },
+    { id: "IAM_2412", rating: 5, pick: "pick", label: "Blue", src: "./assets/rf/interior-kitchen.webp", before: "./assets/rf/interior-kitchen-before.webp", lens: "EXIF not embedded", aperture: "—", shutter: "—", iso: "—", name: "Interior kitchen" },
+    { id: "IAM_2506", rating: 4, pick: "pick", label: "Green", src: "./assets/rf/interior-living.webp", before: "./assets/rf/interior-living-before.webp", lens: "EXIF not embedded", aperture: "—", shutter: "—", iso: "—", name: "Interior living room" },
+    { id: "IAM_2610", rating: 4, pick: "pick", label: "", src: "./assets/rf/interior-dining.webp", before: "./assets/rf/interior-dining-before.webp", lens: "EXIF not embedded", aperture: "—", shutter: "—", iso: "—", name: "Interior dining" },
   ];
   let selectedFrame = 0;
   const PANEL_PHOTO = {
@@ -1029,7 +1032,7 @@
 
   const WORKSPACES = {
     retouch: {
-      src: "./assets/app-retouch.webp?v=beautyba1",
+      src: "./assets/app-retouch.webp?v=samples2",
       alt: "Real I AM RAW macOS Retouch workspace showing the clean royalty-free portrait beside the native portrait retouch sliders",
       items: [
         { k: "34 NATIVE SLIDERS", p: "Skin, Dodge &amp; Burn, Eyes, Mouth, and Hair grouped with real-time <code>Safe-Batch</code>, <code>Review</code>, and <code>Per-Image</code> guardrails." },
@@ -1056,7 +1059,7 @@
       ]
     },
     library: {
-      src: "./assets/app-library.webp?v=rfmore1",
+      src: "./assets/app-library.webp?v=samples2",
       alt: "Real I AM RAW macOS Library workspace showing Projects, Session folders, Favorites, Smart albums, and contact sheet grid with keeper badges and star ratings",
       items: [
         { k: "120.9ms COLD FOLDER OPEN", p: "Open a 520-RAW shoot directly from disk or card without waiting for slow catalog imports." },
@@ -1082,14 +1085,34 @@
   const retouchLine = document.getElementById("retouchCompareLine");
   const RETOUCH_SAMPLES = {
     beauty: {
-      after: "./assets/app-retouch.webp?v=beautyba1",
-      before: "./assets/app-retouch-before.webp?v=beautyba1",
+      after: "./assets/app-retouch.webp?v=samples2",
+      before: "./assets/app-retouch-before.webp?v=samples2",
       alt: "Real I AM RAW macOS Retouch workspace showing the white-background beauty portrait beside the native portrait retouch sliders"
     },
     suit: {
-      after: "./assets/app-retouch-suit.webp?v=beautyba1",
-      before: "./assets/app-retouch-suit-before.webp?v=beautyba1",
-      alt: "Real I AM RAW macOS Retouch workspace showing the royalty-free red suit portrait beside the native portrait retouch sliders"
+      after: "./assets/app-retouch-suit.webp?v=samples2",
+      before: "./assets/app-retouch-suit-before.webp?v=samples2",
+      alt: "Real I AM RAW macOS Retouch workspace showing the royalty-free dark suit portrait beside the native portrait retouch sliders"
+    },
+    studio: {
+      after: "./assets/app-retouch-studio.webp?v=samples2",
+      before: "./assets/app-retouch-studio-before.webp?v=samples2",
+      alt: "Real I AM RAW macOS Retouch workspace showing the royalty-free studio beauty portrait beside the native portrait retouch sliders"
+    },
+    cream: {
+      after: "./assets/app-retouch-cream.webp?v=samples2",
+      before: "./assets/app-retouch-cream-before.webp?v=samples2",
+      alt: "Real I AM RAW macOS Retouch workspace showing the royalty-free cream blazer editorial portrait beside the native portrait retouch sliders"
+    },
+    wedding: {
+      after: "./assets/app-retouch-wedding.webp?v=samples2",
+      before: "./assets/app-retouch-wedding-before.webp?v=samples2",
+      alt: "Real I AM RAW macOS Retouch workspace showing the royalty-free golden-hour wedding portrait beside the native portrait retouch sliders"
+    },
+    interior: {
+      after: "./assets/app-retouch-interior.webp?v=samples2",
+      before: "./assets/app-retouch-interior-before.webp?v=samples2",
+      alt: "Real I AM RAW macOS Retouch workspace showing a royalty-free indoor kitchen and living interior beside the native retouch sliders"
     }
   };
   let retouchSample = "beauty";
@@ -1159,13 +1182,18 @@
     { name: "Studio portrait", before: "./assets/rf/studio-portrait-before.webp", after: "./assets/studio-portrait.webp" },
     { name: "Beauty skin", before: "./assets/rf/beauty-closeup-before.webp", after: "./assets/beauty-closeup.webp" },
     { name: "Wedding", before: "./assets/rf/wedding-golden-before.webp", after: "./assets/wedding-golden.webp" },
-    { name: "Red suit", before: "./assets/rf/fashion-editorial-before.webp", after: "./assets/fashion-editorial.webp" },
+    { name: "Dark suit", before: "./assets/rf/dark-suit-before.webp", after: "./assets/rf/dark-suit.webp" },
     { name: "Outdoor editorial", before: "./assets/rf/swimwear-editorial-before.webp", after: "./assets/swimwear-editorial.webp" },
     { name: "Bridal gown", before: "./assets/rf/bridal-gown-before.webp", after: "./assets/rf/bridal-gown.webp" },
     { name: "Natural light", before: "./assets/rf/natural-light-before.webp", after: "./assets/rf/natural-light.webp" },
     { name: "Gold editorial", before: "./assets/rf/gold-fashion-before.webp", after: "./assets/rf/gold-fashion.webp" },
     { name: "Tall grass", before: "./assets/rf/tall-grass-before.webp", after: "./assets/rf/tall-grass.webp" },
     { name: "Winter portrait", before: "./assets/rf/winter-portrait-before.webp", after: "./assets/rf/winter-portrait.webp" },
+    { name: "Studio beauty", before: "./assets/rf/studio-beauty-before.webp", after: "./assets/rf/studio-beauty.webp" },
+    { name: "Cream blazer", before: "./assets/rf/cream-blazer-before.webp", after: "./assets/rf/cream-blazer.webp" },
+    { name: "Interior kitchen", before: "./assets/rf/interior-kitchen-before.webp", after: "./assets/rf/interior-kitchen.webp" },
+    { name: "Interior living room", before: "./assets/rf/interior-living-before.webp", after: "./assets/rf/interior-living.webp" },
+    { name: "Interior dining", before: "./assets/rf/interior-dining-before.webp", after: "./assets/rf/interior-dining.webp" },
   ];
   let activePair = 0;
   function showBeforeAfterPair(index) {

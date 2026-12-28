@@ -1404,6 +1404,7 @@ input.loupe-range[type="range"] {
 /* Retouch showcase before/after, limited to the photo viewport */
 .retouch-samples {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   justify-content: flex-end;
   margin: 0 0 10px;
@@ -1497,4 +1498,9 @@ input.loupe-range[type="range"] {
   margin: 0;
   opacity: 0;
   cursor: ew-resize;
+}
+
+@media (max-width: 720px) {
+  .retouch-samples { justify-content: flex-start; }
+  .retouch-sample { padding: 6px 10px; font-size: 11px; }
 }
