@@ -1029,7 +1029,7 @@
 
   const WORKSPACES = {
     retouch: {
-      src: "./assets/app-retouch.webp?v=rfretouch1",
+      src: "./assets/app-retouch.webp?v=beautyba1",
       alt: "Real I AM RAW macOS Retouch workspace showing the clean royalty-free portrait beside the native portrait retouch sliders",
       items: [
         { k: "34 NATIVE SLIDERS", p: "Skin, Dodge &amp; Burn, Eyes, Mouth, and Hair grouped with real-time <code>Safe-Batch</code>, <code>Review</code>, and <code>Per-Image</code> guardrails." },
@@ -1075,9 +1075,61 @@
     }
   };
 
+  const retouchCompare = document.getElementById("retouchCompare");
+  const retouchSamples = document.getElementById("retouchSamples");
+  const retouchBeforeShot = document.getElementById("retouchCompareBefore");
+  const retouchRange = document.getElementById("retouchCompareRange");
+  const retouchLine = document.getElementById("retouchCompareLine");
+  const RETOUCH_SAMPLES = {
+    beauty: {
+      after: "./assets/app-retouch.webp?v=beautyba1",
+      before: "./assets/app-retouch-before.webp?v=beautyba1",
+      alt: "Real I AM RAW macOS Retouch workspace showing the white-background beauty portrait beside the native portrait retouch sliders"
+    },
+    suit: {
+      after: "./assets/app-retouch-suit.webp?v=beautyba1",
+      before: "./assets/app-retouch-suit-before.webp?v=beautyba1",
+      alt: "Real I AM RAW macOS Retouch workspace showing the royalty-free red suit portrait beside the native portrait retouch sliders"
+    }
+  };
+  let retouchSample = "beauty";
+  let activeWorkspace = "retouch";
+
+  function setRetouchSplit(value) {
+    const pct = Math.max(0, Math.min(100, Number(value)));
+    if (!retouchCompare) return;
+    retouchCompare.style.setProperty("--split", String(pct / 100));
+  }
+
+  function syncRetouchChrome() {
+    const on = activeWorkspace === "retouch";
+    if (retouchCompare) retouchCompare.hidden = !on;
+    if (retouchSamples) retouchSamples.hidden = !on;
+  }
+
+  function applyRetouchSample(key) {
+    const sample = RETOUCH_SAMPLES[key];
+    if (!sample) return;
+    retouchSample = key;
+    WORKSPACES.retouch.src = sample.after;
+    WORKSPACES.retouch.alt = sample.alt;
+    if (retouchBeforeShot) retouchBeforeShot.src = sample.before;
+    document.querySelectorAll("[data-retouch-sample]").forEach((btn) => {
+      const active = btn.getAttribute("data-retouch-sample") === key;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    if (activeWorkspace === "retouch") {
+      shot.src = sample.after;
+      shot.alt = sample.alt;
+    }
+  }
+
   function selectWorkspace(key) {
     const ws = WORKSPACES[key];
     if (!ws) return;
+    activeWorkspace = key;
+    syncRetouchChrome();
     shot.src = ws.src;
     shot.alt = ws.alt;
     callouts.innerHTML = ws.items.map(item =>
@@ -1096,11 +1148,18 @@
     btn.addEventListener("click", () => selectWorkspace(btn.getAttribute("data-real-ws")));
   });
 
+  document.querySelectorAll("[data-retouch-sample]").forEach((btn) => {
+    btn.addEventListener("click", () => applyRetouchSample(btn.getAttribute("data-retouch-sample")));
+  });
+  retouchRange?.addEventListener("input", () => setRetouchSplit(retouchRange.value));
+  setRetouchSplit(50);
+  syncRetouchChrome();
+
   const BA_PAIRS = [
     { name: "Studio portrait", before: "./assets/rf/studio-portrait-before.webp", after: "./assets/studio-portrait.webp" },
     { name: "Beauty skin", before: "./assets/rf/beauty-closeup-before.webp", after: "./assets/beauty-closeup.webp" },
     { name: "Wedding", before: "./assets/rf/wedding-golden-before.webp", after: "./assets/wedding-golden.webp" },
-    { name: "Studio fashion", before: "./assets/rf/fashion-editorial-before.webp", after: "./assets/fashion-editorial.webp" },
+    { name: "Red suit", before: "./assets/rf/fashion-editorial-before.webp", after: "./assets/fashion-editorial.webp" },
     { name: "Outdoor editorial", before: "./assets/rf/swimwear-editorial-before.webp", after: "./assets/swimwear-editorial.webp" },
     { name: "Bridal gown", before: "./assets/rf/bridal-gown-before.webp", after: "./assets/rf/bridal-gown.webp" },
     { name: "Natural light", before: "./assets/rf/natural-light-before.webp", after: "./assets/rf/natural-light.webp" },
