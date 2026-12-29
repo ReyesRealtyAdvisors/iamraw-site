@@ -224,7 +224,7 @@
     const bits = [];
     if (f.rating) bits.push("★".repeat(f.rating));
     if (f.pick === "pick") bits.push("Pick");
-    if (f.pick === "reject") bits.push("Reject");
+    if (f.pick === "pass") bits.push("Pass");
     if (f.label) bits.push(f.label);
     return bits.join(" · ") || "Unrated";
   }
@@ -299,8 +299,8 @@
     FRAMES[selectedFrame].pick = "pick";
     renderCull(); renderLibrary();
   });
-  document.getElementById("cullReject")?.addEventListener("click", () => {
-    FRAMES[selectedFrame].pick = "reject";
+  document.getElementById("cullPass")?.addEventListener("click", () => {
+    FRAMES[selectedFrame].pick = "pass";
     renderCull(); renderLibrary();
   });
   document.querySelectorAll("[data-label]").forEach((btn) => {
@@ -316,7 +316,7 @@
     if (e.key >= "1" && e.key <= "5") f.rating = Number(e.key);
     else if (e.key === "0") f.rating = 0;
     else if (e.key === "p" || e.key === "P") f.pick = "pick";
-    else if (e.key === "x" || e.key === "X") f.pick = "reject";
+    else if (e.key === "x" || e.key === "X") f.pick = "pass";
     else if (e.key === "6") f.label = "Red";
     else if (e.key === "7") f.label = "Yellow";
     else if (e.key === "8") f.label = "Green";
@@ -1054,13 +1054,13 @@
       alt: "Real I AM RAW macOS AI Burst Cull workspace showing side-by-side burst frame comparison with Apple Vision Keeper and Alternate confidence badges",
       items: [
         { k: "APPLE VISION BURST CULL", p: "Automatically groups rapid bursts and scores sharpness, duplicates, and exposure locally with zero cloud upload." },
-        { k: "KEEPER & CONFIDENCE BADGES", p: "Every frame shows clear <code>KEEPER</code>, <code>ALT</code>, <code>REVIEW</code>, or <code>REJECT</code> reasoning and confidence percentage." },
+        { k: "KEEPER & CONFIDENCE BADGES", p: "Every frame shows clear <code>KEEPER</code>, <code>ALT</code>, <code>REVIEW</code>, or <code>ALTERNATE</code> reasoning and confidence percentage." },
         { k: "KEYBOARD-FIRST SPEED", p: "Press <code>c</code> to confirm a burst group, flip frames in <code>0.57ms</code>, or ask for an optional AI second opinion." }
       ]
     },
     library: {
-      src: "./assets/app-library.webp?v=rejected-scenes1",
-      alt: "Real I AM RAW macOS Library workspace showing Projects, Session folders, Favorites, Smart albums, and contact sheet grid with keeper badges and star ratings; out-of-focus scenes of an autumn forest, an empty cobblestone alley, a mountain lake, and a coastal lighthouse are marked as rejected",
+      src: "./assets/app-library.webp?v=b162",
+      alt: "Real I AM RAW macOS Library workspace showing Projects, Session folders, Favorites, Smart albums, and contact sheet grid with keeper badges and star ratings; out-of-focus scenes of an autumn forest, an empty cobblestone alley, a mountain lake, and a coastal lighthouse are shown as alternates",
       items: [
         { k: "120.9ms COLD FOLDER OPEN", p: "Open a 520-RAW shoot directly from disk or card without waiting for slow catalog imports." },
         { k: "PROJECTS & SMART ALBUMS", p: "Organize shoots with Session folders, pinned Favorites, Smart albums, and one-click Album from selection." },

@@ -7,16 +7,16 @@
     <language>en</language>
     <item>
       <title>I AM RAW 1.4.1</title>
-      <pubDate>Sun, 27 Dec 2026 13:40:00 -0500</pubDate>
+      <pubDate>Mon, 28 Dec 2026 19:42:00 -0500</pubDate>
       <sparkle:shortVersionString>1.4.1</sparkle:shortVersionString>
-      <sparkle:version>155</sparkle:version>
+      <sparkle:version>162</sparkle:version>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description>I AM RAW 1.4.1: Responsive zero-lag slider rendering, Retouch Auto/Manual mode with named presets and bulk apply, improved portrait highlight protection, server-side Mac license deactivation, and Diagnostics Log export.</description>
+      <description>I AM RAW 1.4.1 (Build 162): the included samples are six real camera RAW files — Fujifilm RAF, Canon CR3, Sony ARW, Nikon NEF, Olympus ORF, and DJI DNG.</description>
       <enclosure
         url="https://github.com/ReyesRealtyAdvisors/iamraw-site/releases/latest/download/IAMRaw-1.4.1.dmg"
-        length="30155133"
+        length="147559400"
         sparkle:shortVersionString="1.4.1"
-        sparkle:version="155"
+        sparkle:version="162"
         type="application/octet-stream" />
     </item>
   </channel>

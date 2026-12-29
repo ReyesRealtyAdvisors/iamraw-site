@@ -189,7 +189,7 @@ export async function POST(request: Request): Promise<Response> {
     webhookSecret
   );
   if (!verification.valid) {
-    console.error("[imraw-stripe-webhook] signature rejected", {
+    console.error("[imraw-stripe-webhook] signature not accepted", {
       reason: verification.reason,
     });
     return jsonResponse({ error: "INVALID_SIGNATURE" }, 400);

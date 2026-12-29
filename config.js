@@ -1,8 +1,8 @@
 // I AM RAW 1.4.1 — Commercial Launch Configuration
 window.IMRAW_CONFIG = {
   version: "1.4.1",
-  build: "155",
-  releaseDate: "2026-12-27",
+  build: "162",
+  releaseDate: "2026-12-28",
   brand: "IAMIMAGERY",
   dmgFilename: "IAMRaw-1.4.1.dmg",
   downloadUrl: "https://github.com/ReyesRealtyAdvisors/iamraw-site/releases/latest/download/IAMRaw-1.4.1.dmg",

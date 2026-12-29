@@ -29,7 +29,7 @@ export const CREDIT_PACKS: Record<
 
 /**
  * Curated studio model allowlist per IMRAW_CREDITS_PROXY_DESIGN.md.
- * Rejects unapproved/arbitrary models to prevent abuse or unbounded bills.
+ * Declines unapproved/arbitrary models to prevent abuse or unbounded bills.
  */
 export const ALLOWED_MODELS: Record<string, AllowedModelSpec> = {
   // OpenRouter curated models
