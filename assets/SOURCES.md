@@ -61,3 +61,14 @@ Indoor real estate photographs, Shopify Burst license, free for commercial use:
 | rf/interior-kitchen.webp | https://burst.shopify.com/photos/full-view-of-modern-kitchen |
 | rf/interior-living.webp | https://burst.shopify.com/photos/family-room-with-large-screen-doors |
 | rf/interior-dining.webp | https://burst.shopify.com/photos/new-modern-kitchen-with-large-windows |
+
+## Rejected Library samples (Dec 28, 2026)
+
+The four rejected portraits in app-library.webp were replaced with softened real camera photographs containing no people. All four use the [Pexels License](https://www.pexels.com/license/), which permits free commercial use and modification.
+
+| Library sample | File | Scene | Source | Photographer | License |
+| --- | --- | --- | --- | --- | --- |
+| V00_5_blur2.jpg | rf/rejected-autumn-forest.webp | Tall trees and fallen leaves in an autumn forest | https://www.pexels.com/photo/serene-autumn-forest-with-tall-trees-34446893/ | Ann Hannes | Pexels License |
+| V00_6_blur5.jpg | rf/rejected-cobblestone-alley.webp | Empty cobblestone alley between traditional houses | https://www.pexels.com/photo/an-empty-cobblestone-street-5748524/ | seyfi durmaz | Pexels License |
+| V01_5_blur2.jpg | rf/rejected-mountain-lake.webp | Mountain lake surrounded by rocky cliffs | https://www.pexels.com/photo/breathtaking-mountain-lake-landscape-view-30687659/ | Aleksandr Sochnev | Pexels License |
+| V01_6_blur5.jpg | rf/rejected-coastal-lighthouse.webp | Red and white lighthouse at the end of a stone pier | https://www.pexels.com/photo/scenic-lighthouse-overlooking-calm-ocean-waters-31654320/ | SlimMars 13 | Pexels License |

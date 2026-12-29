@@ -1059,8 +1059,8 @@
       ]
     },
     library: {
-      src: "./assets/app-library.webp?v=samples2",
-      alt: "Real I AM RAW macOS Library workspace showing Projects, Session folders, Favorites, Smart albums, and contact sheet grid with keeper badges and star ratings",
+      src: "./assets/app-library.webp?v=rejected-scenes1",
+      alt: "Real I AM RAW macOS Library workspace showing Projects, Session folders, Favorites, Smart albums, and contact sheet grid with keeper badges and star ratings; out-of-focus scenes of an autumn forest, an empty cobblestone alley, a mountain lake, and a coastal lighthouse are marked as rejected",
       items: [
         { k: "120.9ms COLD FOLDER OPEN", p: "Open a 520-RAW shoot directly from disk or card without waiting for slow catalog imports." },
         { k: "PROJECTS & SMART ALBUMS", p: "Organize shoots with Session folders, pinned Favorites, Smart albums, and one-click Album from selection." },
