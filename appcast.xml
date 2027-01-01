@@ -6,17 +6,17 @@
     <description>Official macOS software updates for I AM RAW by IAMIMAGERY.</description>
     <language>en</language>
     <item>
-      <title>I AM RAW 1.4.1</title>
-      <pubDate>Mon, 28 Dec 2026 19:42:00 -0500</pubDate>
+      <title>I AM RAW 1.4.1 (Build 170)</title>
+      <pubDate>Fri, 01 Jan 2027 03:40:00 -0500</pubDate>
       <sparkle:shortVersionString>1.4.1</sparkle:shortVersionString>
-      <sparkle:version>162</sparkle:version>
+      <sparkle:version>170</sparkle:version>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description>I AM RAW 1.4.1 (Build 162): the included samples are six real camera RAW files — Fujifilm RAF, Canon CR3, Sony ARW, Nikon NEF, Olympus ORF, and DJI DNG.</description>
+      <description>I AM RAW 1.4.1 (Build 170): healing brush click and short-stroke fix, drive disconnect and sleep protection, tool and undo fixes, and the agent no longer stops after switching to Retouch. The included samples are six real camera RAW files.</description>
       <enclosure
         url="https://github.com/ReyesRealtyAdvisors/iamraw-site/releases/latest/download/IAMRaw-1.4.1.dmg"
-        length="147559400"
+        length="149180626"
         sparkle:shortVersionString="1.4.1"
-        sparkle:version="162"
+        sparkle:version="170"
         type="application/octet-stream" />
     </item>
   </channel>

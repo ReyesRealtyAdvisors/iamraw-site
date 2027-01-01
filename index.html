@@ -205,7 +205,7 @@
               <span class="rail-label">Cold open · 520 RAW folder</span>
             </div>
             <div class="rail-stat">
-              <span class="rail-num">0.57<small>ms</small></span>
+              <span class="rail-num">0.8<small>ms</small></span>
               <span class="rail-label">Median Loupe frame flip</span>
             </div>
             <div class="rail-stat">
@@ -396,7 +396,7 @@
 
                 <div class="canvas-layer tether-layer" data-canvas="tethered" hidden>
                   <div class="tether-live" id="tetherLive">STANDBY</div>
-                  <img src="./assets/fashion-editorial.webp" alt="High-fashion editorial studio portrait used for tethered capture" id="tetherImg" width="1600" height="900" class="loupe-img" draggable="false" />
+                  <img src="./assets/fashion-editorial.webp" alt="High-fashion editorial studio portrait used for the tethered session workspace" id="tetherImg" width="1600" height="900" class="loupe-img" draggable="false" />
                   <div class="tether-badge" id="tetherBadge">Camera not started</div>
                 </div>
 
@@ -665,7 +665,7 @@
               <div class="panel-inspector" data-inspector="tethered" hidden>
                 <div class="inspector-block">
                   <div class="inspector-head"><span>TETHERED</span><span class="mono-dim" id="tetherState">NOT STARTED</span></div>
-                  <p class="insp-copy">Shoot straight into this gallery. New frames arrive in the session as you shoot.</p>
+                  <p class="insp-copy">Watched-folder and tethered session workspace. New frames arrive as they land in your shoot folder.</p>
                   <div class="stack-btns">
                     <button type="button" class="look-btn" id="tetherStart">Start Tethering</button>
                     <button type="button" class="look-btn" id="tetherShot" disabled>Take Photo</button>
@@ -682,7 +682,7 @@
               <div class="panel-inspector" data-inspector="cull" hidden>
                 <div class="inspector-block">
                   <div class="inspector-head"><span>CULL</span><span class="mono-dim">PICK THE KEEPERS</span></div>
-                  <p class="insp-copy">Rate the open frame, mark a pick or a pass, and tag a color label. Loupe flips stay at the measured 0.57 ms median.</p>
+                  <p class="insp-copy">Rate the open frame, mark a pick or a pass, and tag a color label. Loupe flips stay under a millisecond (measured 0.8 ms median on 1,000 Sony A7 V RAWs).</p>
                   <div class="star-row" id="starRow" role="group" aria-label="Star rating">
                     <button type="button" data-star="1">★</button>
                     <button type="button" data-star="2">★</button>
@@ -899,8 +899,8 @@
           </div>
           <div class="bench-cell">
             <div class="bench-kicker">LOUPE</div>
-            <div class="bench-val">0.57<span>ms</span></div>
-            <p>Median frame flip (0.94ms at p95) — 17× faster than 60fps across full-resolution shoots.</p>
+            <div class="bench-val">0.8<span>ms</span></div>
+            <p>Median frame flip, measured 0.8 ms on 1,000 Sony A7 V RAWs.</p>
           </div>
           <div class="bench-cell">
             <div class="bench-kicker">OPTICS</div>
@@ -954,12 +954,12 @@
             <div class="ledger-body">
               <p>
                 Sony ARW, Nikon NEF, Canon CR3 &amp; CR2, Fujifilm RAF, Leica, and Adobe DNG decoded locally in 16-bit color —
-                bundled inside a single Developer ID–signed macOS app with USB tether support.
+                bundled inside a single Developer ID–signed macOS app.
               </p>
               <div class="mono-tags">
                 <span>Sony · Nikon · Canon · Fuji · Leica</span>
                 <span>16-Bit Pipeline</span>
-                <span>USB Tether</span>
+                <span>Watched Folder</span>
               </div>
             </div>
           </article>
@@ -1088,7 +1088,7 @@
             <ul>
               <li>Full 16-bit RAW decode, culling &amp; XMP/LUT export</li>
               <li>On-device Apple Vision burst scoring, Auto Retouch &amp; Full-Image Light Meter</li>
-              <li>Export recipes, watermarking, proofing &amp; tether</li>
+              <li>Export recipes, watermarking &amp; proofing</li>
               <li>No account, no cloud upload, no API keys required</li>
             </ul>
           </div>
@@ -1169,7 +1169,7 @@
             <ul class="license-list">
               <li>Everything in Monthly across up to 3 Mac activations</li>
               <li>All feature &amp; camera updates included via Sparkle while active</li>
-              <li>1,258 cameras (LibRaw 0.22.3 + Apple RAW), USB tether &amp; offline proofing</li>
+              <li>1,258 cameras (LibRaw 0.22.3 + Apple RAW) &amp; offline proofing</li>
               <li>Switch plans or cancel anytime in the Stripe Billing Portal</li>
             </ul>
             <div class="tier-cta">

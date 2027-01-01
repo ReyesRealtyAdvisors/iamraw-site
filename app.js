@@ -129,7 +129,7 @@
   // Multi-panel studio showcase — names match I AM RAW 1.4.1 section bar
   const PANELS = {
     library: { name: "Library", tip: "Browse, rate, filter" },
-    tethered: { name: "Tethered", tip: "Shoot straight into this gallery" },
+    tethered: { name: "Tethered", tip: "Watched-folder and tethered session workspace" },
     cull: { name: "Cull", tip: "Pick the keepers" },
     shape: { name: "Shape", tip: "Crop, rotation, keystone, lens" },
     style: { name: "Style", tip: "Styles, presets, camera look" },
@@ -1055,7 +1055,7 @@
       items: [
         { k: "APPLE VISION BURST CULL", p: "Automatically groups rapid bursts and scores sharpness, duplicates, and exposure locally with zero cloud upload." },
         { k: "KEEPER & CONFIDENCE BADGES", p: "Every frame shows clear <code>KEEPER</code>, <code>ALT</code>, <code>REVIEW</code>, or <code>ALTERNATE</code> reasoning and confidence percentage." },
-        { k: "KEYBOARD-FIRST SPEED", p: "Press <code>c</code> to confirm a burst group, flip frames in <code>0.57ms</code>, or ask for an optional AI second opinion." }
+        { k: "KEYBOARD-FIRST SPEED", p: "Press <code>c</code> to confirm a burst group, flip frames in under a millisecond, or ask for an optional AI second opinion." }
       ]
     },
     library: {
