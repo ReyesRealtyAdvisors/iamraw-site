@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Help &amp; User Guide — I AM RAW by IAMIMAGERY</title>
+  <meta name="description" content="Searchable I AM RAW manual: Hands-on and Agentic editing, the grabbable histogram, flash, true skin, background removal with subject protection, culling, export and troubleshooting." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .help-main { padding: 7rem 0 5rem; }
+    .help-wrap { max-width: 860px; margin: 0 auto; }
+    .help-wrap h1 { font-family: var(--font-serif); font-size: clamp(2rem,4vw,2.75rem); font-weight: 500; line-height: 1.15; }
+    .help-search { width: 100%; padding: 0.9rem 1.1rem; margin: 1.5rem 0 0.5rem; border-radius: var(--radius-lg);
+      border: 1px solid var(--hairline-strong); background: var(--bg-panel); color: var(--ink); font-size: 1rem; }
+    .help-count { color: var(--ink-muted); font-size: 0.9rem; min-height: 1.2em; }
+    .help-toc { columns: 2; padding-left: 1.25rem; line-height: 1.9; }
+    .help-toc a, .help-section a { color: var(--gold-bright, var(--gold)); }
+    .help-card, .help-section { background: var(--bg-panel); border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg); padding: 1.75rem clamp(1.25rem,4vw,2.5rem); margin: 1.25rem 0; }
+    .help-card img { width: 100%; border-radius: 10px; margin: 0.75rem 0; }
+    .help-card h3, .help-section h2 { color: var(--gold); margin-top: 0; }
+    .help-section p, .help-section li, .help-card p { color: var(--ink-secondary); line-height: 1.7; }
+    blockquote { border-left: 3px solid var(--gold); margin-left: 0; padding-left: 1rem; color: var(--ink); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="I AM RAW Home">
+        <img src="./favicon.svg" alt="" width="24" height="24" />
+        <span class="brand-name">I AM RAW</span>
+        <span class="brand-ver">1.4.1</span>
+      </a>
+      <nav class="nav-links" aria-label="Help Navigation">
+        <a href="/">Overview</a><a href="/help" aria-current="page">Help</a>
+        <a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a>
+      </nav>
+    </div>
+  </header>
+  <main class="help-main"><div class="container"><div class="help-wrap">
+    <p class="eyebrow">IAMIMAGERY · HELP</p>
+    <h1>Help &amp; User Guide</h1>
+    <p>Professional RAW editing for photographers. Fast. True. Yours. Your originals are never
+    modified — every edit lives in sidecar data beside your files. In the app, Agentic answers
+    how-to questions and, when you say so, does the work for you.</p>
+    <input class="help-search" id="helpSearch" type="search" placeholder="Search the manual — try “background”, “flash”, “undo”…" aria-label="Search the manual" />
+    <p class="help-count" id="helpCount" role="status"></p>
+    <h2>How do I…?</h2>
+    <article class="help-card" data-search="how do i change the background? ask agentic “how do i change the background?” — it explains and offers do it for me, then runs it on the open photo with the subject protected. or hands-on: open background blur / replace and pick remove (transparent), replace with color, blur background, studio gradient or custom backdrop. check hair and edges at 100%. ⌘z undoes it. listing photos keep their real background (onekey mls), so this is off in the edit tab."><h3>How do I change the background?</h3><img src="./assets/help/background-white.jpg" alt="How do I change the background?" loading="lazy" /><p>Ask Agentic <em>“How do I change the background?”</em> — it explains and offers <strong>Do it for me</strong>, then runs it on the open photo with the subject protected. Or hands-on: open <strong>Background Blur / Replace</strong> and pick Remove (transparent), Replace with color, Blur background, Studio gradient or Custom backdrop. Check hair and edges at 100%. ⌘Z undoes it. Listing photos keep their real background (OneKey MLS), so this is off in the Edit tab.</p></article>
+<article class="help-card" data-search="how do i remove the background completely? say “remove the background” to agentic, or pick remove (transparent) in background blur / replace. the subject is found on your mac and protected; only the background goes. transparent results export as png or 16-bit tiff."><h3>How do I remove the background completely?</h3><img src="./assets/help/background-remove.jpg" alt="How do I remove the background completely?" loading="lazy" /><p>Say <em>“remove the background”</em> to Agentic, or pick <strong>Remove (transparent)</strong> in Background Blur / Replace. The subject is found on your Mac and protected; only the background goes. Transparent results export as PNG or 16-bit TIFF.</p></article>
+<article class="help-card" data-search="how is my subject protected? before any background, removal or layering work, i am raw locks the subject mask and measures foreground versus background change after the edit. if the subject moved, the step is withheld and rolled back — and the mistake is recorded so it is never repeated."><h3>How is my subject protected?</h3><img src="./assets/help/subject-mask.jpg" alt="How is my subject protected?" loading="lazy" /><p>Before any background, removal or layering work, I AM RAW locks the subject mask and measures foreground versus background change after the edit. If the subject moved, the step is withheld and rolled back — and the mistake is recorded so it is never repeated.</p></article>
+<article class="help-card" data-search="how do i balance flash with the room? when flash is recognized in the raw file, a gold flash point appears on the histogram. drag it to change flash exposure in stops against ambient light; flash and ambient each keep their own temperature and tint. ask agentic “how do i balance flash?” and it opens the flash panel for you."><h3>How do I balance flash with the room?</h3><img src="./assets/help/flash.jpg" alt="How do I balance flash with the room?" loading="lazy" /><p>When flash is recognized in the RAW file, a gold flash point appears on the histogram. Drag it to change flash exposure in stops against ambient light; flash and ambient each keep their own temperature and tint. Ask Agentic <em>“How do I balance flash?”</em> and it opens the Flash panel for you.</p></article>
+<article class="help-card" data-search="how do i use the histogram points? the colored points are handles — blacks, shadows, midtones, highlights, whites, each rgb layer, plus flash and ambient. drag left–right for where, up–down for how much. everything moves in real time while you drag."><h3>How do I use the histogram points?</h3><img src="./assets/help/adjust.jpg" alt="How do I use the histogram points?" loading="lazy" /><p>The colored points are handles — Blacks, Shadows, Midtones, Highlights, Whites, each RGB layer, plus flash and ambient. Drag left–right for where, up–down for how much. Everything moves in real time while you drag.</p></article>
+<article class="help-card" data-search="how do composition guides work? rule of thirds, fibonacci, leading lines and more live in grid &amp;amp; guides. ask agentic “how do guides work?” and it opens them. cropping never destroys data."><h3>How do composition guides work?</h3><img src="./assets/help/guides.jpg" alt="How do composition guides work?" loading="lazy" /><p>Rule of thirds, Fibonacci, leading lines and more live in <strong>Grid &amp; Guides</strong>. Ask Agentic <em>“How do guides work?”</em> and it opens them. Cropping never destroys data.</p></article>
+<article class="help-card" data-search="how do i undo something agentic did? every agentic action is one undo step: press undo in the agentic panel, say “undo that”, or ⌘z. your original file is never modified — edits live in sidecars beside your photos."><h3>How do I undo something Agentic did?</h3><p>Every Agentic action is one undo step: press <strong>Undo</strong> in the Agentic panel, say <em>“undo that”</em>, or ⌘Z. Your original file is never modified — edits live in sidecars beside your photos.</p></article>
+<article class="help-card" data-search="how do i ask agentic to edit a whole gallery? press agentic (⌘j) and say it in plain words: “take care of this gallery: rate them all, fix the skin, correct the lighting, white balance, and flash.” it looks before it edits, looks again after, reports what it did, and flags anything that needs your eye."><h3>How do I ask Agentic to edit a whole gallery?</h3><p>Press <strong>Agentic</strong> (⌘J) and say it in plain words: <em>“Take care of this gallery: rate them all, fix the skin, correct the lighting, white balance, and flash.”</em> It looks before it edits, looks again after, reports what it did, and flags anything that needs your eye.</p></article>
+    <h2>Contents</h2>
+    <ol class="help-toc"><li data-search="contents"><a href="#contents">Contents</a></li>
+<li data-search="1. welcome"><a href="#1-welcome">1. Welcome</a></li>
+<li data-search="2. install and first launch"><a href="#2-install-and-first-launch">2. Install and first launch</a></li>
+<li data-search="3. two ways to work: hands-on and agentic"><a href="#3-two-ways-to-work-hands-on-and-agentic">3. Two ways to work: Hands-on and Agentic</a></li>
+<li data-search="4. library, browsing, and culling like a professional"><a href="#4-library-browsing-and-culling-like-a-professional">4. Library, browsing, and culling like a professional</a></li>
+<li data-search="5. the histogram you can grab"><a href="#5-the-histogram-you-can-grab">5. The histogram you can grab</a></li>
+<li data-search="6. light meter, exposure, and white balance"><a href="#6-light-meter-exposure-and-white-balance">6. Light Meter, exposure, and white balance</a></li>
+<li data-search="7. flash lighting"><a href="#7-flash-lighting">7. Flash lighting</a></li>
+<li data-search="8. color and skin"><a href="#8-color-and-skin">8. Color and skin</a></li>
+<li data-search="9. composition, crop, and straighten"><a href="#9-composition-crop-and-straighten">9. Composition, crop, and straighten</a></li>
+<li data-search="10. retouch and invisible removal"><a href="#10-retouch-and-invisible-removal">10. Retouch and invisible removal</a></li>
+<li data-search="11. local adjustments and masks"><a href="#11-local-adjustments-and-masks">11. Local adjustments and masks</a></li>
+<li data-search="12. agentic editing, start to finish"><a href="#12-agentic-editing-start-to-finish">12. Agentic editing, start to finish</a></li>
+<li data-search="13. batch work and consistency"><a href="#13-batch-work-and-consistency">13. Batch work and consistency</a></li>
+<li data-search="14. export and delivery"><a href="#14-export-and-delivery">14. Export and delivery</a></li>
+<li data-search="15. performance: everything in real time"><a href="#15-performance-everything-in-real-time">15. Performance: everything in real time</a></li>
+<li data-search="16. updates, license, and support"><a href="#16-updates-license-and-support">16. Updates, license, and support</a></li>
+<li data-search="17. troubleshooting"><a href="#17-troubleshooting">17. Troubleshooting</a></li>
+<li data-search="appendix a: keyboard shortcuts"><a href="#appendix-a-keyboard-shortcuts">Appendix A: Keyboard shortcuts</a></li>
+<li data-search="appendix b: file formats"><a href="#appendix-b-file-formats">Appendix B: File formats</a></li>
+<li data-search="appendix c: privacy"><a href="#appendix-c-privacy">Appendix C: Privacy</a></li></ol>
+    <section class="help-section" id="contents" data-search="contents 
+welcome
+install and first launch
+two ways to work: hands-on and agentic
+library, browsing, and culling like a professional
+the histogram you can grab
+light meter, exposure, and white balance
+flash lighting
+color and skin
+composition, crop, and straighten
+retouch and invisible removal
+local adjustments and masks
+agentic editing, start to finish
+batch work and consistency
+export and delivery
+performance: everything in real time
+updates, license, and support
+troubleshooting
+
+appendix a: keyboard shortcuts appendix b: file formats appendix c: privacy"><h2>Contents</h2><ol>
+<li>Welcome</li>
+<li>Install and first launch</li>
+<li>Two ways to work: Hands-on and Agentic</li>
+<li>Library, browsing, and culling like a professional</li>
+<li>The histogram you can grab</li>
+<li>Light Meter, exposure, and white balance</li>
+<li>Flash lighting</li>
+<li>Color and skin</li>
+<li>Composition, crop, and straighten</li>
+<li>Retouch and invisible removal</li>
+<li>Local adjustments and masks</li>
+<li>Agentic editing, start to finish</li>
+<li>Batch work and consistency</li>
+<li>Export and delivery</li>
+<li>Performance: everything in real time</li>
+<li>Updates, license, and support</li>
+<li>Troubleshooting</li>
+</ol>
+<p>Appendix A: Keyboard shortcuts Appendix B: File formats Appendix C: Privacy</p></section>
+<section class="help-section" id="1-welcome" data-search="1. welcome i am raw is built around one idea: you should be able to grab the light itself.
+the histogram is not only a meter. its points are handles — blacks, shadows, midtones, highlights, whites, each color layer, and, when flash is recognized in a raw file, flash and ambient light each get their own point. move a point and the image follows in real time.
+around that core, i am raw combines:
+
+speed first — browse, cull, and adjust large shoots without waiting.
+true color — neutral white balance, true skin, and flash balanced to the room.
+professional judgment — culling and editing guided by the eye of a photographer, a designer, a posing director, and a lighting director.
+invisible edits — retouching and removal that preserve texture, grain, and perspective. if an edit can be seen, it is not finished.
+an agent that sees — agentic mode looks at the image before it edits, looks again after, and iterates until the result holds up.
+"><h2>1. Welcome</h2><p>I AM RAW is built around one idea: <strong>you should be able to grab the light itself.</strong></p>
+<p>The histogram is not only a meter. Its points are handles — blacks, shadows, midtones, highlights, whites, each color layer, and, when flash is recognized in a RAW file, flash and ambient light each get their own point. Move a point and the image follows in real time.</p>
+<p>Around that core, I AM RAW combines:</p>
+<ul>
+<li><strong>Speed first</strong> — browse, cull, and adjust large shoots without waiting.</li>
+<li><strong>True color</strong> — neutral white balance, true skin, and flash balanced to the room.</li>
+<li><strong>Professional judgment</strong> — culling and editing guided by the eye of a photographer, a designer, a posing director, and a lighting director.</li>
+<li><strong>Invisible edits</strong> — retouching and removal that preserve texture, grain, and perspective. If an edit can be seen, it is not finished.</li>
+<li><strong>An agent that sees</strong> — Agentic mode looks at the image before it edits, looks again after, and iterates until the result holds up.</li>
+</ul></section>
+<section class="help-section" id="2-install-and-first-launch" data-search="2. install and first launch 
+download i am raw from the official i am raw site.
+drag i am raw to applications.
+launch it. on first launch, choose where your photo library lives.
+open a folder or a shoot to begin. nothing is imported into a locked catalog and nothing is moved.
+
+your files stay where they are. edits live in xmp sidecars beside them, so your work travels with your archive and your originals remain byte-for-byte unchanged.
+canvas surround. right-click the gray area around the photo — not the photo itself — and choose surround: white / gray card / black / default. default is the darkest surround and the starting choice. gray card gives a neutral reference for judging exposure and color. your pick is remembered."><h2>2. Install and first launch</h2><ol>
+<li>Download I AM RAW from the official I AM RAW site.</li>
+<li>Drag <strong>I AM RAW</strong> to <strong>Applications</strong>.</li>
+<li>Launch it. On first launch, choose where your photo library lives.</li>
+<li>Open a folder or a shoot to begin. Nothing is imported into a locked catalog and nothing is moved.</li>
+</ol>
+<p>Your files stay where they are. Edits live in XMP sidecars beside them, so your work travels with your archive and your originals remain byte-for-byte unchanged.</p>
+<p><strong>Canvas surround.</strong> Right-click the gray area around the photo — not the photo itself — and choose <strong>Surround: White / Gray Card / Black / Default</strong>. Default is the darkest surround and the starting choice. Gray Card gives a neutral reference for judging exposure and color. Your pick is remembered.</p></section>
+<section class="help-section" id="3-two-ways-to-work-hands-on-and-agentic" data-search="3. two ways to work: hands-on and agentic there are exactly two modes.
+hands-on
+you do everything manually, the regular way, with full access to every tool: histogram points, sliders, brushes, masks. nothing moves unless you move it. every slider and every point shows its change in real time while you drag — the preview you see is the edit you are making, with no lag and no stale frame.
+agentic
+press agentic and it highlights. the right panel becomes your instruction box, front and center. tell it what to accomplish in plain words:
+&amp;quot;edit this image from start to finish. remove any blemishes and any
+distractions from the background or foreground.&amp;quot;
+&amp;quot;take care of this gallery: rate them all, fix the skin, correct the
+lighting, white balance, and flash.&amp;quot;
+agentic plans the steps itself, looks at each image before editing, carries out the work, looks at the result, and iterates. it reports what it did and flags anything that needs your eye. press hands-on at any time to take back full manual control.
+mix them freely: let agentic prepare a gallery, then finish the keepers hands-on. your manual edits always win."><h2>3. Two ways to work: Hands-on and Agentic</h2><p>There are exactly two modes.</p>
+<h3>Hands-on</h3>
+<p>You do everything manually, the regular way, with full access to every tool: histogram points, sliders, brushes, masks. Nothing moves unless you move it. Every slider and every point shows its change <strong>in real time while you drag</strong> — the preview you see is the edit you are making, with no lag and no stale frame.</p>
+<h3>Agentic</h3>
+<p>Press <strong>Agentic</strong> and it highlights. The right panel becomes your instruction box, front and center. Tell it what to accomplish in plain words:</p>
+<blockquote>&quot;Edit this image from start to finish. Remove any blemishes and any</blockquote>
+<blockquote>distractions from the background or foreground.&quot;</blockquote>
+<blockquote>&quot;Take care of this gallery: rate them all, fix the skin, correct the</blockquote>
+<blockquote>lighting, white balance, and flash.&quot;</blockquote>
+<p>Agentic plans the steps itself, looks at each image before editing, carries out the work, looks at the result, and iterates. It reports what it did and flags anything that needs your eye. Press <strong>Hands-on</strong> at any time to take back full manual control.</p>
+<p>Mix them freely: let Agentic prepare a gallery, then finish the keepers hands-on. Your manual edits always win.</p></section>
+<section class="help-section" id="4-library-browsing-and-culling-like-a-professional" data-search="4. library, browsing, and culling like a professional open a folder or a shoot. browsing is built for volume — moving through hundreds or thousands of raw files should feel instant, because culling is where a professional workflow is won or lost.
+how culling judgment works
+whether you cull hands-on or ask agentic to prepare the gallery, selection follows the same professional standard — four kinds of expertise working together:
+
+the photographer&amp;#x27;s eye — sharpness where it matters (eyes first), decisive moment, expression, blinks, and technical failures.
+the designer&amp;#x27;s eye — framing, balance, leading lines, negative space, horizon, edge distractions, and whether the composition holds at a glance and in print.
+the posing director&amp;#x27;s eye — posture, hands, chin, shoulders, group arrangement, who is hidden, who is looking away, and which frame flatters every person in it.
+the lighting director&amp;#x27;s eye — direction and quality of light, skin exposure, mixed color, flash balance, and which frame will grade cleanest.
+
+groups of near-identical frames are stacked so you judge the best of a burst, not the burst itself. keepers, review frames, and rejects are marked for you; every mark is yours to override with one keystroke. nothing is deleted by culling — rejects are flagged, never removed, until you say so.
+culling workflow
+
+first pass — keepers. move fast. mark anything with a real moment.
+second pass — best of stack. compare near-duplicates side by side; keep the frame with the best expression, pose, and light together.
+third pass — the story. check coverage: establishing shots, details, groups, and the frames a client will actually choose.
+
+ask agentic to &amp;quot;cull this gallery and flag anything you are unsure about&amp;quot; and it applies the same standard, then hands you the uncertain frames instead of guessing."><h2>4. Library, browsing, and culling like a professional</h2><p>Open a folder or a shoot. Browsing is built for volume — moving through hundreds or thousands of RAW files should feel instant, because culling is where a professional workflow is won or lost.</p>
+<h3>How culling judgment works</h3>
+<p>Whether you cull hands-on or ask Agentic to prepare the gallery, selection follows the same professional standard — four kinds of expertise working together:</p>
+<ul>
+<li><strong>The photographer&#x27;s eye</strong> — sharpness where it matters (eyes first), decisive moment, expression, blinks, and technical failures.</li>
+<li><strong>The designer&#x27;s eye</strong> — framing, balance, leading lines, negative space, horizon, edge distractions, and whether the composition holds at a glance and in print.</li>
+<li><strong>The posing director&#x27;s eye</strong> — posture, hands, chin, shoulders, group arrangement, who is hidden, who is looking away, and which frame flatters every person in it.</li>
+<li><strong>The lighting director&#x27;s eye</strong> — direction and quality of light, skin exposure, mixed color, flash balance, and which frame will grade cleanest.</li>
+</ul>
+<p>Groups of near-identical frames are stacked so you judge the best of a burst, not the burst itself. Keepers, review frames, and rejects are marked for you; every mark is yours to override with one keystroke. Nothing is deleted by culling — rejects are flagged, never removed, until you say so.</p>
+<h3>Culling workflow</h3>
+<ol>
+<li><strong>First pass — keepers.</strong> Move fast. Mark anything with a real moment.</li>
+<li><strong>Second pass — best of stack.</strong> Compare near-duplicates side by side; keep the frame with the best expression, pose, and light together.</li>
+<li><strong>Third pass — the story.</strong> Check coverage: establishing shots, details, groups, and the frames a client will actually choose.</li>
+</ol>
+<p>Ask Agentic to <em>&quot;cull this gallery and flag anything you are unsure about&quot;</em> and it applies the same standard, then hands you the uncertain frames instead of guessing.</p></section>
+<section class="help-section" id="5-the-histogram-you-can-grab" data-search="5. the histogram you can grab the histogram stays where it has always been — top of the right panel. what is new is on top of it: discreet colored points you can grab. the points are deliberately subtle, so the histogram stays readable; their grab area is generous, so they stay easy to catch.
+
+tonal points — blacks, shadows, midtones, highlights, whites, each in its own color. drag left–right to choose where the adjustment sits, up–down for how much. free placement, like mixing music. there are no slider rows underneath; the point does the work.
+layer points — one point for each displayed rgb layer, in that layer&amp;#x27;s color, freely movable. isolate a layer to see which channel is really clipping.
+flash and ambient points — when flash lighting is recognized in the raw file, a gold flash point appears beside the ambient point. drag to change flash exposure in stops against ambient; temperature and tint for flash and ambient are reachable from the same points (see §7).
+learning — i am raw notices which points you move most and surfaces those first. your habits, your layout.
+
+clipping readouts sit in the histogram corners, per channel (for example, r 0.4%). zone bands and a stops scale run behind the curve. every movement is true: the curve, the readouts, and the image update together, in real time, while you drag."><h2>5. The histogram you can grab</h2><p>The histogram stays where it has always been — top of the right panel. What is new is on top of it: <strong>discreet colored points you can grab.</strong> The points are deliberately subtle, so the histogram stays readable; their grab area is generous, so they stay easy to catch.</p>
+<ul>
+<li><strong>Tonal points</strong> — Blacks, Shadows, Midtones, Highlights, Whites, each in its own color. Drag <strong>left–right</strong> to choose <em>where</em> the adjustment sits, <strong>up–down</strong> for <em>how much</em>. Free placement, like mixing music. There are no slider rows underneath; the point does the work.</li>
+<li><strong>Layer points</strong> — one point for each displayed RGB layer, in that layer&#x27;s color, freely movable. Isolate a layer to see which channel is really clipping.</li>
+<li><strong>Flash and ambient points</strong> — when flash lighting is recognized in the RAW file, a gold flash point appears beside the ambient point. Drag to change flash exposure in stops against ambient; temperature and tint for flash and ambient are reachable from the same points (see §7).</li>
+<li><strong>Learning</strong> — I AM RAW notices which points you move most and surfaces those first. Your habits, your layout.</li>
+</ul>
+<p>Clipping readouts sit in the histogram corners, per channel (for example, R 0.4%). Zone bands and a stops scale run behind the curve. Every movement is true: the curve, the readouts, and the image update together, in real time, while you drag.</p></section>
+<section class="help-section" id="6-light-meter-exposure-and-white-balance" data-search="6. light meter, exposure, and white balance imperfect shots are normal work. i am raw is designed to rescue them — over-exposed, under-exposed, mixed light — without flattening the scene.
+light meter
+the light meter reads the light in the room from the image itself: how much light there is, where it falls, and how exposure sits across the frame, especially on skin. auto exposure uses that reading to even the exposure out — lifting a dark room without blowing a white dress, holding a black suit without crushing it — instead of chasing a single average.
+white balance
+auto white balance aims for color that is true to the scene: neutrals stay neutral, skin stays skin. it accounts for mixed sources — tungsten indoors, daylight from a window, gelled flash — rather than forcing one temperature over the whole frame. temperature and tint remain fully manual whenever you want them, from the histogram points or the adjust panel.
+every auto adjustment can be overridden, dialed back, or reset per image. auto is a starting point with professional judgment, never a lock."><h2>6. Light Meter, exposure, and white balance</h2><p>Imperfect shots are normal work. I AM RAW is designed to rescue them — over-exposed, under-exposed, mixed light — without flattening the scene.</p>
+<h3>Light Meter</h3>
+<p>The Light Meter reads the light in the room from the image itself: how much light there is, where it falls, and how exposure sits across the frame, especially on skin. <strong>Auto exposure</strong> uses that reading to even the exposure out — lifting a dark room without blowing a white dress, holding a black suit without crushing it — instead of chasing a single average.</p>
+<h3>White balance</h3>
+<p><strong>Auto white balance</strong> aims for color that is true to the scene: neutrals stay neutral, skin stays skin. It accounts for mixed sources — tungsten indoors, daylight from a window, gelled flash — rather than forcing one temperature over the whole frame. Temperature and tint remain fully manual whenever you want them, from the histogram points or the Adjust panel.</p>
+<p>Every auto adjustment can be overridden, dialed back, or reset per image. Auto is a starting point with professional judgment, never a lock.</p></section>
+<section class="help-section" id="7-flash-lighting" data-search="7. flash lighting flash is where event and wedding work is decided, so flash gets its own section — and its own place on the histogram.
+
+recognition — when flash is detected in the raw file, the flash controls and the gold flash point appear automatically.
+flash against ambient — drag the flash point to change flash exposure in stops relative to ambient light. bring the subject forward or let the room carry the frame, in real time.
+separate color — temperature and tint for flash and for ambient, independently, so gelled flash and warm room light can both land neutral on skin.
+auto flash — balances flash to the room using the light meter reading, so skin is true and the background keeps its atmosphere instead of going black or orange.
+
+the standard is simple: a viewer should feel the light, not notice the flash."><h2>7. Flash lighting</h2><p>Flash is where event and wedding work is decided, so flash gets its own section — and its own place on the histogram.</p>
+<ul>
+<li><strong>Recognition</strong> — when flash is detected in the RAW file, the flash controls and the gold flash point appear automatically.</li>
+<li><strong>Flash against ambient</strong> — drag the flash point to change flash exposure in stops relative to ambient light. Bring the subject forward or let the room carry the frame, in real time.</li>
+<li><strong>Separate color</strong> — temperature and tint for flash and for ambient, independently, so gelled flash and warm room light can both land neutral on skin.</li>
+<li><strong>Auto flash</strong> — balances flash to the room using the Light Meter reading, so skin is true and the background keeps its atmosphere instead of going black or orange.</li>
+</ul>
+<p>The standard is simple: a viewer should feel the light, not notice the flash.</p></section>
+<section class="help-section" id="8-color-and-skin" data-search="8. color and skin 
+true skin first. skin correction is a button — press it and skin tones are evened toward neutral, true color. it is never applied silently and never surprises you.
+every skin tone is handled on its own terms; correction respects the person&amp;#x27;s actual tone instead of pushing everyone toward one target.
+color controls — tone, curves, hsl, and color layers, all realtime, all mirrored between histogram points and panels for numeric entry.
+white dress, black suit — highlight and shadow protection keeps detail at both ends of a wedding frame at the same time.
+"><h2>8. Color and skin</h2><ul>
+<li><strong>True skin first.</strong> Skin correction is a <strong>button</strong> — press it and skin tones are evened toward neutral, true color. It is never applied silently and never surprises you.</li>
+<li><strong>Every skin tone</strong> is handled on its own terms; correction respects the person&#x27;s actual tone instead of pushing everyone toward one target.</li>
+<li><strong>Color controls</strong> — tone, curves, HSL, and color layers, all realtime, all mirrored between histogram points and panels for numeric entry.</li>
+<li><strong>White dress, black suit</strong> — highlight and shadow protection keeps detail at both ends of a wedding frame at the same time.</li>
+</ul></section>
+<section class="help-section" id="9-composition-crop-and-straighten" data-search="9. composition, crop, and straighten 
+crop with composition overlays — rule of thirds, fibonacci, leading lines, and more — all present and obviously reachable.
+straighten by angle or by drawing along a horizon or wall line.
+lens corrections, including distortion, applied per lens and adjustable.
+cropping never destroys data; the full frame is always one reset away.
+"><h2>9. Composition, crop, and straighten</h2><ul>
+<li>Crop with composition overlays — rule of thirds, Fibonacci, leading lines, and more — all present and obviously reachable.</li>
+<li>Straighten by angle or by drawing along a horizon or wall line.</li>
+<li>Lens corrections, including distortion, applied per lens and adjustable.</li>
+<li>Cropping never destroys data; the full frame is always one reset away.</li>
+</ul></section>
+<section class="help-section" id="10-retouch-and-invisible-removal" data-search="10. retouch and invisible removal retouching standard: invisible, or not done.
+
+skin tone evening, texture preservation, and shine control, with amounts always yours.
+heal and removal are surgical: only the area you select changes, and pixels outside it are identical to the original render.
+blemishes, cables, distractions in the background or foreground, wrinkles, marks on walls and floors — removed while preserving texture, grain, plank lines, and perspective. no smudge, no smush, no visible patch.
+check any removal at 100% zoom. if it can be seen, undo and redo it — agentic mode does this check itself and iterates or reverts.
+"><h2>10. Retouch and invisible removal</h2><p>Retouching standard: <strong>invisible, or not done.</strong></p>
+<ul>
+<li>Skin tone evening, texture preservation, and shine control, with amounts always yours.</li>
+<li>Heal and removal are <strong>surgical</strong>: only the area you select changes, and pixels outside it are identical to the original render.</li>
+<li>Blemishes, cables, distractions in the background or foreground, wrinkles, marks on walls and floors — removed while preserving texture, grain, plank lines, and perspective. No smudge, no smush, no visible patch.</li>
+<li>Check any removal at 100% zoom. If it can be seen, undo and redo it — Agentic mode does this check itself and iterates or reverts.</li>
+</ul></section>
+<section class="help-section" id="11-local-adjustments-and-masks" data-search="11. local adjustments and masks brushes and masks for the places global adjustments cannot reach: dodge and burn, local exposure and color, subject and background separation. mask edges feather naturally, every brush stroke previews in real time, and local work stacks cleanly with global edits and retouching."><h2>11. Local adjustments and masks</h2><p>Brushes and masks for the places global adjustments cannot reach: dodge and burn, local exposure and color, subject and background separation. Mask edges feather naturally, every brush stroke previews in real time, and local work stacks cleanly with global edits and retouching.</p></section>
+<section class="help-section" id="12-agentic-editing-start-to-finish" data-search="12. agentic editing, start to finish agentic mode is a professional editor you instruct in plain words.
+it sees. before editing, the agent receives a rendered preview of the image and inspects it. after editing, it receives the rendered result, inspects that, and iterates until the edit holds up. it never claims a complete edit it has not checked by eye. if no vision-capable engine is available, complete edits are blocked with a clear message and an engine switch — it will not edit blind and call it done.
+it judges like a professional. photographer, designer, posing director, and lighting director together: exposure and light meter reading, white balance, flash balance, true skin, framing, local work, and surgical removal of blemishes and distractions — then a final visual check at working size and at 100% where removal was done.
+good instructions name scope and standard:
+&amp;quot;edit this image from start to finish, remove any blemishes, remove any
+distractions from the background or foreground.&amp;quot;
+&amp;quot;edit this folder for a restaurant website: straighten, neutral white
+balance, flash balanced to ambient, export web size, flag anything you
+are unsure about.&amp;quot;
+&amp;quot;exposure and contrast only. change nothing else.&amp;quot;
+scope is respected exactly. &amp;quot;change nothing else&amp;quot; means nothing else changes. per-photo reports tell you what was done; flagged photos wait for your eye. originals are never modified, and every agentic edit can be reviewed, adjusted hands-on, or reset."><h2>12. Agentic editing, start to finish</h2><p>Agentic mode is a professional editor you instruct in plain words.</p>
+<p><strong>It sees.</strong> Before editing, the agent receives a rendered preview of the image and inspects it. After editing, it receives the rendered result, inspects that, and iterates until the edit holds up. It never claims a complete edit it has not checked by eye. If no vision-capable engine is available, complete edits are blocked with a clear message and an engine switch — it will not edit blind and call it done.</p>
+<p><strong>It judges like a professional.</strong> Photographer, designer, posing director, and lighting director together: exposure and Light Meter reading, white balance, flash balance, true skin, framing, local work, and surgical removal of blemishes and distractions — then a final visual check at working size and at 100% where removal was done.</p>
+<p><strong>Good instructions name scope and standard:</strong></p>
+<blockquote>&quot;Edit this image from start to finish, remove any blemishes, remove any</blockquote>
+<blockquote>distractions from the background or foreground.&quot;</blockquote>
+<blockquote>&quot;Edit this folder for a restaurant website: straighten, neutral white</blockquote>
+<blockquote>balance, flash balanced to ambient, export web size, flag anything you</blockquote>
+<blockquote>are unsure about.&quot;</blockquote>
+<blockquote>&quot;Exposure and contrast only. Change nothing else.&quot;</blockquote>
+<p>Scope is respected exactly. &quot;Change nothing else&quot; means nothing else changes. Per-photo reports tell you what was done; flagged photos wait for your eye. Originals are never modified, and every agentic edit can be reviewed, adjusted hands-on, or reset.</p></section>
+<section class="help-section" id="13-batch-work-and-consistency" data-search="13. batch work and consistency 
+apply an edit, a look, or an instruction across a gallery; per-image exposure, white balance, and flash still adapt to each frame&amp;#x27;s light, so a set stays consistent without looking stamped.
+copy settings between photos, sync a selection, or let agentic prepare 500–1,000 frames and hand you the exceptions.
+ratings, flags, and sidecars stay consistent across the batch and travel with the files.
+"><h2>13. Batch work and consistency</h2><ul>
+<li>Apply an edit, a look, or an instruction across a gallery; per-image exposure, white balance, and flash still adapt to each frame&#x27;s light, so a set stays consistent without looking stamped.</li>
+<li>Copy settings between photos, sync a selection, or let Agentic prepare 500–1,000 frames and hand you the exceptions.</li>
+<li>Ratings, flags, and sidecars stay consistent across the batch and travel with the files.</li>
+</ul></section>
+<section class="help-section" id="14-export-and-delivery" data-search="14. export and delivery 
+presets for web, print, and client delivery, with size, format, quality, and color space under your control.
+publish finished galleries to your client gallery service from inside the app once connected.
+exports are new files; originals and sidecars are untouched.
+"><h2>14. Export and delivery</h2><ul>
+<li>Presets for web, print, and client delivery, with size, format, quality, and color space under your control.</li>
+<li>Publish finished galleries to your client gallery service from inside the app once connected.</li>
+<li>Exports are new files; originals and sidecars are untouched.</li>
+</ul></section>
+<section class="help-section" id="15-performance-everything-in-real-time" data-search="15. performance: everything in real time fastest and most reliable is a standard, not a slogan:
+
+every slider, point, brush, and mask shows its true change **while you drag**, in every section.
+browsing and culling large raw shoots stays responsive; previews keep up with your hands.
+if something cannot keep up, the app says so plainly instead of showing a stale preview.
+"><h2>15. Performance: everything in real time</h2><p>Fastest and most reliable is a standard, not a slogan:</p>
+<ul>
+<li>Every slider, point, brush, and mask shows its true change **while you drag**, in every section.</li>
+<li>Browsing and culling large RAW shoots stays responsive; previews keep up with your hands.</li>
+<li>If something cannot keep up, the app says so plainly instead of showing a stale preview.</li>
+</ul></section>
+<section class="help-section" id="16-updates-license-and-support" data-search="16. updates, license, and support 
+i am raw checks for updates on launch (you can turn this off). updates are signed and notarized; release notes are shown before you accept, and one click installs and relaunches.
+licensing offers both a perpetual license and a subscription. your license is yours; your photos are always yours.
+support runs on i am raw&amp;#x27;s own email identity, published on the official i am raw site — never through any other brand&amp;#x27;s mailbox.
+"><h2>16. Updates, license, and support</h2><ul>
+<li>I AM RAW checks for updates on launch (you can turn this off). Updates are signed and notarized; release notes are shown before you accept, and one click installs and relaunches.</li>
+<li>Licensing offers both a perpetual license and a subscription. Your license is yours; your photos are always yours.</li>
+<li>Support runs on I AM RAW&#x27;s own email identity, published on the official I AM RAW site — never through any other brand&#x27;s mailbox.</li>
+</ul></section>
+<section class="help-section" id="17-troubleshooting" data-search="17. troubleshooting 
+a slider or point feels behind your hand. note the section and image size and report it — realtime response is a release standard, and reports with the section name get fixed first.
+agentic says it cannot see pictures. a vision-capable engine is not available. use the engine switch in the agentic panel; complete edits stay blocked until the agent can see, by design.
+flash controls are missing. flash was not recognized in that file. exposure, white balance, and local tools still apply; check the file&amp;#x27;s flash metadata if you know flash fired.
+an edit looks visible at 100%. undo that step and redo it smaller, or ask agentic to redo it — invisible is the standard.
+where are my edits? in xmp sidecars beside your originals. move the folder and the sidecars move with it; delete a sidecar to reset that image.
+"><h2>17. Troubleshooting</h2><ul>
+<li><strong>A slider or point feels behind your hand.</strong> Note the section and image size and report it — realtime response is a release standard, and reports with the section name get fixed first.</li>
+<li><strong>Agentic says it cannot see pictures.</strong> A vision-capable engine is not available. Use the engine switch in the Agentic panel; complete edits stay blocked until the agent can see, by design.</li>
+<li><strong>Flash controls are missing.</strong> Flash was not recognized in that file. Exposure, white balance, and local tools still apply; check the file&#x27;s flash metadata if you know flash fired.</li>
+<li><strong>An edit looks visible at 100%.</strong> Undo that step and redo it smaller, or ask Agentic to redo it — invisible is the standard.</li>
+<li><strong>Where are my edits?</strong> In XMP sidecars beside your originals. Move the folder and the sidecars move with it; delete a sidecar to reset that image.</li>
+</ul></section>
+<section class="help-section" id="appendix-a-keyboard-shortcuts" data-search="appendix a: keyboard shortcuts shortcuts follow standard macos photo conventions for rating, flagging, zooming, and moving through a shoot. the full table ships in the app under help → keyboard shortcuts and matches the installed build exactly."><h2>Appendix A: Keyboard shortcuts</h2><p>Shortcuts follow standard macOS photo conventions for rating, flagging, zooming, and moving through a shoot. The full table ships in the app under <strong>Help → Keyboard Shortcuts</strong> and matches the installed build exactly.</p></section>
+<section class="help-section" id="appendix-b-file-formats" data-search="appendix b: file formats raw files from major cameras, tiff, and jpeg. edits are stored as xmp sidecars. exports in jpeg, tiff, and png."><h2>Appendix B: File formats</h2><p>RAW files from major cameras, TIFF, and JPEG. Edits are stored as XMP sidecars. Exports in JPEG, TIFF, and PNG.</p></section>
+<section class="help-section" id="appendix-c-privacy" data-search="appendix c: privacy your photos stay on your mac unless you explicitly send a photo to a cloud ai feature. no training on your images. accounts, support, and billing for i am raw are kept separate from any other product or business."><h2>Appendix C: Privacy</h2><p>Your photos stay on your Mac unless you explicitly send a photo to a cloud AI feature. No training on your images. Accounts, support, and billing for I AM RAW are kept separate from any other product or business.</p></section>
+  </div></div></main>
+  <script>
+    const q = document.getElementById('helpSearch'), count = document.getElementById('helpCount');
+    const items = [...document.querySelectorAll('[data-search]')];
+    q.addEventListener('input', () => {
+      const needle = q.value.trim().toLowerCase(); let shown = 0;
+      for (const el of items) {
+        const hit = !needle || el.dataset.search.includes(needle);
+        el.hidden = !hit; if (hit) shown++;
+      }
+      count.textContent = needle ? shown + ' matching section' + (shown === 1 ? '' : 's') : '';
+    });
+    const start = new URLSearchParams(location.search).get('q');
+    if (start) { q.value = start; q.dispatchEvent(new Event('input')); }
+  </script>
+</body>
+</html>
